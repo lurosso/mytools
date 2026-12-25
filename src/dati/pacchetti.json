@@ -170,10 +170,7 @@
   "sis": "win",
   "nome": "VoiceRust.exe",
   "v": "0.1",
-  "req": "Windows 10 o 11",
-  "tag": "voicerust-0.1",
-  "peso": 13166080,
-  "sha256": "76517d4310eae04936c22cc31aeda67376592b416223040cc5842d2f671ee42d"
+  "req": "Windows 10 o 11"
  },
  "seccamera-win": {
   "app": "seccamera",

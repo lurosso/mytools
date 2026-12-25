@@ -17,7 +17,7 @@
   "rectask-apk": {"app": "rectask", "sis": "android", "nome": "RecTask.apk", "v": "1.0", "req": "Android 8 o successivo", "da": "RecTask/dist/RecTask.apk", "pronto": false},
   "sint-win": {"app": "sint", "sis": "win", "nome": "Sint.exe", "v": "1.3.4", "req": "Windows 11 (Windows 10 non ancora provato)", "da": "Senti/dist/Sint.exe", "pronto": true},
   "sint-zip": {"app": "sint", "sis": "win", "nome": "Sint.zip", "etichetta": "Con l’estensione per Firefox", "v": "1.3.4", "req": "Dentro ci sono Sint, l’estensione per le schede di Firefox e le istruzioni", "da": "Senti/dist/Sint.zip", "pronto": true},
-  "voicerust-win": {"app": "voicerust", "sis": "win", "nome": "VoiceRust.exe", "v": "0.1", "req": "Windows 10 o 11", "da": "VoiceRust/VoiceRust.exe", "pronto": true},
+  "voicerust-win": {"app": "voicerust", "sis": "win", "nome": "VoiceRust.exe", "v": "0.1", "req": "Windows 10 o 11", "da": "VoiceRust/VoiceRust.exe", "pronto": false},
   "seccamera-win": {"app": "seccamera", "sis": "win", "nome": "SecCamera.exe", "v": "1.0.0", "req": "Windows 10 o 11", "da": "SecCamera/dist/SecCamera.exe", "pronto": true},
   "foglio-apk": {"app": "foglio", "sis": "android", "nome": "Foglio.apk", "v": "1.0", "req": "Android 10 o successivo", "da": "CamScanner/Foglio.apk", "pronto": true},
   "calco-apk": {"app": "calco", "sis": "android", "nome": "Calco.apk", "v": "1.0", "req": "Android 8 o successivo, compatibile con ARCore", "da": "Recreate/dist/Calco.apk", "pronto": true},
