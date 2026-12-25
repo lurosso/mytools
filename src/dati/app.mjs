@@ -199,12 +199,12 @@ export const app = [
   {
     slug: 'taskmanager', nome: 'Task Manager', col: ['#0b0a0c', '#f5f1ec', '#ff7a3d'],
     frase: 'Cosa sta pesando sul telefono, e come toglierlo.',
-    cosa: 'Un task manager per Android in stile Windows: RAM, CPU per core, salute della batteria, app in background e un Boost che le chiude.',
+    cosa: 'Un task manager per Android in stile Windows: RAM, CPU per core, salute della batteria, app in background e un Boost guidato per chiuderle.',
     sis: ['android'], pacchetti: ['taskmanager-apk'],
     primo: {
       android: [FONTE_APK, 'Consenti l’accesso all’utilizzo: serve per vedere le app usate di recente.', 'La modalità avanzata è facoltativa e si attiva una volta dal computer.'],
     },
-    limiti: ['Senza la modalità avanzata alcuni valori non sono leggibili: l’app lo dice invece di inventarli.', 'Nato su un realme P3 5G: su altri telefoni qualche voce può cambiare.'],
+    limiti: ['Nella modalità base il Boost è guidato: apre una alla volta le app da chiudere e tu tocchi Forza arresto.', 'Senza la modalità avanzata alcuni valori non sono leggibili: l’app lo dice invece di inventarli.', 'Il monitor nelle notifiche e i consumi per app sono nuovi e provati solo su emulatore: se li usi, raccontaci com’è andata.', 'Nato su un realme P3 5G: su altri telefoni qualche voce può cambiare.'],
   },
   {
     slug: 'stipetto', nome: 'Stipetto', col: ['#1a1240', '#f5f3ff', '#ff4fa3'],

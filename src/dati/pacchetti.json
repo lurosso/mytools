@@ -159,7 +159,10 @@
   "sis": "android",
   "nome": "RecTask.apk",
   "v": "1.0",
-  "req": "Android 8 o successivo"
+  "req": "Android 8 o successivo",
+  "tag": "rectask-1.0",
+  "peso": 41578,
+  "sha256": "0738f4308dd338ac45aec90184b2f2350aa7f22a9f3f392d4ccb8e4dbcc0c0ee"
  },
  "sint-win": {
   "app": "sint",
@@ -234,7 +237,10 @@
   "sis": "android",
   "nome": "TaskManager.apk",
   "v": "1.2",
-  "req": "Android 12 o successivo"
+  "req": "Android 12 o successivo",
+  "tag": "taskmanager-1.2",
+  "peso": 2226702,
+  "sha256": "8252d6934da6f722a375381381e4756ca317774f8da8ca1ac8208b19acb54d52"
  },
  "stipetto-apk": {
   "app": "stipetto",
