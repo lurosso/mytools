@@ -78,6 +78,7 @@ export const passaggio = el => { const r = el.getBoundingClientRect(); return li
 export class Molla {
   constructor(x = 0, forza = 120, smorza = 14) { this.x = this.a = x; this.v = 0; this.k = forza; this.c = smorza; }
   passo(dt) {
+    if (fermo) { this.v = 0; return (this.x = this.a); }
     for (let i = 0; i < 2; i++) { const h = dt / 2; this.v += (this.k * (this.a - this.x) - this.c * this.v) * h; this.x += this.v * h; }
     return this.x;
   }
