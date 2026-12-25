@@ -36,4 +36,4 @@ Le immagini si rigenerano aprendo `/__strumenti/manifesti.html?salva` dal server
 
 ## Licenze
 
-Il testo usa [Manrope](src/font/OFL-Manrope.txt), con licenza SIL Open Font License 1.1. I caratteri dei titoli sono originali.
+Il testo usa [Manrope](src/font/OFL-Manrope.txt), con licenza SIL Open Font License 1.1. I caratteri dei titoli sono originali. Prendilo è distribuito con licenza GPL-3.0: i sorgenti sono nella sua release.

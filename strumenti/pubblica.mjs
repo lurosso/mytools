@@ -25,8 +25,8 @@ for (const p of Object.values(pacchetti)) {
 }
 
 function note(a, file) {
-  const v = file[0].v, r = [`**${a.frase}**`, '', a.cosa, '', `[La pagina di ${a.nome}](${SITO}${a.slug}/) · [Segnala un problema](${SITO}segnala/?app=${a.slug}&v=${v})`, '', '| File | Per | Peso | Serve |', '|---|---|---|---|'];
-  for (const f of file) r.push(`| ${f.nome} | ${f.etichetta || sistemi[f.sis]} | ${peso(f.peso)} | ${f.req} |`);
+  const v = file[0].v, r = [`**${a.frase}**`, '', a.cosa, '', `[La pagina di ${a.nome}](${SITO}${a.slug}/) · [Segnala un problema](${SITO}segnala/?app=${a.slug}&v=${v})`, '', '| File | Per | Versione | Peso | Serve |', '|---|---|---|---|---|'];
+  for (const f of file) r.push(`| ${f.nome} | ${f.etichetta || sistemi[f.sis]} | ${f.v} | ${peso(f.peso)} | ${f.req} |`);
   for (const [s, passi] of Object.entries(a.primo || {})) if (file.some(f => f.sis === s)) r.push('', `### La prima volta su ${sistemi[s]}`, '', ...passi.map((p, i) => `${i + 1}. ${p}`));
   r.push('', '### Da sapere prima', '', ...a.limiti.map(l => `- ${l}`));
   if (a.terzi) r.push('', '### Componenti di altri', '', ...a.terzi.map(l => `- ${l}`));
@@ -38,7 +38,7 @@ function note(a, file) {
 const online = new Map((await gh(['api', `repos/${REPO}/releases?per_page=100`]).then(JSON.parse).catch(er => { if (fai) throw er; return []; })).map(r => [r.tag_name, new Map(r.assets.map(x => [x.name, (x.digest || '').replace('sha256:', '')]))]));
 const lavori = [...gruppi].map(([tag, file]) => ({ tag, file, a: app.find(x => x.slug === file[0].app) })); let male = 0;
 async function una({ tag, file, a }) {
-  const titolo = `${a.nome} ${file[0].v}`, testo = note(a, file), su = online.get(tag);
+  const titolo = `${a.nome} ${tag.slice(a.slug.length + 1)}`, testo = note(a, file), su = online.get(tag);
   if (su) {
     const diversi = file.filter(f => su.get(f.nome) && su.get(f.nome) !== f.sha256), nuovi = file.filter(f => !su.has(f.nome));
     if (diversi.length) { male++; return console.error(`DIVERSO    ${tag}: ${diversi.map(f => f.nome).join(', ')} è cambiato. Alza la versione in pacchetti.elenco.json.`); }

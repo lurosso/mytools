@@ -1,6 +1,7 @@
 {
-  "prendilo-win": {"app": "prendilo", "sis": "win", "nome": "Prendilo-Setup.exe", "v": "1.0.0", "req": "Windows 10 o 11", "da": "Downloader/dist/Prendilo-Setup.exe", "pronto": false},
-  "prendilo-apk": {"app": "prendilo", "sis": "android", "nome": "Prendilo.apk", "v": "1.1.0", "req": "Android 10 o successivo, processore a 64 bit", "da": "Downloader/dist/Prendilo.apk", "pronto": false},
+  "prendilo-win": {"app": "prendilo", "sis": "win", "nome": "Prendilo-Setup.exe", "v": "1.0.0", "req": "Windows 10 o 11", "da": "Downloader/dist/Prendilo-Setup.exe", "tag": "prendilo-1.1.0", "pronto": true},
+  "prendilo-apk": {"app": "prendilo", "sis": "android", "nome": "Prendilo.apk", "v": "1.1.0", "req": "Android 10 o successivo, processore a 64 bit", "da": "Downloader/dist/Prendilo.apk", "pronto": true},
+  "prendilo-src": {"app": "prendilo", "sis": "codice", "nome": "Prendilo-sorgenti.zip", "etichetta": "Codice sorgente", "v": "1.1.0", "req": "Licenza GPL-3.0", "da": "MyTools/pacchetti/sorgenti/Prendilo-sorgenti.zip", "pronto": true},
   "easytransfer-win": {"app": "easytransfer", "sis": "win", "nome": "EasyTransfer.exe", "v": "1.1.0", "req": "Windows 10 o 11", "da": "EasyTransfer/dist/EasyTransfer.exe", "pronto": true},
   "easytransfer-apk": {"app": "easytransfer", "sis": "android", "nome": "EasyTransfer.apk", "v": "1.1.0", "req": "Android 10 o successivo", "da": "EasyTransfer/dist/EasyTransfer.apk", "pronto": true},
   "easyconnect-win": {"app": "easyconnect", "sis": "win", "nome": "EasyConnect.exe", "v": "1.0.0", "req": "Windows 10 o 11", "da": "EasyConnect/dist/EasyConnect.exe", "pronto": true},

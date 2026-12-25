@@ -4,14 +4,31 @@
   "sis": "win",
   "nome": "Prendilo-Setup.exe",
   "v": "1.0.0",
-  "req": "Windows 10 o 11"
+  "req": "Windows 10 o 11",
+  "tag": "prendilo-1.1.0",
+  "peso": 75725529,
+  "sha256": "2d9bec3395c47f9d5b36149040d2e8cfd5c1ec31f18ca657be4bbaa3d279e2fa"
  },
  "prendilo-apk": {
   "app": "prendilo",
   "sis": "android",
   "nome": "Prendilo.apk",
   "v": "1.1.0",
-  "req": "Android 10 o successivo, processore a 64 bit"
+  "req": "Android 10 o successivo, processore a 64 bit",
+  "tag": "prendilo-1.1.0",
+  "peso": 38642663,
+  "sha256": "efe21ed962e092fd87ce3c3c66ba31e9783477d7aa362d52ad2c38be5826dda1"
+ },
+ "prendilo-src": {
+  "app": "prendilo",
+  "sis": "codice",
+  "nome": "Prendilo-sorgenti.zip",
+  "v": "1.1.0",
+  "req": "Licenza GPL-3.0",
+  "etichetta": "Codice sorgente",
+  "tag": "prendilo-1.1.0",
+  "peso": 342448,
+  "sha256": "7ef9a8888142552163f63621c1872263ff94324b611af817ac8f89d8af2bf792"
  },
  "easytransfer-win": {
   "app": "easytransfer",

@@ -48,7 +48,7 @@ function scarica(a) {
   return `<section class="scarica" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : `Scarica ${a.nome}`}</h2>
   ${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}
   <div class="note">${conSis.length ? `<div class="primo"><h3>La prima volta</h3>${conSis.length > 1 ? `<div class="sistemi" role="group" aria-label="Sistema">${conSis.map((s, i) => `<button type="button" data-per="${s}" aria-pressed="${!i}">${sistemi[s]}</button>`).join('')}</div>` : ''}${conSis.map((s, i) => `<div data-primo="${s}"${i ? ' hidden' : ''}><ol>${a.primo[s].map(p => `<li>${e(p)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
-  <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">Il codice è aperto su GitHub</a></p>` : ''}</div></section>`;
+  <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">${a.codiceTesto || 'Il codice è aperto su GitHub'}</a></p>` : ''}</div></section>`;
 }
 
 const prossima = (a, base) => { const n = app[(app.indexOf(a) + 1) % app.length]; return `<a class="prossima" data-app="${n.slug}" href="${base}${n.slug}/" style="--pc:${n.col[0]};--pi:${n.col[1]};--pf:'${n.slug}'"><img src="${base}img/manifesti/${n.slug}.webp" alt="" width="800" height="1000" loading="lazy" data-manifesto><span><b>${n.nome}</b><span>${e(n.frase)}</span></span></a>`; };

@@ -28,6 +28,8 @@ export const app = [
     frase: 'Incolli il link, riconosce il sito e scarica.',
     cosa: 'Un downloader personale di video e audio: incolli un link, Prendilo riconosce il sito, mostra le qualità disponibili e salva il file.',
     sis: ['win', 'android'], pacchetti: ['prendilo-win', 'prendilo-apk'],
+    codice: 'https://github.com/lurosso/mytools/releases/download/prendilo-1.1.0/Prendilo-sorgenti.zip', codiceTesto: 'Il codice di questa versione, con licenza GPL-3.0',
+    terzi: ['Prendilo è software libero, con licenza GPL-3.0: il codice di queste versioni è in Prendilo-sorgenti.zip, qui sotto.', 'FFmpeg 9.1 nella versione Windows, GPL-3.0: [codice](https://github.com/FFmpeg/FFmpeg/tree/n9.1), [build di gyan.dev](https://www.gyan.dev/ffmpeg/builds/).', 'youtubedl-android 0.18.1 nella versione Android, GPL-3.0: [codice](https://github.com/yausername/youtubedl-android).', 'mutagen 1.48.1, GPL-2.0 o successive: [codice](https://github.com/quodlibet/mutagen/tree/release-1.48.1).', 'yt-dlp 2026.12.12, Unlicense: [codice](https://github.com/yt-dlp/yt-dlp/tree/2026.12.12).'],
     primo: {
       win: [FIRMA_WIN, 'Si installa in pochi secondi solo per il tuo utente, senza permessi di amministratore. Si toglie da Impostazioni, App.', 'I file finiscono in Download, cartella Prendilo.', 'Per TikTok e Reddit serve un accesso: Impostazioni, Usa l’accesso del tuo browser.'],
       android: [FONTE_APK, 'Da un’altra app tocca Condividi, poi Prendilo: il link arriva già incollato.', 'I video vanno in Galleria, gli audio in Musica.'],
