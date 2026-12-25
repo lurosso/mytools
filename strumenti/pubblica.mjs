@@ -1,7 +1,7 @@
 // Crea su GitHub una release per ogni app, con i file di pacchetti/ e le note prese dal catalogo.
 // Senza --fai mostra soltanto cosa farebbe. A una release che esiste già aggiunge i file mancanti, ma non sostituisce
 // mai un file pubblicato: per aggiornare un'app si cambia la versione in pacchetti.elenco.json, che dà un nome nuovo.
-//   node strumenti/pubblica.mjs [--fai] [app ...]
+//   node strumenti/pubblica.mjs [--fai] [--note] [app ...]     --note riscrive anche le note delle release già complete
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -42,7 +42,7 @@ async function una({ tag, file, a }) {
   if (su) {
     const diversi = file.filter(f => su.get(f.nome) && su.get(f.nome) !== f.sha256), nuovi = file.filter(f => !su.has(f.nome));
     if (diversi.length) { male++; return console.error(`DIVERSO    ${tag}: ${diversi.map(f => f.nome).join(', ')} è cambiato. Alza la versione in pacchetti.elenco.json.`); }
-    if (!nuovi.length) return console.log(`a posto    ${tag}`);
+    if (!nuovi.length) { if (fai && process.argv.includes('--note')) await gh(['release', 'edit', tag, '-R', REPO, '--notes-file', '-'], testo); return console.log(`a posto    ${tag}`); }
     if (!fai) return console.log(`aggiungerei a ${tag}: ${nuovi.map(f => f.nome).join(', ')}`);
     try { await gh(['release', 'upload', tag, ...nuovi.map(f => join(radice, 'pacchetti', f.nome)), '-R', REPO]); await gh(['release', 'edit', tag, '-R', REPO, '--notes-file', '-'], testo); console.log(`completata ${tag}: ${nuovi.map(f => f.nome).join(', ')}`); }
     catch (er) { male++; console.error(`ERRORE     ${tag}: ${er.message.slice(0, 300)}`); }

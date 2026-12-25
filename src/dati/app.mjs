@@ -2,7 +2,7 @@
 // sis: win, android, tv, web, linux. col: [fondo, inchiostro, accento] usati da indice, transizioni e tema del browser.
 // primo: cosa succede al primo avvio, per sistema. limiti: detti prima, non dopo. terzi: licenze da citare nelle release.
 
-const FIRMA_WIN = 'Se Windows mostra "Windows ha protetto il PC", scegli Ulteriori informazioni, poi Esegui comunque: il programma non ha la firma a pagamento.';
+const FIRMA_WIN = 'Se Windows mostra "Windows ha protetto il PC", scegli Ulteriori informazioni, poi Esegui comunque: il programma non ha la firma a pagamento. Se in Windows 11 è attivo il Controllo intelligente delle app, può restare bloccato.';
 const FONTE_APK = 'Apri il file scaricato. Se Android lo chiede, consenti l’installazione da quell’app e torna indietro.';
 
 export const app = [
@@ -32,9 +32,9 @@ export const app = [
     terzi: ['Prendilo è software libero, con licenza GPL-3.0: il codice di queste versioni è in Prendilo-sorgenti.zip, qui sotto.', 'FFmpeg 9.1 nella versione Windows, GPL-3.0: [codice](https://github.com/FFmpeg/FFmpeg/tree/n9.1), [build di gyan.dev](https://www.gyan.dev/ffmpeg/builds/).', 'youtubedl-android 0.18.1 nella versione Android, GPL-3.0: [codice](https://github.com/yausername/youtubedl-android).', 'mutagen 1.48.1, GPL-2.0 o successive: [codice](https://github.com/quodlibet/mutagen/tree/release-1.48.1).', 'yt-dlp 2026.12.12, Unlicense: [codice](https://github.com/yt-dlp/yt-dlp/tree/2026.12.12).'],
     primo: {
       win: [FIRMA_WIN, 'Si installa in pochi secondi solo per il tuo utente, senza permessi di amministratore. Si toglie da Impostazioni, App.', 'I file finiscono in Download, cartella Prendilo.', 'Per TikTok e Reddit serve un accesso: Impostazioni, Usa l’accesso del tuo browser.'],
-      android: [FONTE_APK, 'Da un’altra app tocca Condividi, poi Prendilo: il link arriva già incollato.', 'I video vanno in Galleria, gli audio in Musica.'],
+      android: [FONTE_APK, 'Da un’altra app tocca Condividi, poi Prendilo: il link arriva già incollato.', 'La prima volta prepara il motore: servono Internet e circa un minuto.', 'I video vanno in Galleria, gli audio in Musica.'],
     },
-    limiti: ['TikTok, Reddit e Vimeo chiedono di essere connessi con un account.', 'I siti cambiano spesso: se uno smette di funzionare, aggiorna il motore dalle Impostazioni.', 'Usalo per contenuti tuoi o che hai il diritto di salvare.'],
+    limiti: ['TikTok, Reddit e Vimeo chiedono di essere connessi con un account.', 'I siti cambiano spesso: se uno smette di funzionare, aggiorna il motore dalle Impostazioni.', 'Su Windows un video di YouTube si analizza in circa 20 secondi; con Node.js installato ne bastano 6.', 'Usalo per contenuti tuoi o che hai il diritto di salvare.'],
   },
   {
     slug: 'easytransfer', nome: 'EasyTransfer', col: ['#e9f2fb', '#0b2a5b', '#e23a3a'],
@@ -53,7 +53,7 @@ export const app = [
     cosa: 'Collega il telefono Android al PC: vedi e comandi lo schermo, leggi le notifiche e rispondi, passi appunti, foto e file.',
     sis: ['win', 'android', 'web'], pacchetti: ['easyconnect-win', 'easyconnect-apk'],
     primo: {
-      win: [FIRMA_WIN, 'Consenti l’accesso alle reti private quando Windows lo chiede.', 'Dal telefono inquadra il codice mostrato nella finestra: apre l’app o la pagina per il browser.'],
+      win: [FIRMA_WIN, 'Consenti l’accesso alle reti private quando Windows lo chiede.', 'Dal telefono inquadra il codice mostrato nella finestra: apre l’app o la pagina per il browser. Nel browser compare un avviso sul certificato: è quello creato dal tuo PC.'],
       android: [FONTE_APK, 'Il PC compare da solo se è sulla stessa rete. Confronta il codice e conferma.', 'Ogni funzione si accende a parte, e chiede il suo permesso solo in quel momento.'],
     },
     limiti: ['Telefono e PC devono stare sulla stessa rete.', 'Dal browser, senza app, ci sono file, testo e trackpad.', 'Schermo, controllo e risposta alle notifiche sono provati solo su un emulatore, non ancora su un telefono vero. iPhone e Windows 10 sono da provare.'],
@@ -67,7 +67,7 @@ export const app = [
       win: [FIRMA_WIN, 'Premi Attiva la webcam: Windows chiede il permesso una sola volta.', 'Nel programma che usi scegli la webcam chiamata SecCam.'],
       android: [FONTE_APK, 'Apri SecCam e lasciala aperta: il PC la trova da solo.', 'Alla prima connessione tocca Consenti sul telefono.'],
     },
-    limiti: ['La webcam virtuale richiede Windows 11.', 'Il telefono deve avere un processore a 64 bit.', 'Il collegamento con il cavo e le camere USB esterne non sono ancora stati provati a fondo.'],
+    limiti: ['La webcam virtuale richiede Windows 11.', 'Il telefono deve avere un processore a 64 bit.', 'Passa solo il video, senza audio e non cifrato: evita le reti Wi-Fi pubbliche.', 'Provata in Wi-Fi fino a 1080p. Il cavo, le camere USB esterne e i singoli programmi, come Teams o Zoom, sono ancora da provare.'],
   },
   {
     slug: 'specchio', nome: 'Specchio', col: ['#0b0c0e', '#eef1f4', '#9fb4c8'],
@@ -99,7 +99,7 @@ export const app = [
       android: [FONTE_APK, 'Con il Bluetooth sul PC non serve installare niente: tocca Collega un PC e poi aggiungi il telefono dalle impostazioni di Windows.', 'Se telefono e PC erano già associati, prima rimuovi il telefono dal PC.'],
       win: [FIRMA_WIN, 'Serve solo per il collegamento in Wi-Fi.', 'Controlla che il codice sia uguale sui due schermi.'],
     },
-    limiti: ['Con il Bluetooth si collega un dispositivo alla volta, e solo con l’app aperta.', 'In Wi-Fi Windows non lascia comandare le finestre aperte come amministratore. In Bluetooth sì.', 'Una TV spenta del tutto di solito si accende solo con Bluetooth o infrarossi.', 'È la prima versione e non è ancora stata provata con TV e adattatori veri: se la usi, raccontaci com’è andata.'],
+    limiti: ['Con il Bluetooth si collega un dispositivo alla volta, e solo con l’app aperta.', 'In Wi-Fi Windows non lascia comandare le finestre aperte come amministratore. In Bluetooth sì.', 'Una TV spenta del tutto di solito si accende solo con Bluetooth o infrarossi.', 'È la prima versione, provata finora solo in simulazione: con TV, adattatori a infrarossi e Bluetooth veri è da provare. Se la usi, raccontaci com’è andata.'],
   },
   {
     slug: 'pockettv', nome: 'PocketTV', col: ['#f0503f', '#fff4e2', '#1a0d0b'],
@@ -131,7 +131,7 @@ export const app = [
     primo: {
       win: [FIRMA_WIN, 'Sint si installa da solo, senza permessi di amministratore, e parte con Windows. Si disattiva dal pannello.', 'Se l’icona finisce nel menu nascosto, trascinala sulla barra.'],
     },
-    limiti: ['Batteria ed equalizzatore dentro le cuffie: provati con le SteelSeries Arctis Nova 5. Altri modelli sono previsti, ma non ancora provati.', 'Volume, microfono e mixer funzionano con qualsiasi dispositivo audio.', 'Provato su Windows 11. Su Windows 10 dovrebbe andare, ma non è ancora stato verificato.'],
+    limiti: ['Batteria ed equalizzatore dentro le cuffie: provati con le SteelSeries Arctis Nova 5. Altri modelli sono previsti, ma non ancora provati.', 'Volume, microfono e mixer funzionano con qualsiasi dispositivo audio.', 'L’equalizzatore è dentro le Nova 5; con le altre cuffie serve Equalizer APO. Quello del microfono usa VB-CABLE.', 'Sulle Nova 5 porta al massimo il volume del microfono salvato nelle cuffie, e quel valore resta anche se disinstalli Sint.', 'Provato su Windows 11. Su Windows 10 dovrebbe andare, ma non è ancora stato verificato.'],
   },
   {
     slug: 'voicerust', nome: 'VoiceRust', col: ['#ff6a3d', '#1a0a06', '#2ee6c5'],
@@ -150,7 +150,7 @@ export const app = [
     cosa: 'Registra in continuo le telecamere di casa su un mini PC e le mostra nel browser. Tiene gli ultimi giorni e sovrascrive i più vecchi.',
     sis: ['win', 'web'], pacchetti: ['seccamera-win'],
     primo: {
-      win: [FIRMA_WIN, 'Doppio clic e si apre una pagina nel browser. Premi Scopri camere, oppure Aggiungi e incolla l’indirizzo RTSP.', 'Serve ffmpeg: se manca, la pagina spiega come installarlo e non scarica niente da sola.', 'Di serie la vedi solo da quel PC. Per aprirla dal telefono imposta una password.'],
+      win: [FIRMA_WIN, 'Doppio clic e si apre una pagina nel browser. Premi Scopri camere, oppure Aggiungi e incolla l’indirizzo RTSP.', 'Lascia aperta la finestra nera: se la chiudi, smette di registrare.', 'Serve ffmpeg: se manca, la pagina spiega come installarlo e non scarica niente da sola.', 'Di serie la vedi solo da quel PC. Per aprirla dal telefono imposta una password.'],
     },
     limiti: ['Funziona con telecamere RTSP e ONVIF, cioè quasi tutte quelle da rete.', 'Registra solo il video, senza audio.', 'Provata con un flusso RTSP di prova, non ancora con una telecamera vera.'],
   },
