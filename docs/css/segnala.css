@@ -1,0 +1,36 @@
+/* Modulo segnalazioni: una teca da entomologo. Ha i suoi colori, uguali su tutte le pagine, così si riconosce. */
+.segnala, .teca-pagina { --fondo: #f2f5ee; --ink: #16231a; --acc: #0f7a55; --voce: "mytools"; --velo: rgba(22, 35, 26, .08); --riga: rgba(22, 35, 26, .22); --tenue: #46564b; color: var(--ink); }
+.segnala { width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 22px; background: var(--fondo); overflow: auto; }
+.segnala::backdrop { background: rgba(8, 14, 10, .62); }
+.segnala[open] { animation: su .34s var(--esci); }
+@keyframes su { from { opacity: 0; transform: translateY(26px) scale(.98); } }
+.segnala .chiudi { position: absolute; right: 14px; top: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: var(--velo); display: grid; place-items: center; }
+.segnala .chiudi svg { width: 20px; height: 20px; }
+.modulo { display: grid; grid-template-columns: 320px minmax(0, 1fr); }
+.teca { background: #2c4a3a radial-gradient(circle at 50% 38%, #46705a, #2c4a3a 72%); padding: 26px; display: grid; align-content: center; gap: 0; position: relative; }
+.teca::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 10px #5d3b20, inset 0 0 0 12px #3f2713, inset 0 14px 34px rgba(0, 0, 0, .5); pointer-events: none; }
+.teca canvas { width: 100%; height: 240px; }
+.cartellino { background: #fbf8ec; color: #221d10; padding: 14px 16px; margin: 0 14px; font-size: 14.5px; line-height: 1.4; box-shadow: 0 6px 12px -4px rgba(0, 0, 0, .5); overflow-wrap: anywhere; }
+.cartellino b { display: block; font: 800 21px/1.1 "mytools"; margin-bottom: 3px; }
+.cartellino .c-testo { display: block; margin: 8px 0; padding: 8px 0; border-block: 1px solid rgba(34, 29, 16, .25); }
+.campi { padding: 34px clamp(20px, 3.4vw, 40px) 30px; display: grid; gap: 18px; }
+.campi h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 900; padding-right: 44px; }
+.campi label > span, .campi legend { display: block; font-weight: 700; margin-bottom: 7px; padding: 0; }
+.campi .due { display: grid; grid-template-columns: 1fr 130px; gap: 14px; }
+.campi input:not([type=radio]), .campi select, .campi textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid var(--riga); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.campi textarea { min-height: 108px; resize: vertical; display: block; }
+.campi textarea.corta { min-height: 70px; }
+.campi :is(input, select, textarea):focus { outline: 0; border-color: var(--acc); box-shadow: 0 0 0 3px rgba(15, 122, 85, .22); }
+.campi [aria-invalid=true] { border-color: #b3261e; }
+.campi fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tipi { display: flex; flex-wrap: wrap; gap: 7px; }
+.tipi label { position: relative; }
+.tipi input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.campi .tipi span { display: flex; align-items: center; min-height: 42px; padding: 0 15px; margin: 0; border-radius: 99px; background: var(--velo); font-weight: 650; font-size: 15.5px; transition: background-color .18s, color .18s; }
+.tipi input:checked + span { background: var(--ink); color: var(--fondo); }
+.tipi input:focus-visible + span { outline: 2.5px solid var(--acc); outline-offset: 2px; }
+.campi .dopo { font-size: 14.5px; color: var(--tenue); max-width: 62ch; }
+.campi .azioni { display: flex; flex-wrap: wrap; gap: 10px; }
+.campi .avviso { min-height: 1.5em; font-weight: 650; color: #0c5f43; }
+.campi .avviso:empty { display: none; }
+@media (max-width: 780px) { .modulo { grid-template-columns: 1fr; } .teca { padding: 14px 14px 20px; grid-template-columns: 116px 1fr; align-items: center; } .teca canvas { height: 128px; } .cartellino { margin: 0 8px 0 0; padding: 10px 12px; font-size: 13px; } .cartellino .c-dove { display: none; } .segnala .chiudi { background: #fbf8ec; } }

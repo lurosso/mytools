@@ -1,0 +1,21 @@
+<section class="apertura rete" id="rete">
+  <canvas id="maglia" aria-hidden="true"></canvas>
+  <h1><span>Togli</span> <span>il server.</span></h1>
+  <div class="sotto"><p>Chat, chiamate e schermo condiviso che passano direttamente tra i dispositivi, cifrati.</p><button type="button" class="btn" id="morso">Mordi il server</button></div>
+</section>
+<section class="cifra" id="cifra">
+  <h2>Cosa vede chi sta in mezzo.</h2>
+  <label class="scrivi"><span>Scrivi un messaggio</span><input id="chiaro" maxlength="90" value="Ci vediamo alle nove da Marta?" autocomplete="off"></label>
+  <div class="confronto" id="confronto">
+    <div class="lato amici"><b>I tuoi amici</b><p id="leggibile"></p></div>
+    <div class="lato relay" aria-hidden="true"><b>Il relay</b><p id="illeggibile"></p></div>
+    <input type="range" id="taglio" min="4" max="96" value="58" aria-label="Sposta il confine tra messaggio leggibile e cifrato">
+    <i class="lama" aria-hidden="true"></i>
+  </div>
+  <p class="spiega">Il testo a destra è cifrato davvero, adesso, nel tuo browser con AES-GCM: cambia a ogni lettera. In Biscord messaggi, file, voce e video viaggiano cifrati da un dispositivo all’altro. I relay servono solo a farli incontrare.</p>
+</section>
+<section class="nastri" id="nastri" aria-label="Funzioni di Biscord">
+  <p data-v="1">canali vocali, thread, forum, sondaggi, eventi, note vocali, </p>
+  <p data-v="-1.4">schermo condiviso, soundboard, sticker, ruoli, emoji, GIF, </p>
+  <p data-v=".8">file di ogni misura, videochiamate, gruppi, più dispositivi, temi, </p>
+</section>

@@ -1,0 +1,18 @@
+<section class="apertura tromba" id="tromba">
+  <canvas id="imbuto" aria-hidden="true"></canvas>
+  <h1 class="solo-lettori">VoiceRust: cambia voce</h1>
+  <div class="carta" id="carta"><div class="gira"><p class="nome" id="nome">Donna</p><dl><div><dt>Tono</dt><dd id="tono">+5</dd></div><div><dt>Formanti</dt><dd id="form">+2,5</dd></div></dl><p class="fx" id="fx"></p></div></div>
+  <p class="entra">Entri tu.</p><p class="esce">Esce <span id="esce">una donna</span>.</p>
+  <div class="com"><button type="button" class="btn chiaro" id="prec" aria-label="Voce precedente">Prima</button><button type="button" class="btn" id="ascolta">Ascolta</button><button type="button" class="btn chiaro" id="succ" aria-label="Voce successiva">Dopo</button></div>
+</section>
+<section class="mappa" id="mappa-s">
+  <h2>Tono e gola, separati.</h2>
+  <div class="mm"><canvas id="mappa" tabindex="0" role="application" aria-label="Mappa di tono e formanti. Usa le frecce per spostare la voce, Invio per ascoltare."></canvas>
+  <div><p>Alzare solo il tono dà l’effetto scoiattolo. Il trucco è muovere a parte le formanti, cioè la grandezza della gola: così una voce resta credibile.</p><p>I punti sono le voci pronte, con i valori veri dell’app. Clicca dove vuoi per sentire una voce sintetica con quei valori.</p><p class="val"><b id="v-t" class="cifre">0</b> tono, <b id="v-f" class="cifre">0</b> formanti</p></div></div>
+</section>
+<section class="tavola" id="tavola">
+  <h2>E otto rumori a portata di dito.</h2>
+  <div class="pad" id="pad"></div>
+  <p>Nella soundboard metti i suoni che vuoi, in cartelle e sottocartelle, ognuno con la sua scorciatoia. Funzionano anche con il gioco in primo piano. Questi otto sono sintetizzati dalla pagina: provali anche con i tasti da 1 a 8.</p>
+</section>
+<section class="tutte" id="tutte"><h2>Trentanove, compresa la tua.</h2><p id="elenco-v"></p></section>

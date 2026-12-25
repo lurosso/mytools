@@ -1,0 +1,37 @@
+:root { --fondo: #0b1022; --ink: #e3dcc8; --acc: #c59b4f; --voce: "penombra"; --rag: 26px; }
+.velo { position: fixed; inset: 0; z-index: 90; background: #000; opacity: 0; pointer-events: none; }
+.cielo { height: 100svh; min-height: 560px; overflow: hidden; touch-action: pan-y; cursor: ew-resize; }
+.cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cielo h1 { position: absolute; left: 0; right: 0; top: 57%; text-align: center; font-size: clamp(38px, 10.6vw, 206px); font-weight: var(--fw, 800); line-height: 1; letter-spacing: .035em; pointer-events: none; white-space: nowrap; }
+.comando { position: absolute; left: 50%; bottom: clamp(26px, 5vh, 60px); translate: -50% 0; width: min(560px, 88vw); text-align: center; display: grid; gap: 16px; justify-items: center; }
+.comando p { max-width: 44ch; }
+.cursore { width: 100%; display: grid; gap: 6px; }
+.cursore output { font: 700 17px/1.2 "Manrope"; color: var(--acc); }
+#buio { -webkit-appearance: none; appearance: none; width: 100%; height: 56px; margin: 0; background: none; cursor: grab; }
+#buio::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #e3dcc8, #2b3357); }
+#buio::-moz-range-track { height: 2px; background: linear-gradient(90deg, #e3dcc8, #2b3357); }
+#buio::-webkit-slider-thumb { -webkit-appearance: none; width: 46px; height: 46px; margin-top: -22px; border-radius: 50%; background: radial-gradient(circle at calc(50% + var(--sx, 100%)) 50%, #0b1022 0 69%, transparent 70.5%), #e3dcc8; box-shadow: 0 0 0 1.500px #8d94aa; }
+#buio::-moz-range-thumb { width: 46px; height: 46px; border: 0; border-radius: 50%; background: radial-gradient(circle at calc(50% + var(--sx, 100%)) 50%, #0b1022 0 69%, transparent 70.5%), #e3dcc8; box-shadow: 0 0 0 1.500px #8d94aa; }
+.strati { height: 340vh; }
+.fisso { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; overflow: hidden; padding: 0 var(--lato); perspective: 1500px; }
+.pila { position: relative; width: min(280px, 44vw); aspect-ratio: 9 / 19; margin: 0 auto; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateZ(var(--rz)); }
+.s { position: absolute; inset: 0; border-radius: 34px; }
+.s0 { background: #f4f1e8; padding: 54px 24px; display: grid; gap: 15px; align-content: start; box-shadow: 0 0 0 9px #05070f, 0 0 0 10.500px #39415f; }
+.s0 i { height: 128px; border-radius: 18px; background: #c59b4f; } .s0 b { height: 15px; border-radius: 9px; background: #a9a798; } .s0 b:nth-child(odd) { width: 68%; }
+.s1 { background: rgba(43, 51, 87, .62); border: 1.500px solid #8d94aa; transform: translateZ(var(--z1)); opacity: var(--o1); }
+.s2 { background: rgba(0, 0, 0, .8); border: 1.500px solid #c59b4f; transform: translateZ(var(--z2)); opacity: var(--o2); }
+.didas { position: relative; min-height: 340px; }
+.didas article { position: absolute; inset: 0; display: grid; align-content: center; gap: 18px; opacity: var(--o, 0); transform: translateY(var(--y, 0)); }
+.didas h2 { font-size: clamp(30px, 4vw, 62px); font-weight: 500; }
+.didas p { max-width: 42ch; font-size: 18.500px; color: #b9bccb; }
+.fasi { padding: clamp(80px, 10vw, 160px) var(--lato); }
+.fasi h2 { font-size: clamp(34px, 6vw, 104px); font-weight: 300; }
+.fasi > p { max-width: 58ch; margin-top: 44px; font-size: 18.500px; color: #b9bccb; }
+.lune { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(30px, 5vw, 70px); }
+.lune button { display: grid; gap: 18px; justify-items: center; padding: 26px 6px; border-radius: var(--rag); transition: background-color .3s, transform .2s var(--esci); }
+.lune button:active { transform: scale(.97); }
+.lune canvas { width: min(100%, 230px); aspect-ratio: 1; }
+.lune b { font: 500 clamp(17px, 1.9vw, 30px)/1 var(--voce); }
+.lune button[aria-pressed=true] { background: #141b35; }
+@media (hover: hover) { .lune button:hover { background: #111830; } }
+@media (max-width: 760px) { .fisso { grid-template-columns: 1fr; align-content: center; gap: 34px; } .pila { width: 168px; } .didas { min-height: 270px; } .didas article { align-content: start; } .lune { grid-template-columns: 1fr 1fr; } }

@@ -1,0 +1,33 @@
+import { $, $$, ciclo, punta, limita, mix, tratto, dolce, fermo, appena } from '../js/nucleo.js';
+
+// ------------------------------------------------------------------ il ventaglio di buste
+const volo = $('#volo'), rotta = $('#rotta'), TIMBRI = ['#1f56d8', '#e23a3a', '#0b2a5b', '#2a8f6d'];
+const roba = [['Vacanze', '214 foto', 'JPG'], ['tesi_finale.pdf', '8,4 MB', 'PDF'], ['compleanno.mp4', '1,2 GB', 'MP4'], ['Musica', '96 brani', 'MP3'], ['progetto.zip', '340 MB', 'ZIP'], ['ricetta nonna.jpg', '2,1 MB', 'JPG'], ['bolletta.pdf', '180 KB', 'PDF'], ['Lavoro', '31 file', 'DOC'], ['concerto.mov', '890 MB', 'MOV']];
+const crea = ([n, p, e], i) => { const b = document.createElement('div'); b.className = 'busta'; b.style.setProperty('--c', TIMBRI[i % 4]); b.innerHTML = '<div><svg viewBox="0 0 104 60" fill="none" stroke="#0b2a5b" stroke-width="2.4"><circle cx="30" cy="30" r="25"/><circle cx="30" cy="30" r="19"/><path d="M50 14q7-6 14 0t14 0 14 0M54 26q7-6 14 0t14 0 14 0M54 38q7-6 14 0t14 0 14 0"/></svg><span class="fr"></span><b></b><small></small></div>'; $('.fr', b).textContent = e; $('b', b).textContent = n; $('small', b).textContent = p; rotta.append(b); return b; };
+const buste = roba.map((x, i) => ({ el: crea(x, i) })); let fase = 0, vel = 0, spinta = 0, sc = scrollY;
+ciclo(volo, (t, dt) => {
+  const w = volo.clientWidth, h = volo.clientHeight, n = buste.length, bw = buste[0].el.offsetWidth, bh = buste[0].el.offsetHeight, stretto = w < 800;
+  const d = scrollY - sc; sc = scrollY; spinta *= Math.exp(-dt * 1.6); vel = mix(vel, (fermo ? 0 : .34) + spinta + d * .012, 1 - Math.exp(-dt * 5)); fase += vel * dt;
+  buste.forEach(({ el }, i) => {
+    const k = ((i + fase + n / 2) % n + n) % n - n / 2, g = Math.abs(k), a = dolce(tratto(1.5, 3.7, g)), s = (stretto ? .62 : .82) + a * 1.5, x = w * (.5 + k * .137 + (stretto ? Math.max(0, k + .15) * .1 : 0)) + Math.sign(k) * a * w * .05, y = h * (stretto ? .55 : .52) + k * h * .118 + Math.sign(k) * a * h * .04;
+    el.style.transform = `translate(${x - bw / 2 + (punta.sx / innerWidth - .5) * -22 * (1 + a)}px,${y - bh / 2}px) rotate(${k * -15 + 6 + Math.sin(t * .9 + i) * 1.4}deg) scale(${s})`;
+    el.style.filter = a > .02 ? `blur(${(a * 7 + Math.abs(vel) * .8).toFixed(1)}px)` : 'none'; el.style.zIndex = Math.round(10 + a * 10); el.style.opacity = limita((n / 2 - g) * 3);
+  });
+});
+const peso = b => b > 1e9 ? `${(b / 1073741824).toLocaleString('it-IT', { maximumFractionDigits: 1 })} GB` : b > 1e6 ? `${(b / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(b / 1024)).toLocaleString('it-IT')} KB`;
+const spedisci = f => { f = [...f].slice(0, 6); if (!f.length) return; f.forEach((q, i) => { const n = buste.length, p = Math.round(((-1.2 - i - fase) % n + n) % n), e = crea([q.name, peso(q.size), (q.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase()], i + 1); buste[p].el.remove(); buste[p].el = e; }); spinta = 3.2; $('#ricevuta').textContent = f.length === 1 ? `${f[0].name} è in volo. È una prova: non lascia questa pagina.` : `${f.length} file in volo. È una prova: non lasciano questa pagina.`; };
+$('#mio').addEventListener('change', e => spedisci(e.target.files));
+volo.addEventListener('dragover', e => { e.preventDefault(); volo.classList.add('sopra-file'); }); volo.addEventListener('dragleave', () => volo.classList.remove('sopra-file')); volo.addEventListener('drop', e => { e.preventDefault(); volo.classList.remove('sopra-file'); spedisci(e.dataTransfer.files); });
+
+// ------------------------------------------------------------------ i codici
+const A = $('[data-d=a]'), B = $('[data-d=b]'), timbro = $('#timbro'), intruso = $('#intruso'); let male = false, giro = 0;
+for (const d of [A, B]) d.innerHTML = '<span>0</span>'.repeat(6);
+const c1 = () => Math.floor(Math.random() * 10);
+async function gira() {
+  const io = ++giro, cod = Array.from({ length: 6 }, c1), altro = male ? cod.map((c, i) => (i % 2 ? (c + 1 + Math.floor(Math.random() * 8)) % 10 : c)) : cod; timbro.className = 'timbro'; timbro.textContent = '';
+  $$('span', A).concat($$('span', B)).forEach(s => { s.className = 'gira'; }); const f = setInterval(() => $$('.cifre-v .gira').forEach(s => { s.textContent = c1(); }), 60);
+  for (let i = 0; i < 6; i++) { await new Promise(r => setTimeout(r, fermo ? 0 : 210)); if (io !== giro) { clearInterval(f); return; } for (const [d, c] of [[A, cod], [B, altro]]) { const s = d.children[i]; s.className = ''; s.textContent = c[i]; } } clearInterval(f);
+  await new Promise(r => setTimeout(r, fermo ? 0 : 260)); if (io !== giro) return; if (male) altro.forEach((c, i) => { if (c !== cod[i]) { A.children[i].className = 'no'; B.children[i].className = 'no'; } });
+  timbro.textContent = male ? 'Diverso:\nannulla' : 'Uguale:\nconferma'; timbro.className = `timbro giu${male ? ' male' : ''}`; intruso.textContent = male ? 'Riprova senza intruso' : 'Prova con un intruso';
+}
+intruso.addEventListener('click', () => { male = !male; gira(); }); appena($('.coppia'), gira, '-25%');

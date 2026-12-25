@@ -1,0 +1,24 @@
+<section class="apertura scala" id="scala">
+  <canvas id="gradini" aria-hidden="true"></canvas>
+  <div class="centro">
+    <h1>Cosa sta pesando?</h1>
+    <button type="button" class="btn" id="boost">Boost</button>
+    <p id="nota">Un gradino per ogni core di questo dispositivo.</p>
+  </div>
+  <dl class="letture"><div><dt>Carico</dt><dd><b id="carico" class="cifre">0</b>%</dd></div><div><dt>Core</dt><dd><b id="core" class="cifre">8</b></dd></div></dl>
+</section>
+<section class="modi-tm" id="modi-tm">
+  <div class="testa"><h2>Quanto vuoi vedere?</h2>
+    <div class="leva" role="group" aria-label="Modalità"><button type="button" data-m="0" aria-pressed="true">Base</button><button type="button" data-m="1" aria-pressed="false">Avanzata</button></div></div>
+  <ul>
+    <li data-l="0">RAM e CPU, core per core</li><li data-l="0">Cicli e salute della batteria</li><li data-l="0">App usate di recente</li><li data-l="0">Boost guidato, un’app alla volta</li>
+    <li data-l="1">Memoria reale di ogni app</li><li data-l="1">CPU di ogni processo</li><li data-l="1">Chiusura istantanea</li><li data-l="1">Ottimizzazioni con un tocco</li>
+  </ul>
+  <p id="cosa-serve">La modalità base funziona subito, senza computer e senza permessi speciali.</p>
+</section>
+<section class="fonti">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2>Ogni numero ha una fonte.</h2>
+  <p>Quando un valore non si può leggere, l’app lo dice invece di inventarlo. Funziona così anche questa tabella: sono i dati veri del dispositivo che stai usando, presi dal browser.</p>
+  <table><caption class="solo-lettori">Dati di questo dispositivo</caption><tbody id="veri"></tbody></table>
+</section>

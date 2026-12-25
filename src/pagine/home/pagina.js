@@ -1,0 +1,101 @@
+import { $, $$, limita, mix, tratto, dolce, ciclo, corsa, punta, fermo, dito, tela, spezza, entra, appena } from '../js/nucleo.js';
+import { galleria } from '../js/galleria.js';
+import { Coleottero } from '../js/coleottero.js';
+
+const app = JSON.parse($('#dati').textContent), base = document.documentElement.dataset.base;
+const stanza = $('#stanza'), scena = $('.scena'), c = $('#galleria'), st = $$('.st'), modi = $$('.modi button'), centro = $('#centro');
+
+// ------------------------------------------------------------------ apertura
+spezza($('.t0 h1')).forEach((l, i) => {
+  if (fermo) return;
+  l.animate([{ fontWeight: 100, opacity: 0, transform: 'translateY(.5em)' }, { fontWeight: 900, opacity: 1, transform: 'none' }], { duration: 1100, delay: 250 + i * 26, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+});
+
+// ------------------------------------------------------------------ galleria
+const TIENE = .6; // quota di ogni tappa in cui il layout sta fermo; il resto è trasformazione
+const FS = 6;
+let g = null, fase = 0, vel = 0, spinta = 0, tieni = null, su = -1, primaP = 0, visto = 0, ultimaSu = 0, indice = -1;
+
+function apri(i, x, y) {
+  const a = app[i]; if (!a) return;
+  const m = document.createElement('img'); m.src = `${base}img/manifesti/${a.slug}.webp`; m.alt = '';
+  const h = Math.min(innerHeight * .5, 420), w = h * .8;
+  m.style.cssText = `position:fixed;z-index:60;width:${w}px;height:${h}px;left:${limita(x - w / 2, 8, innerWidth - w - 8)}px;top:${limita(y - h / 2, 8, innerHeight - h - 8)}px;object-fit:cover;border-radius:4px;view-transition-name:manifesto`;
+  document.body.append(m);
+  const vai = () => { location.href = `${base}${a.slug}/`; };
+  if ('PageSwapEvent' in window || fermo) requestAnimationFrame(() => requestAnimationFrame(vai));
+  else m.animate([{ transform: 'scale(.7)', opacity: .4 }, { transform: `scale(${innerWidth / w * 1.3})`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'forwards' }).finished.then(vai);
+}
+addEventListener('pageshow', e => { if (e.persisted) $$('img[style*="view-transition-name"]').forEach(n => n.remove()); });
+
+galleria(c, app.map(a => ({ src: `${base}img/manifesti/${a.slug}.webp`, colore: a.col[0] })), [.905, .918, .91]).then(x => {
+  g = x; if (!g) { scena.classList.add('senza'); return; }
+  visto = performance.now();
+});
+
+const modoDa = p => { const x = p * FS, s = Math.min(FS - 1, Math.floor(x)), f = x - s; return s + (s < FS - 1 ? tratto(TIENE, 1, f) : 0); };
+
+ciclo(scena, (t, dt) => {
+  const p = corsa(stanza), modo = modoDa(p), x = p * FS;
+  const vs = (p - primaP) / dt; primaP = p;
+  st.forEach(e => {
+    const s = +e.dataset.st, d = x - s, o = s === 0 ? 1 - tratto(.46, .66, d) : tratto(-.12, .1, d) * (s === FS - 1 ? 1 : 1 - tratto(.5, .68, d));
+    e.style.setProperty('--o', dolce(o)); e.classList.toggle('viva', o > .02);
+  });
+  const vicino = Math.min(5, Math.round(modo)); modi.forEach((b, i) => b.setAttribute('aria-current', String(i === vicino)));
+
+  if (!tieni) { spinta *= Math.exp(-dt * 2.2); fase += (spinta + (fermo ? 0 : .24)) * dt; }
+  vel = mix(vel, limita(Math.abs(vs) * 9 + Math.abs(spinta) * .35, 0, 1.6) * Math.sign(spinta || vs || 1), 1 - Math.exp(-dt * 6));
+  // nell'imbuto la card centrale si ferma e poi gira
+  const imb = limita(1 - Math.abs(modo - 4) * 1.6), fr = fase - Math.floor(fase), scatto = Math.floor(fase) + dolce(tratto(.5, 1, fr));
+  const f = mix(fase, scatto, tieni ? 0 : imb);
+  const k = ((Math.round(f) % app.length) + app.length) % app.length;
+  if (k !== indice) { indice = k; const a = app[k]; centro.href = `${base}${a.slug}/`; $('b', centro).textContent = a.nome; $('b', centro).style.setProperty('--cf', `"${a.slug}"`); $('span', centro).textContent = a.frase; }
+
+  if (!g) return;
+  const avvio = visto ? frenaDolce((performance.now() - visto) / 1500) : 0;
+  const m = [punta.sx / innerWidth * 2 - 1, punta.sy / innerHeight * 2 - 1];
+  if (!dito && !tieni && t - ultimaSu > .07 && punta.quando > performance.now() / 1000 - 1.2) { ultimaSu = t; su = document.elementFromPoint(punta.x, punta.y) === c ? g.sotto(punta.x, punta.y) : -1; scena.classList.toggle('su', su >= 0); }
+  g.disegna({ uModo: Math.min(modo, 4.9999), uFase: f - (1 - avvio) * 5, uSp: vel + (1 - avvio) * 1.4, uT: t, uM: dito ? [0, 0] : m, uSu: su >= 0 && imb < .5 ? su : -1 });
+});
+const frenaDolce = t => 1 - Math.pow(1 - limita(t), 3);
+
+// trascinamento con inerzia; un tocco fermo apre il manifesto
+c.addEventListener('pointerdown', e => { if (e.button) return; tieni = { x: e.clientX, y: e.clientY, u: e.clientX, t: performance.now(), v: 0, mosso: 0 }; scena.classList.add('presa'); });
+addEventListener('pointermove', e => {
+  if (!tieni) return; const d = e.clientX - tieni.u, o = performance.now(); tieni.mosso += Math.abs(d);
+  if (tieni.mosso > 8 && !tieni.cat) { tieni.cat = true; try { c.setPointerCapture(e.pointerId); } catch { /* già rilasciato */ } }
+  const k = d / innerWidth * -9; fase += k; tieni.v = mix(tieni.v, k / Math.max(.004, (o - tieni.t) / 1000), .35); tieni.u = e.clientX; tieni.t = o;
+});
+const lascia = e => { if (!tieni) return; const h = tieni; tieni = null; scena.classList.remove('presa'); spinta = performance.now() - h.t < 90 ? limita(h.v, -14, 14) : 0; if (e.type === 'pointerup' && h.mosso < 8 && g) { const i = g.sotto(e.clientX, e.clientY); if (i >= 0) apri(i, e.clientX, e.clientY); } };
+addEventListener('pointerup', lascia); addEventListener('pointercancel', lascia);
+modi.forEach((b, i) => b.addEventListener('click', () => { const r = stanza.getBoundingClientRect(), h = r.height - innerHeight; scrollTo({ top: scrollY + r.top + h * (i / FS + (i ? .045 : 0)), behavior: fermo ? 'auto' : 'smooth' }); }));
+
+// ------------------------------------------------------------------ catalogo
+const righe = $('#righe'), vol = $('#volante'), qd = $('div', vol); let vx = 0, vy = 0, vr = 0;
+righe.addEventListener('pointerover', e => { const r = e.target.closest('.riga'); if (!r || dito) return; const q = r.getBoundingClientRect(); r.style.setProperty('--da', e.clientY < q.top + q.height / 2 ? '0%' : '100%'); qd.style.backgroundImage = `url(${base}img/manifesti/${r.dataset.app}.webp)`; vol.classList.add('on'); });
+righe.addEventListener('pointerleave', () => vol.classList.remove('on'));
+if (!dito) ciclo(righe, (_, dt) => { const k = 1 - Math.exp(-dt * 10); vx += (punta.x + 34 - vx) * k; vy += (punta.y - 150 - vy) * k; vr = mix(vr, limita(punta.vx * .012, -16, 16), k); vol.style.transform = `translate(${vx}px,${vy}px) rotate(${vr}deg)`; });
+const filtra = s => { const su = () => { $$('#righe li').forEach(l => { l.hidden = !!s && !l.dataset.sis.split(' ').includes(s); }); $$('.filtri button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === s))); }; document.startViewTransition && !fermo ? document.startViewTransition(su) : su(); };
+$$('.filtri button').forEach(b => b.addEventListener('click', () => filtra(b.dataset.f)));
+
+// ------------------------------------------------------------------ dischetto
+const PIENO = 1440 * 1024, flo = $('#floppy'), dentroDisco = new Map(); let mostrato = 0, tot = 0;
+const segna = () => {
+  tot = [...dentroDisco.values()].reduce((a, b) => a + b, 0); $('#pieno').style.transform = `scaleX(${tot / PIENO})`;
+  const n = dentroDisco.size; $('#esito').textContent = n ? `· ${n === 1 ? 'un file' : n + ' file'}` : '';
+};
+$$('#scelte button').forEach(b => b.addEventListener('click', () => {
+  const n = b.dataset.nome, p = +b.dataset.peso; b.classList.remove('no');
+  if (dentroDisco.has(n)) { dentroDisco.delete(n); $(`#contenuto-disco [data-n="${n}"]`)?.remove(); b.setAttribute('aria-pressed', 'false'); }
+  else if (tot + p > PIENO) { void b.offsetWidth; b.classList.add('no'); $('#esito').textContent = `· ${n} non ci sta più`; return; }
+  else { dentroDisco.set(n, p); const l = document.createElement('li'); l.dataset.n = n; l.append(n); $('#contenuto-disco').append(l); b.setAttribute('aria-pressed', 'true'); flo.classList.add('apre'); clearTimeout(flo._t); flo._t = setTimeout(() => flo.classList.remove('apre'), 700); }
+  segna();
+}));
+ciclo($('#dischetto'), (_, dt) => { mostrato = mix(mostrato, tot / 1024, 1 - Math.exp(-dt * 7)); $('#occupato').textContent = Math.round(mostrato).toLocaleString('it-IT'); if (!dito) { const r = flo.getBoundingClientRect(); flo.style.setProperty('--ry', `${limita((punta.sx - r.left - r.width / 2) / 60, -9, 9)}deg`); flo.style.setProperty('--rx', `${limita(-(punta.sy - r.top - r.height / 2) / 60, -8, 8)}deg`); } });
+appena(flo, () => $$('#scelte button').slice(0, 5).forEach((b, i) => setTimeout(() => { if (b.getAttribute('aria-pressed') !== 'true') b.click(); }, fermo ? 0 : 350 + i * 420)), '-30%');
+
+// ------------------------------------------------------------------ insetti
+const pq = $('#passeggio'), q = tela(pq), tinte = [['#0f7a55', '#6fe0b0'], ['#7a3b0f', '#e8a45c'], ['#1f3f8f', '#7fb0ff'], ['#5b1f6e', '#d08be8'], ['#0f7a55', '#6fe0b0']];
+const insetti = tinte.map(([a, b], i) => new Coleottero({ x: q.w * (.1 + i * .2), y: q.h * (i % 2 ? .2 : .8), s: .8 + (i % 3) * .28, tinta: a, chiaro: b }));
+ciclo(pq, (_, dt) => { const r = pq.getBoundingClientRect(); q.x.clearRect(0, 0, q.w, q.h); for (const b of insetti) { b.passo(fermo ? 0 : dt, q.w, q.h, { x: punta.x - r.left, y: punta.y - r.top }); b.disegna(q.x); } });

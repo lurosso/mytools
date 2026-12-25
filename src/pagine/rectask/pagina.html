@@ -1,0 +1,19 @@
+<section class="apertura pista" id="pista">
+  <canvas id="traccia" aria-hidden="true"></canvas>
+  <h1>Fallo una volta sola.</h1>
+  <div class="giu">
+    <p id="stato" role="status">Premi F8 e muovi il puntatore qui dentro: ti registro davvero.</p>
+    <div class="tastoni"><button type="button" id="f8"><b>F8</b><span>Registra</span></button><button type="button" id="f9"><b>F9</b><span>Ripeti</span></button><button type="button" id="f10"><b>F10</b><span>Autoclick</span></button></div>
+  </div>
+  <p class="contatore" aria-hidden="true"><b id="click" class="cifre">0</b> clic</p>
+</section>
+<section class="sciame" id="sciame">
+  <canvas id="stormo" aria-hidden="true"></canvas>
+  <div class="reg"><h2><span id="volte" class="cifre">12</span> volte</h2><label><span>Ripetizioni</span><input type="range" id="rip" min="1" max="160" value="12"></label><label><span>Velocità</span><input type="range" id="vel" min="0.4" max="4" step="0.1" value="1"></label><p>Il percorso è quello che hai registrato qui sopra, oppure uno di prova. L’app ripete anche tasti, rotella e trascinamenti, alle posizioni esatte dello schermo.</p></div>
+</section>
+<section class="telefono" id="telefono">
+  <h2>Sul telefono è una barretta.</h2>
+  <div class="mezzo"><div class="barretta" id="barretta" role="group" aria-label="Barretta di RecTask"><button type="button" data-t="Registra. Il quadrato rosso ferma e salva." aria-label="Registra"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="#e5484d"/></svg></button><button type="button" data-t="Ripete la registrazione che hai scelto nell’app." aria-label="Ripeti"><svg viewBox="0 0 40 40"><path d="M13 8l19 12-19 12z" fill="#4ccf7a"/></svg></button><button type="button" data-t="Autoclick: trascini il mirino sul punto, il più ne aggiunge altri." aria-label="Autoclick"><svg viewBox="0 0 40 40" fill="none" stroke="#5aa9ff" stroke-width="4"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="3" fill="#5aa9ff"/></svg></button><button type="button" data-t="Apre l’app: ripetizioni, velocità, intervallo, elenco delle registrazioni." aria-label="Apri l’app"><svg viewBox="0 0 40 40" stroke="#eceef2" stroke-width="4" stroke-linecap="round"><path d="M9 12h22M9 20h22M9 28h22"/></svg></button></div></div>
+  <p id="detto" role="status">Trascinala dove non dà fastidio, oppure tocca un pulsante.</p>
+  <p class="ferma">Per fermare tutto basta Volume giù. Niente root e niente Internet: non può mandare le registrazioni da nessuna parte.</p>
+</section>

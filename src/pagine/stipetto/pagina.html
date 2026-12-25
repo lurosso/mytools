@@ -1,0 +1,15 @@
+<section class="apertura armadio" id="armadio">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sin"><h1>Un cassetto al mese.</h1><p>Ogni stipendio ne apre uno nuovo, ogni spesa ci finisce dentro. Tocca un cassetto.</p>
+    <p class="resta"><b id="resta" class="cifre">1.180 €</b><span id="detta">restano a gennaio</span></p>
+    <label class="spesa"><span>Quanto hai speso</span><input type="range" id="speso" min="0" max="120" value="21"></label><p class="ese">Numeri di esempio.</p></div>
+  <div class="mobile" id="mobile"></div>
+</section>
+<section class="somma" id="somma">
+  <div><h2>Scrivi la somma, conta lui.</h2><label><span>Le spese di oggi, con il più in mezzo</span><input id="conti" inputmode="text" autocomplete="off" value="12,50 + 3,20 + 8" maxlength="80"></label><p class="tot"><b id="tot" class="cifre">23,70 €</b></p><p>Niente calcolatrice: nel campo dell’importo scrivi 12,50 + 3,20 + 8 e la spesa è già sommata. Puoi metterla anche in un mese già chiuso.</p></div>
+  <canvas id="monete" aria-hidden="true"></canvas>
+</section>
+<section class="scontrino" id="scontrino">
+  <div class="carta-s" id="carta-s"><b data-c="n">Ferramenta Rossetti</b><span data-c="d">14/03/2026 17:42</span><span>Viti 4x40<em>3,90</em></span><span>Pennello<em>6,50</em></span><span>Vernice bianca<em>18,00</em></span><span class="t" data-c="t">TOTALE<em>28,40</em></span><i class="luce-s"></i></div>
+  <div><h2>Legge lui lo scontrino.</h2><dl><div><dt>Negozio</dt><dd id="r-n"></dd></div><div><dt>Data</dt><dd id="r-d"></dd></div><div><dt>Totale</dt><dd id="r-t"></dd></div></dl><p>La lettura avviene sul telefono, senza Internet. Tu controlli e confermi. Le ricevute restano allegate alla spesa.</p><button type="button" class="btn" id="rileggi">Rileggi</button></div>
+</section>

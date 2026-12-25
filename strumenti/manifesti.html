@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><title>Manifesti</title>
+<style>
+body{margin:0;background:#888;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:8px}
+canvas{width:100%;display:block}
+</style>
+<script type="module">
+// Disegna i manifesti; con ?salva li scrive in src/manifesti/ (webp) e src/og/ (jpg) tramite il server locale.
+import { manifesti, anteprima, anteprimaHome, L, A } from '/__src/js/manifesti.js';
+import { app } from '/__src/dati/app.mjs';
+const voci = [...Object.keys(manifesti), 'mytools'];
+await Promise.all(voci.map(async n => document.fonts.add(await new FontFace(n, `url(/__src/font/${n}.woff)`, { weight: '100 900' }).load())));
+document.fonts.add(await new FontFace('Manrope', 'url(/__src/font/manrope.woff2)', { weight: '500 800' }).load());
+const q = new URLSearchParams(location.search), solo = q.get('solo');
+const salva = async (c, f, tipo, ql) => { const b = await new Promise(r => c.toBlob(r, tipo, ql)); await fetch('/__salva?f=' + f, { method: 'POST', body: b }); return b.size; };
+let tot = 0; const tutti = [];
+for (const a of app) {
+  if (solo && !solo.split(',').includes(a.slug)) continue;
+  const c = document.createElement('canvas'); c.width = L; c.height = A;
+  try { manifesti[a.slug](c.getContext('2d')); } catch (e) { console.error(a.slug, e); }
+  document.body.append(c); tutti.push(c);
+  if (q.has('salva')) {
+    tot += await salva(c, `manifesti/${a.slug}.webp`, 'image/webp', .84);
+    const o = document.createElement('canvas'); o.width = 1200; o.height = 630; anteprima(o.getContext('2d'), a, c); await salva(o, `og/${a.slug}.jpg`, 'image/jpeg', .86);
+    if (solo) document.body.append(o);
+  }
+}
+if (q.has('salva') && !solo) { const o = document.createElement('canvas'); o.width = 1200; o.height = 630; anteprimaHome(o.getContext('2d'), tutti); await salva(o, 'og/mytools.jpg', 'image/jpeg', .88); document.body.prepend(o); }
+document.title = 'fatto ' + Math.round(tot / 1024) + ' KB';
+</script></html>

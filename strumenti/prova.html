@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><title>prova</title>
+<style>body{margin:0;font:13px system-ui}iframe{border:0;position:fixed;left:0;top:0;opacity:.01;pointer-events:none}pre{white-space:pre-wrap;padding:12px}</style>
+<pre id="o">in corso…</pre>
+<script type="module">
+// Apre ogni pagina del sito in un riquadro, a più larghezze, e segnala errori, testo che esce dai bordi e risorse mancanti.
+import { app } from '/__src/dati/app.mjs';
+const q = new URLSearchParams(location.search), pagine = (q.get('p') || ['', ...app.map(a => a.slug), 'segnala'].join()).split(','), larghe = (q.get('w') || '360,820,1440').split(',').map(Number), esito = [];
+const attesa = ms => new Promise(r => setTimeout(r, ms));
+async function una(p, w) {
+  const f = document.createElement('iframe'), err = [], h = w < 600 ? 780 : 900; f.style.cssText = `width:${w}px;height:${h}px`; document.body.append(f);
+  await new Promise(r => { f.onload = r; f.src = `/mytools/${p ? p + '/' : ''}`; const t = setInterval(() => { try { const W = f.contentWindow; if (W && !W.__s && W.location.pathname.startsWith('/mytools')) { W.__s = 1; W.addEventListener('error', e => err.push(e.message || `risorsa ${e.target?.src || e.target?.href}`), true); W.addEventListener('unhandledrejection', e => err.push('promessa: ' + e.reason)); const ce = W.console.error; W.console.error = (...a) => { err.push(a.join(' ').slice(0, 300)); ce(...a); }; clearInterval(t); } } catch { /* non pronto */ } }, 4); setTimeout(() => clearInterval(t), 3000); });
+  const d = f.contentDocument, W = f.contentWindow; await attesa(500); const H = d.documentElement.scrollHeight; for (let y = 0; y < H; y += h * .9) { W.scrollTo(0, y); await attesa(45); } await attesa(150);
+  const vw = d.documentElement.clientWidth, fuori = []; for (const e of d.querySelectorAll('h1,h2,h3,p,a,button,label,input,li,dd,dt,output,summary,table')) { if (e.closest('dialog,[aria-hidden=true],.nastri,.tamburo,.solo-lettori,.rotta,.foglio') || !e.offsetParent) continue; const r = e.getBoundingClientRect(); if (r.width && (r.right > vw + 2 || r.left < -2) && W.getComputedStyle(e).visibility !== 'hidden') fuori.push(`${e.tagName.toLowerCase()}.${(e.className || '').toString().slice(0, 14)} "${e.textContent.trim().slice(0, 22)}" ${Math.round(r.left)}…${Math.round(r.right)}/${vw}`); }
+  if (d.documentElement.scrollWidth > vw + 1) fuori.unshift(`SCORRE IN ORIZZONTALE ${d.documentElement.scrollWidth}/${vw}`);
+  if (err.length || fuori.length) esito.push(`${p || 'home'} @${w}: ${[...new Set(err)].slice(0, 4).join(' | ')} ${[...new Set(fuori)].slice(0, 5).join(' ; ')}`); f.remove();
+}
+for (const w of larghe) for (let i = 0; i < pagine.length; i += 3) await Promise.all(pagine.slice(i, i + 3).map(p => una(p, w)));
+document.querySelector('#o').textContent = esito.join('\n') || 'tutto a posto'; document.title = 'finito';
+</script></html>

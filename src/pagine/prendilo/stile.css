@@ -1,0 +1,19 @@
+:root { --fondo: #3ee0a0; --ink: #04221a; --acc: #ff5a5a; --voce: "prendilo"; --rag: 18px; --tenue: #0c4433; }
+.presa { height: 100svh; min-height: 600px; overflow: hidden; background: radial-gradient(70% 70% at 50% 42%, #a6f7d6, #3ee0a0 62%, #25c387); }
+.presa canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.presa h1 { position: absolute; left: var(--lato); bottom: clamp(18px, 4vh, 44px); font-size: clamp(74px, 15.500vw, 300px); font-weight: 900; line-height: .84; letter-spacing: -.015em; }
+.incolla { position: absolute; right: var(--lato); bottom: clamp(26px, 5vh, 58px); width: min(430px, calc(100vw - 2 * var(--lato))); display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.incolla input { min-width: 0; min-height: 58px; padding: 0 20px; border: 0; border-radius: 18px; background: #fff; font-weight: 600; } .incolla input::placeholder { color: #45675b; }
+.incolla .btn { min-height: 58px; border-radius: 18px; } .incolla p { grid-column: 1 / -1; min-height: 3.100em; font-weight: 650; }
+@media (max-width: 900px) { .presa h1 { bottom: auto; top: 78px; font-size: 21vw; } }
+.scatti { position: relative; min-height: 100svh; background: #04221a; color: #eafff6; --ink: #eafff6; --fondo: #04221a; --acc: #3ee0a0; display: flex; align-items: end; overflow: hidden; }
+.scatti canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.sopra { position: relative; width: 100%; padding: 200px var(--lato) clamp(30px, 5vw, 70px); background: linear-gradient(transparent, rgba(4, 34, 26, .86) 46%); display: grid; gap: 14px; }
+.sopra h2 { font-size: clamp(40px, 7.200vw, 132px); font-weight: 900; } .sopra p { max-width: 64ch; font-size: 18px; }
+.sopra label { display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; } .sopra output { font: 900 clamp(38px, 5vw, 86px)/1 var(--voce); min-width: 3.100em; text-align: right; color: #3ee0a0; }
+.sopra input { width: 100%; height: 48px; accent-color: #3ee0a0; }
+.siti { padding: clamp(80px, 10vw, 160px) var(--lato) 0; } .siti h2 { font-size: clamp(30px, 3.400vw, 56px); font-weight: 900; margin-bottom: 24px; }
+.nomi { font: 900 clamp(44px, 9.400vw, 172px)/.98 var(--voce); letter-spacing: -.01em; } .nomi i { font-style: normal; font-weight: 100; color: #0a5a42; } .nomi :is(span, i) { display: inline-block; transition: font-weight .5s var(--esci), transform .5s var(--esci); }
+@media (hover: hover) { .nomi span:hover { font-weight: 100; } .nomi i:hover { font-weight: 900; } }
+.siti dl { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 34px 0 22px; } .siti dl div { display: flex; gap: 12px; align-items: baseline; max-width: 52ch; } .siti dt { font: 100 24px/1 var(--voce); color: #0a5a42; } .siti dt.pieno { font-weight: 900; color: var(--ink); }
+.siti > p:last-child { max-width: 62ch; font-size: 18px; }

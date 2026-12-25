@@ -1,0 +1,21 @@
+<section class="apertura lago" id="lago">
+  <canvas id="acqua" aria-hidden="true"></canvas>
+  <h1 class="solo-lettori">Specchio</h1>
+  <p class="su">Lo schermo del PC su qualsiasi altro schermo di casa.</p>
+  <p class="giu">Chi guarda non installa niente: gli basta un browser.</p>
+</section>
+<section class="regia" id="regia">
+  <h2>Disegna sul PC. Gli altri vedono.</h2>
+  <div class="sala">
+    <figure class="sorgente"><canvas id="lavagna" aria-label="Superficie di disegno"></canvas><figcaption>Il tuo PC. Disegna qui.</figcaption></figure>
+    <button type="button" class="ricevi tv" aria-pressed="true"><canvas></canvas><span>Televisore</span></button>
+    <button type="button" class="ricevi tel" aria-pressed="true"><canvas></canvas><span>Telefono</span></button>
+    <button type="button" class="ricevi tab" aria-pressed="false"><canvas></canvas><span>Tablet</span></button>
+    <button type="button" class="ricevi con" aria-pressed="false"><canvas></canvas><span>Altro computer</span></button>
+  </div>
+  <p id="chi" role="status"></p>
+</section>
+<section class="entra-q">
+  <div class="qrvero">{{qr:specchio/}}</div>
+  <div><h2>Inquadri e guardi.</h2><p>Specchio mostra un QR, un indirizzo e un codice di quattro cifre. Il telefono inquadra, la TV apre l’indirizzo e scrive il codice. Questo QR è vero: porta a questa pagina, prova.</p><p class="codice4 cifre" aria-label="Codice di esempio">4 7 1 9</p></div>
+</section>

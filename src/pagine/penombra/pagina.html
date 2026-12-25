@@ -1,0 +1,31 @@
+<div class="velo" aria-hidden="true"></div>
+<section class="apertura cielo" id="cielo">
+  <canvas id="luna" aria-hidden="true"></canvas>
+  <h1>Penombra</h1>
+  <div class="comando">
+    <p>Lo schermo più buio del minimo. Trascina la luna verso destra: si abbassa anche la luce di questa pagina.</p>
+    <label class="cursore"><span class="solo-lettori">Quanto buio</span><input type="range" id="buio" min="0" max="100" value="0" aria-describedby="fase"><output id="fase">Piena luce</output></label>
+  </div>
+</section>
+<section class="strati" id="strati">
+  <div class="fisso">
+    <div class="pila" aria-hidden="true">
+      <div class="s s0"><i></i><b></b><b></b><b></b><b></b><b></b></div><div class="s s1"></div><div class="s s2"></div>
+    </div>
+    <div class="didas">
+      <article><h2>Questo è lo schermo al minimo.</h2><p>Di notte, a letto, il minimo di Android abbaglia ancora.</p></article>
+      <article><h2>Primo strato: luce extra ridotta.</h2><p>È una funzione di Android che quasi nessuno trova. Penombra la regola e poi si chiude: mentre è attiva non resta niente in esecuzione, e sopravvive al riavvio.</p></article>
+      <article><h2>Secondo strato: l’Eclissi.</h2><p>Un velo nero sopra tutto, fino all’80%. Oltre no, perché Android bloccherebbe i tocchi. Così invece passano attraverso, come il tuo puntatore adesso.</p></article>
+    </div>
+  </div>
+</section>
+<section class="fasi">
+  <h2>Quattro bui già pronti.</h2>
+  <div class="lune" id="lune">
+    <button type="button" data-b="34"><canvas></canvas><b>Quarto</b></button>
+    <button type="button" data-b="58"><canvas></canvas><b>Falce</b></button>
+    <button type="button" data-b="80"><canvas></canvas><b>Luna nuova</b></button>
+    <button type="button" data-b="100"><canvas></canvas><b>Buio pesto</b></button>
+  </div>
+  <p>Con il programma serale si accende e si spegne da sola, alle ore che scegli. Dal riquadro rapido basta un tocco, senza aprire l’app. Non ha il permesso di usare Internet: non può mandare niente a nessuno.</p>
+</section>

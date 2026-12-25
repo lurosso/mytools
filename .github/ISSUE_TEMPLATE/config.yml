@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Compila dal sito
+    url: https://lurosso.github.io/mytools/segnala/
+    about: Il modulo del sito riempie da solo app, versione e dispositivo.

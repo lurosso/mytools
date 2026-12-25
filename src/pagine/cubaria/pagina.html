@@ -1,0 +1,12 @@
+<section class="apertura isola-c" id="isola">
+  <div class="cielo-c" id="cielo" aria-hidden="true"><i class="sole"></i><i class="luna-c"></i></div>
+  <canvas id="mondo" aria-label="Un’isola di cubi: tocca un blocco per romperlo"></canvas><canvas id="pioggia" aria-hidden="true"></canvas>
+  <h1>Cubaria</h1>
+  <div class="cruscotto"><a class="btn gioca" href="gioca/">Gioca adesso</a>
+    <div class="gr" role="group" aria-label="Cosa fai"><button type="button" data-m="rompi" aria-pressed="true">Rompi</button><button type="button" data-m="metti" aria-pressed="false">Costruisci</button></div>
+    <div class="gr" role="group" aria-label="Meteo"><button type="button" data-w="0" aria-pressed="true">Sereno</button><button type="button" data-w="1" aria-pressed="false">Pioggia</button><button type="button" data-w="2" aria-pressed="false">Temporale</button></div>
+    <label><span>Ora</span><input type="range" id="ora" min="0" max="24" step="0.1" value="10"></label></div>
+</section>
+<section class="dentro-c"><h2>Tutto il mondo in un solo file.</h2><ul><li>Pecore, mucche, maiali e galline, ognuno con la sua voce</li><li>Notte, e qualcuno che ringhia nel buio</li><li>Pioggia, neve in quota, tuoni che arrivano dopo il lampo</li><li>Grotte, miniere e attrezzi che si consumano</li><li>Amici nella stessa partita, dal telefono o dal computer</li></ul></section>
+<section class="voce-c" id="voce-c"><div><h2>Chi è vicino si sente.</h2><p>La chat vocale è di prossimità: senti gli amici dalla loro direzione, sempre più piano man mano che si allontanano. Oltre 40 blocchi, silenzio. Muoviti sulla mappa.</p><p class="dove"><b id="vol" class="cifre">100%</b><span id="lato-v">accanto a te</span></p></div><canvas id="mappa-c" aria-hidden="true"></canvas></section>
+<section class="nota-c"><p>Da soli si gioca senza contattare nessun server. Per giocare con gli amici Cubaria si appoggia a ponti pubblici (PeerJS e MQTT) che fanno incontrare i dispositivi.</p></section>

@@ -1,0 +1,140 @@
+// Costruisce il sito in docs/, la cartella che GitHub Pages pubblica. Nessuna dipendenza.
+//   node strumenti/costruisci.mjs
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { app, sistemi } from '../src/dati/app.mjs';
+import { icona, segni } from '../src/dati/icone.mjs';
+import { qrSvg } from '../src/dati/qr.mjs';
+
+const radice = resolve(dirname(fileURLToPath(import.meta.url)), '..'), src = join(radice, 'src'), docs = join(radice, 'docs');
+const SITO = 'https://lurosso.github.io/mytools/', RIL = 'https://github.com/lurosso/mytools/releases/download/';
+const pacchetti = JSON.parse(await readFile(join(src, 'dati', 'pacchetti.json'), 'utf8'));
+const leggi = f => readFile(join(src, f), 'utf8');
+const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const peso = b => b >= 1048576 ? (b / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' MB' : Math.round(b / 1024) + ' KB';
+
+for (const a of app) {
+  a.file ??= (a.pacchetti || []).map(id => { const p = pacchetti[id]; return { ...p, url: p.tag ? `${RIL}${p.tag}/${p.nome}` : '' }; });
+  a.leggero = Math.min(...a.file.filter(f => f.peso).map(f => f.peso));
+}
+
+const caratteri = ['mytools', ...app.map(a => a.slug)];
+const fontCss = `@font-face{font-family:"Manrope";src:url("../font/manrope.woff2") format("woff2");font-weight:500 800;font-display:swap}\n` + caratteri.map(n => `@font-face{font-family:"${n}";src:url("../font/${n}.woff") format("woff");font-weight:100 900;font-display:swap}`).join('\n') + '\n';
+
+const elenco = base => `<dialog class="elenco" id="elenco" aria-label="Tutte le app"><button type="button" class="btn chiudi" data-chiudi>Chiudi</button><ul>${app.map(a => `<li><a href="${base}${a.slug}/" style="font-family:'${a.slug}';--c:${a.col[2] === '#1a0d0b' || a.col[2] === '#0a5cff' || a.col[2] === '#0a6cff' ? a.col[1] === '#0b0f14' || a.col[1] === '#0a1a33' ? '#6fb1ff' : '#ff8d7a' : a.col[2]}">${a.nome}<small>${a.sis.map(s => sistemi[s]).join(', ')}</small></a></li>`).join('')}</ul></dialog>`;
+
+const modulo = (h = 'h2') => `<div class="modulo">
+  <div class="teca" aria-hidden="true"><canvas></canvas><div class="cartellino"><b class="c-nome">App</b><span class="c-tipo"></span><span class="c-testo"></span><span class="c-dove"></span></div></div>
+  <div class="campi"><${h} id="sg-t">Segnala un problema</${h}>
+    <div class="due"><label><span>App</span><select name="app">${app.map(a => `<option value="${a.slug}" data-v="${a.file.find(f => f.v)?.v || ''}">${a.nome}</option>`).join('')}<option value="sito">Questo sito</option></select></label>
+      <label><span>Versione</span><input name="versione" autocomplete="off" maxlength="20"></label></div>
+    <fieldset><legend>Che tipo di problema è?</legend><div class="tipi">${['Si blocca o si chiude', 'Non fa quello che dovrebbe', 'Si vede male', 'Non si scarica o non si installa', 'Ho un’idea'].map((t, i) => `<label><input type="radio" name="tipo" value="${t}"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
+    <label><span>Cosa è successo?</span><textarea name="cosa" maxlength="3500" required placeholder="Per esempio: premo Esporta e la schermata resta bianca."></textarea></label>
+    <label><span>Come si fa a rifarlo? (facoltativo)</span><textarea name="passi" class="corta" maxlength="1500" placeholder="Apro un documento, tocco Condividi, scelgo PDF."></textarea></label>
+    <label><span>Dispositivo</span><input name="ambiente" autocomplete="off" maxlength="160"></label>
+    <p class="dopo">Il dispositivo lo compila il browser: se il problema è su un altro, correggilo. Su GitHub la segnalazione è pubblica, quindi non scrivere password o dati personali.</p>
+    <div class="azioni"><button type="button" class="btn manda">Continua su GitHub</button><button type="button" class="btn chiaro copia">Copia il testo</button></div>
+    <p class="avviso" role="status"></p>
+    <p class="dopo">GitHub chiede un account gratuito. Se non ce l’hai, copia il testo e mandalo a chi ti ha passato l’app.</p></div></div>`;
+
+function scarica(a) {
+  const f = a.file, conSis = Object.keys(a.primo || {}).filter(s => a.primo[s]);
+  const voce = (x, i) => x.url
+    ? `<li><a class="file-b${x.pagina ? ' pag' : ''}" href="${e(x.url)}"${x.pagina ? '' : ` data-file="${e(x.nome)}" data-sis="${x.sis}"`}>${icona(a.slug, 's' + i)}<span><b>${x.pagina ? e(x.nome) : `${x.etichetta || sistemi[x.sis]}`}</b><small>${x.pagina ? sistemi[x.sis] + (x.peso ? ` · ${peso(x.peso)}` : '') : `${e(x.nome)} · ${peso(x.peso)}${x.v ? ` · versione ${x.v}` : ''}`}</small></span>${(x.gioca ? segni.gioca : x.pagina ? segni.dx : segni.giu).replace('<svg', '<svg class="fr"')}</a><p>${e(x.req)}</p>${x.sha256 ? `<details><summary>Impronta SHA-256 per verificare il file</summary><code>${x.sha256}</code></details>` : ''}</li>`
+    : `<li><div class="file-b attesa" aria-disabled="true">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>In arrivo</small></span></div><p>${e(x.req)}</p></li>`;
+  const qr = f.some(x => x.sis === 'android' && x.url) ? `<li class="qr">${qrSvg(`${SITO}${a.slug}/#scarica`)}<p>Sei al computer? Inquadra il codice per aprire questa pagina sul telefono.</p></li>` : '';
+  return `<section class="scarica" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : `Scarica ${a.nome}`}</h2>
+  ${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}
+  <div class="note">${conSis.length ? `<div class="primo"><h3>La prima volta</h3>${conSis.length > 1 ? `<div class="sistemi" role="group" aria-label="Sistema">${conSis.map((s, i) => `<button type="button" data-per="${s}" aria-pressed="${!i}">${sistemi[s]}</button>`).join('')}</div>` : ''}${conSis.map((s, i) => `<div data-primo="${s}"${i ? ' hidden' : ''}><ol>${a.primo[s].map(p => `<li>${e(p)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
+  <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">Il codice è aperto su GitHub</a></p>` : ''}</div></section>`;
+}
+
+const prossima = (a, base) => { const n = app[(app.indexOf(a) + 1) % app.length]; return `<a class="prossima" data-app="${n.slug}" href="${base}${n.slug}/" style="--pc:${n.col[0]};--pi:${n.col[1]};--pf:'${n.slug}'"><img src="${base}img/manifesti/${n.slug}.webp" alt="" width="800" height="1000" loading="lazy" data-manifesto><span><b>${n.nome}</b><span>${e(n.frase)}</span></span></a>`; };
+
+const piede = base => `<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
+<nav aria-label="Piede"><a href="${base}">Galleria</a><a href="${base}#catalogo">Catalogo</a><a href="${base}segnala/">Segnala un problema</a><a href="https://github.com/lurosso/mytools">Codice del sito</a></nav></div></footer>`;
+
+function pagina({ slug = '', cartella, titolo, descr, corpo, base, tema, og, testata = '', dati = '', dopo = '' }) {
+  return `<!doctype html>
+<html lang="it" data-app="${slug}" data-base="${base}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${e(titolo)}</title>
+<meta name="description" content="${e(descr)}">
+<meta name="theme-color" content="${tema}">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="MyTools">
+<meta property="og:title" content="${e(titolo)}"><meta property="og:description" content="${e(descr)}">
+<meta property="og:url" content="${SITO}${slug ? slug + '/' : ''}"><meta property="og:image" content="${SITO}${og}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${base}img/icone/${existsSync(join(src, 'og', slug + '.jpg')) && slug !== 'mytools' ? slug : 'mytools'}.svg" type="image/svg+xml">
+<link rel="preload" href="${base}font/${slug && caratteri.includes(slug) ? slug : 'mytools'}.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="${base}css/caratteri.css"><link rel="stylesheet" href="${base}css/base.css"><link rel="stylesheet" href="${base}css/segnala.css"><link rel="stylesheet" href="${base}${cartella}/stile.css">
+<script type="module" src="${base}js/comune.js"></script><script type="module" src="${base}js/segnala.js"></script>${existsSync(join(src, 'pagine', cartella, 'pagina.js')) ? `<script type="module" src="${base}${cartella}/pagina.js"></script>` : ''}
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata"><nav class="isola" aria-label="Sito"><a class="marchio" href="${base}">MyTools</a></nav><nav class="isola" aria-label="Azioni"><button type="button" data-elenco>Tutte le app</button><button type="button" class="largo" data-segnala="${slug || 'sito'}">Segnala un problema</button>${testata}</nav></header>
+<main id="contenuto">
+${corpo}
+</main>
+${dopo}
+${piede(base)}
+${elenco(base)}
+${cartella === 'segnala' ? '' : `<dialog class="segnala" id="segnala" aria-labelledby="sg-t"><button type="button" class="chiudi" aria-label="Chiudi">${segni.chiudi}</button><form onsubmit="return false">${modulo()}</form></dialog>`}
+${dati}
+</body>
+</html>
+`;
+}
+
+const scrivi = async (f, t) => { const d = join(docs, f); await mkdir(dirname(d), { recursive: true }); await writeFile(d, t); };
+
+await rm(docs, { recursive: true, force: true }); await mkdir(docs, { recursive: true });
+await cp(join(src, 'font'), join(docs, 'font'), { recursive: true });
+await cp(join(src, 'js'), join(docs, 'js'), { recursive: true, filter: f => !f.endsWith('manifesti.js') });
+await cp(join(src, 'css'), join(docs, 'css'), { recursive: true });
+await cp(join(src, 'manifesti'), join(docs, 'img', 'manifesti'), { recursive: true });
+await cp(join(src, 'og'), join(docs, 'img', 'og'), { recursive: true });
+await scrivi('css/caratteri.css', fontCss); await scrivi('.nojekyll', '');
+for (const a of app) await scrivi(`img/icone/${a.slug}.svg`, icona(a.slug, 'f').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'));
+await scrivi('img/icone/mytools.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" rx="17" fill="#101214"/><path d="M8 17l15 6v26L8 55z" fill="#ff3b2f"/><path d="M27 25h7v22h-7z" fill="#f4c81f"/><path d="M38 25h7v22h-7z" fill="#3ee0a0"/><path d="M49 23l15-6v38l-15-6z" fill="#2f7bff"/></svg>');
+
+// home
+{
+  const n = s => app.filter(a => a.sis.includes(s)).length;
+  const conta = { conteggi: `${n('android')} per Android, ${n('win')} per Windows, ${n('tv')} per la TV, ${n('web')} anche nel browser.`, base: './',
+    filtri: ['win', 'android', 'tv', 'web'].map(s => `<button type="button" data-f="${s}" aria-pressed="false">${sistemi[s]}</button>`).join(''),
+    righe: app.map(a => `<li data-sis="${a.sis.join(' ')}"><a class="riga" data-app="${a.slug}" href="./${a.slug}/" style="--c:${a.col[0]};--ci:${a.col[1]};--cf:'${a.slug}'"><b>${a.nome}</b><span class="fr">${e(a.frase)}</span><span class="pi"><span class="icone">${a.sis.map(s => segni[s].replace('aria-hidden="true"', `role="img" aria-label="${sistemi[s]}"`)).join('')}</span><span>${Number.isFinite(a.leggero) ? peso(a.leggero) : ''}</span></span></a></li>`).join('\n'),
+    gettoni: app.flatMap(a => a.file.filter(f => f.peso && !f.pagina && f.peso < 1440 * 1024).map(f => ({ nome: a.file.filter(x => x.peso && !x.pagina).length > 1 ? `${a.nome} ${f.sis === 'win' ? 'PC' : 'Android'}` : a.nome, peso: f.peso }))).sort((x, y) => x.peso - y.peso).map(t => `<button type="button" data-nome="${e(t.nome)}" data-peso="${t.peso}" aria-pressed="false">${e(t.nome)} <small>${Math.round(t.peso / 1024)} KB</small></button>`).join('') };
+  const corpo = (await leggi('pagine/home/pagina.html')).replace(/\{\{(\w+)\}\}/g, (_, k) => conta[k] ?? '');
+  const dati = `<script type="application/json" id="dati">${JSON.stringify(app.map(({ slug, nome, frase, col }) => ({ slug, nome, frase, col }))).replace(/</g, '\\u003c')}</script>`;
+  await scrivi('index.html', pagina({ cartella: 'home', titolo: 'MyTools: ventuno app fatte in casa', descr: 'Ventuno app per Android, Windows, TV e browser. Gratis, senza pubblicità, spesso più leggere di una foto.', corpo, base: './', tema: '#e7eae8', og: 'img/og/mytools.jpg', dati }));
+  await cp(join(src, 'pagine/home/stile.css'), join(docs, 'home/stile.css')); await cp(join(src, 'pagine/home/pagina.js'), join(docs, 'home/pagina.js'));
+}
+
+// una pagina per app
+const mancano = [];
+for (const a of app) {
+  const dir = join(src, 'pagine', a.slug);
+  if (!existsSync(join(dir, 'pagina.html'))) { mancano.push(a.slug); continue; }
+  const corpo = (await readFile(join(dir, 'pagina.html'), 'utf8')).replace(/\{\{icona\}\}/g, icona(a.slug, 'h')).replace(/\{\{segno:(\w+)\}\}/g, (_, k) => segni[k]).replace(/\{\{qr:([^}]*)\}\}/g, (_, k) => qrSvg(SITO + k));
+  await scrivi(`${a.slug}/index.html`, pagina({ slug: a.slug, cartella: a.slug, titolo: `${a.nome} · MyTools`, descr: a.cosa, base: '../', tema: a.col[0], og: `img/og/${a.slug}.jpg`,
+    corpo: `${corpo}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></section>`,
+    testata: a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : 'Scarica'}</a>`, dopo: prossima(a, '../') }));
+  for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
+}
+
+// il gioco: la stessa pagina di Cubaria, con il carattere del sito al posto di quello di Google
+{
+  const f = join(src, 'gioco', 'index.html');
+  if (existsSync(f)) await scrivi('cubaria/gioca/index.html', (await readFile(f, 'utf8')).replace(/<link[^>]+fonts\.(googleapis|gstatic)\.com[^>]*>\s*/g, '').replace('<style>', '<link rel="icon" href="../../img/icone/cubaria.svg" type="image/svg+xml">\n<style>\n@font-face{font-family:"Pixelify Sans";src:url("../../font/cubaria.woff") format("woff");font-weight:100 900}'));
+  else mancano.push('cubaria/gioca');
+}
+
+// segnalazioni e 404
+await scrivi('segnala/index.html', pagina({ cartella: 'segnala', titolo: 'Segnala un problema · MyTools', descr: 'Hai trovato un bug in una delle app? Raccontalo qui: basta un minuto.', base: '../', tema: '#dfe6da', og: 'img/og/mytools.jpg', corpo: (await leggi('pagine/segnala/pagina.html')).replace('{{modulo}}', `<form class="teca-pagina" onsubmit="return false">${modulo('h1')}</form>`) }));
+await cp(join(src, 'pagine/segnala/stile.css'), join(docs, 'segnala/stile.css')); await cp(join(src, 'pagine/segnala/pagina.js'), join(docs, 'segnala/pagina.js'));
+await scrivi('404.html', pagina({ cartella: 'segnala', titolo: 'Pagina non trovata · MyTools', descr: 'Questa pagina non esiste.', base: '/mytools/', tema: '#dfe6da', og: 'img/og/mytools.jpg', corpo: '<section class="persa"><h1>Qui non c’è niente.</h1><p>La pagina è stata spostata oppure l’indirizzo ha un errore.</p><a class="btn" href="/mytools/">Torna alla galleria</a></section>' }).replace(/<script type="module" src="[^"]*segnala\/pagina\.js"><\/script>/, ''));
+console.log(`docs/ pronto${mancano.length ? `, mancano ancora: ${mancano.join(', ')}` : ', tutte le pagine ci sono'}`);

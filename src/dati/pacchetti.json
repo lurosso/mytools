@@ -1,0 +1,235 @@
+{
+ "prendilo-win": {
+  "app": "prendilo",
+  "sis": "win",
+  "nome": "Prendilo-Setup.exe",
+  "v": "1.0.0",
+  "req": "Windows 10 o 11"
+ },
+ "prendilo-apk": {
+  "app": "prendilo",
+  "sis": "android",
+  "nome": "Prendilo.apk",
+  "v": "1.1.0",
+  "req": "Android 10 o successivo, processore a 64 bit"
+ },
+ "easytransfer-win": {
+  "app": "easytransfer",
+  "sis": "win",
+  "nome": "EasyTransfer.exe",
+  "v": "1.1.0",
+  "req": "Windows 10 o 11",
+  "tag": "easytransfer-1.1.0",
+  "peso": 1522688,
+  "sha256": "7dfbeb450b40d876091c56ecb05b19f36276e343d8ca5dc0dc2ea7344c7d2d1f"
+ },
+ "easytransfer-apk": {
+  "app": "easytransfer",
+  "sis": "android",
+  "nome": "EasyTransfer.apk",
+  "v": "1.1.0",
+  "req": "Android 10 o successivo",
+  "tag": "easytransfer-1.1.0",
+  "peso": 62141,
+  "sha256": "e3ef05eded609b1027d1bce80f086a6426d260a661b5460089f7f786ecb212b6"
+ },
+ "easyconnect-win": {
+  "app": "easyconnect",
+  "sis": "win",
+  "nome": "EasyConnect.exe",
+  "v": "1.0.0",
+  "req": "Windows 10 o 11",
+  "tag": "easyconnect-1.0.0",
+  "peso": 1849344,
+  "sha256": "8a604555ee75bd95b3de66dbb56a0ff5d73f71daaf1459df731d44ad24f36319"
+ },
+ "easyconnect-apk": {
+  "app": "easyconnect",
+  "sis": "android",
+  "nome": "EasyConnect.apk",
+  "v": "1.0.0",
+  "req": "Android 10 o successivo",
+  "tag": "easyconnect-1.0.0",
+  "peso": 66134,
+  "sha256": "09dde642901cd4e729d025b26759ebf81d51b04662296c8e24cb95e98009a130"
+ },
+ "seccam-win": {
+  "app": "seccam",
+  "sis": "win",
+  "nome": "SecCam.exe",
+  "v": "1.0",
+  "req": "Windows 11",
+  "tag": "seccam-1.0",
+  "peso": 768512,
+  "sha256": "76b3360bc4f327c7dfd41bcb501e2bcead572c680341aab61029d0ade24088ce"
+ },
+ "seccam-apk": {
+  "app": "seccam",
+  "sis": "android",
+  "nome": "SecCam.apk",
+  "v": "1.0",
+  "req": "Android 9 o successivo, processore a 64 bit",
+  "tag": "seccam-1.0",
+  "peso": 652720,
+  "sha256": "96162a9d0cb130d28fdd0653e3fbe12a011c56635b87f34f05db695e4a7880a7"
+ },
+ "specchio-win": {
+  "app": "specchio",
+  "sis": "win",
+  "nome": "Specchio.exe",
+  "v": "0.1.1",
+  "req": "Windows 10 o 11",
+  "tag": "specchio-0.1.1",
+  "peso": 4336128,
+  "sha256": "048c94bb602b3bf2086e38a4392a1261a031dd0b910bd5fae81badbf2be468f2"
+ },
+ "screencare-apk": {
+  "app": "screencare",
+  "sis": "android",
+  "nome": "ScreenCare.apk",
+  "v": "1.0",
+  "req": "Android 10 o successivo, telefono e TV",
+  "tag": "screencare-1.0",
+  "peso": 74431,
+  "sha256": "a8895f1a35d2784d8e738aef3168b4b967af96b75972fe50f957ce521899ef03"
+ },
+ "remoteio-apk": {
+  "app": "remoteio",
+  "sis": "android",
+  "nome": "RemoteIO.apk",
+  "v": "1.0",
+  "req": "Android 9 o successivo",
+  "tag": "remoteio-1.0",
+  "peso": 239883,
+  "sha256": "702e40d2d9f91c1342e673feaff26a42806794e0e71abe267a3e0a4c107e7405"
+ },
+ "remoteio-win": {
+  "app": "remoteio",
+  "sis": "win",
+  "nome": "RemoteIO-PC.exe",
+  "v": "1.0",
+  "req": "Windows 10 o 11, solo per il Wi-Fi",
+  "tag": "remoteio-1.0",
+  "peso": 27136,
+  "sha256": "35e38195f42e4854e017934000d46955f280c19fa4e68b37e803153af8cc52eb"
+ },
+ "pockettv-win": {
+  "app": "pockettv",
+  "sis": "win",
+  "nome": "PocketTV.exe",
+  "v": "3.1",
+  "req": "Windows 10 o 11"
+ },
+ "pockettv-apk": {
+  "app": "pockettv",
+  "sis": "android",
+  "nome": "PocketTV.apk",
+  "v": "3.1",
+  "req": "Android 5 o successivo, anche TV box"
+ },
+ "rectask-win": {
+  "app": "rectask",
+  "sis": "win",
+  "nome": "RecTask.exe",
+  "v": "1.0",
+  "req": "Windows 10 o 11",
+  "tag": "rectask-1.0",
+  "peso": 61952,
+  "sha256": "72585a87f4288313e5b08608c969aa9e5ee40d5c3edf71071414ae2e1b558237"
+ },
+ "rectask-apk": {
+  "app": "rectask",
+  "sis": "android",
+  "nome": "RecTask.apk",
+  "v": "1.0",
+  "req": "Android 8 o successivo"
+ },
+ "sint-win": {
+  "app": "sint",
+  "sis": "win",
+  "nome": "Sint.exe",
+  "v": "1.3.4",
+  "req": "Windows 11 (Windows 10 non ancora provato)",
+  "tag": "sint-1.3.4",
+  "peso": 686592,
+  "sha256": "36a88ffd9af36bd190ca0c5809eb7b8aba6f4e4b35c6189f69110735435de20c"
+ },
+ "sint-zip": {
+  "app": "sint",
+  "sis": "win",
+  "nome": "Sint.zip",
+  "v": "1.3.4",
+  "req": "Dentro ci sono Sint, l’estensione per le schede di Firefox e le istruzioni",
+  "etichetta": "Con l’estensione per Firefox",
+  "tag": "sint-1.3.4",
+  "peso": 374786,
+  "sha256": "5ed569b1814454391ba2372540bb8b238c519f721e761dc6d973ec7a88e4fa6e"
+ },
+ "voicerust-win": {
+  "app": "voicerust",
+  "sis": "win",
+  "nome": "VoiceRust.exe",
+  "v": "0.1",
+  "req": "Windows 10 o 11",
+  "tag": "voicerust-0.1",
+  "peso": 13166080,
+  "sha256": "76517d4310eae04936c22cc31aeda67376592b416223040cc5842d2f671ee42d"
+ },
+ "seccamera-win": {
+  "app": "seccamera",
+  "sis": "win",
+  "nome": "SecCamera.exe",
+  "v": "1.0.0",
+  "req": "Windows 10 o 11",
+  "tag": "seccamera-1.0.0",
+  "peso": 8692736,
+  "sha256": "9dfc4657fc6f87e1cad6c7eff4512813e6667416bf58ba271fccb11ed638880d"
+ },
+ "foglio-apk": {
+  "app": "foglio",
+  "sis": "android",
+  "nome": "Foglio.apk",
+  "v": "1.0",
+  "req": "Android 10 o successivo",
+  "tag": "foglio-1.0",
+  "peso": 1483591,
+  "sha256": "dd4e7e75fe3da07237a8eced5e45d429b4f09bf04d5027990c053bfb921ef339"
+ },
+ "calco-apk": {
+  "app": "calco",
+  "sis": "android",
+  "nome": "Calco.apk",
+  "v": "1.0",
+  "req": "Android 8 o successivo, compatibile con ARCore",
+  "tag": "calco-1.0",
+  "peso": 546274,
+  "sha256": "94b4c069d13d5da1d666887ed5b677d416c66206348a3fa0bf0cccd6f68b93d5"
+ },
+ "livella-apk": {
+  "app": "livella",
+  "sis": "android",
+  "nome": "Livella.apk",
+  "v": "1.0",
+  "req": "Android 8 o successivo",
+  "tag": "livella-1.0",
+  "peso": 82657,
+  "sha256": "dc30b5f378ad453b99fa20081484ee497df686471b9370e6f51323c0db146b7f"
+ },
+ "taskmanager-apk": {
+  "app": "taskmanager",
+  "sis": "android",
+  "nome": "TaskManager.apk",
+  "v": "1.2",
+  "req": "Android 12 o successivo"
+ },
+ "stipetto-apk": {
+  "app": "stipetto",
+  "sis": "android",
+  "nome": "Stipetto.apk",
+  "v": "1.3.1",
+  "req": "Android 8 o successivo",
+  "tag": "stipetto-1.3.1",
+  "peso": 3266979,
+  "sha256": "99c848b56f5d0199686e63bee34083ea72c736b51ed871441f7f60358e6771f4"
+ }
+}

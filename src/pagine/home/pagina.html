@@ -1,0 +1,59 @@
+<section class="stanza" id="stanza">
+  <div class="scena">
+    <canvas id="galleria" aria-hidden="true"></canvas>
+    <div class="t0 st" data-st="0">
+      <h1>Ventuno app fatte in casa.</h1>
+      <p>Gratis, senza pubblicità, spesso più leggere di una foto. Scorri, trascina, apri un manifesto.</p>
+    </div>
+    <div class="t1 st" data-st="1"><h2>Ognuna fa un lavoro solo.</h2><p>E lo fa sul tuo dispositivo, senza mandare i tuoi dati in giro.</p></div>
+    <div class="t2 st" data-st="2"><h2>Vanno dove sei tu.</h2><p>{{conteggi}}</p></div>
+    <div class="t3 st" data-st="3"><h2>Disegnate una per una.</h2></div>
+    <p class="t3b st" data-st="3">Ogni app ha la sua pagina, il suo carattere e il suo modo di muoversi.</p>
+    <div class="t4 st" data-st="4"><a id="centro" href="{{base}}biscord/"><b>Biscord</b><span>Chat e chiamate senza un server in mezzo.</span></a></div>
+    <div class="t5 st" data-st="5"><h2>Scegli la tua.</h2></div>
+    <a class="t5b st btn" data-st="5" href="#catalogo">Vai al catalogo</a>
+    <div class="modi" role="group" aria-label="Disposizione della galleria">
+      <button type="button" data-modo="0" aria-label="Tunnel"><svg viewBox="0 0 44 30"><path d="M1 3l7 3v18l-7 3z" fill="#cdbcf7"/><path d="M9.500 7l5 2v12l-5 2z" fill="#f7bccb"/><path d="M16 10h3.500v10H16z" fill="#f8d9a6"/><path d="M21 11h2.500v8H21z" fill="#c3f2c6"/><path d="M25 10h3.500v10H25z" fill="#bfe0fb"/><path d="M30 9l5-2v16l-5-2z" fill="#f9f0a9"/><path d="M36.500 6l6.500-3v24l-6.500-3z" fill="#a9d3fb"/></svg></button>
+      <button type="button" data-modo="1" aria-label="Anello"><svg viewBox="0 0 44 30"><path d="M29 9h9v9h-9z" fill="#a9d3fb"/><path d="M25 3h7v7h-7z" fill="#cdbcf7"/><path d="M19 2h4.500v4.500H19z" fill="#f7bccb"/><path d="M14 5h3v3h-3z" fill="#f8d9a6"/><path d="M11.500 11h2v2h-2z" fill="#c3f2c6"/><path d="M11.500 17h2v2h-2z" fill="#bfe0fb"/><path d="M14 22h3v3h-3z" fill="#f9f0a9"/><path d="M19 23.500h4.500V28H19z" fill="#c3f2c6"/><path d="M25 19h7v7h-7z" fill="#f8d9a6"/></svg></button>
+      <button type="button" data-modo="2" aria-label="Elica"><svg viewBox="0 0 44 30"><path d="M8 5q5 3 10 1v7q-5 2-10-1z" fill="#cdbcf7"/><path d="M26 2q5 2 10-1v7q-5 3-10 1z" fill="#f8d9a6"/><path d="M16 11q6 3 12 0v9q-6 3-12 0z" fill="#a9d3fb"/><path d="M6 17q4 2 8 1v7q-4 1-8-1z" fill="#c3f2c6"/><path d="M30 16q4 1 8-1v8q-4 2-8 1z" fill="#f9f0a9"/><path d="M18 22q5 2 9 0v6q-4 2-9 0z" fill="#f7bccb"/></svg></button>
+      <button type="button" data-modo="3" aria-label="Lente"><svg viewBox="0 0 44 30"><path d="M1 1q5 7 11 8v12q-6 1-11 8z" fill="#f9f0a9"/><path d="M13.500 9h17v12h-17z" fill="#f7bccb"/><path d="M43 1q-5 7-11 8v12q6 1 11 8z" fill="#cdbcf7"/></svg></button>
+      <button type="button" data-modo="4" aria-label="Imbuto"><svg viewBox="0 0 44 30"><path d="M1 1c7 2 6 9 13 9v10c-7 0-6 7-13 9z" fill="#c3f2c6"/><path d="M16.500 7h11v16h-11z" fill="#f7bccb"/><path d="M43 1c-7 2-6 9-13 9v10c7 0 6 7 13 9z" fill="#cdbcf7"/></svg></button>
+      <button type="button" data-modo="5" aria-label="Ventaglio"><svg viewBox="0 0 44 30"><path d="M1 1h12L6 12l-5-4z" fill="#f7bccb"/><path d="M11 5l6 3-4 6-5-3z" fill="#f9f0a9"/><path d="M18 9h8v9h-8z" fill="#a9d3fb"/><path d="M27 14l7 2-2 7-7-2z" fill="#c3f2c6"/><path d="M43 29H31l7-11 5 4z" fill="#f2bdf4"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="catalogo" id="catalogo">
+  <div class="cima">
+    <h2>Il catalogo</h2>
+    <div class="filtri" role="group" aria-label="Filtra per sistema">
+      <button type="button" data-f="" aria-pressed="true">Tutte</button>{{filtri}}
+    </div>
+  </div>
+  <ul id="righe">{{righe}}</ul>
+  <div class="volante" id="volante" aria-hidden="true"><div></div></div>
+</section>
+
+<section class="dischetto" id="dischetto">
+  <div class="dt">
+    <h2>Quante stanno in un floppy?</h2>
+    <p>Un dischetto da 3,5 pollici teneva 1,44 MB. Oggi basta appena per una foto. Riempilo con le app: il peso è quello vero dei file che scarichi.</p>
+    <div class="scelte" id="scelte">{{gettoni}}</div>
+  </div>
+  <div class="df">
+    <div class="floppy" id="floppy">
+      <div class="lamina"><i></i></div>
+      <div class="etichetta"><b>MyTools</b><ol id="contenuto-disco"></ol></div>
+      <i class="tacca"></i>
+    </div>
+    <p class="misura" aria-live="polite"><b id="occupato" class="cifre">0</b> KB su 1.440 <span id="esito"></span></p>
+    <div class="righello"><i id="pieno"></i></div>
+  </div>
+</section>
+
+<section class="richiamo">
+  <canvas id="passeggio" aria-hidden="true"></canvas>
+  <h2>Hai trovato un bug?</h2>
+  <p>Se un’app si blocca, non si apre o fa qualcosa di strano, diccelo. Basta un minuto, e puoi farlo anche senza account.</p>
+  <button type="button" class="btn" data-segnala="">Segnala un problema</button>
+</section>

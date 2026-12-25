@@ -1,0 +1,235 @@
+// Catalogo di MyTools. Pesi, versioni e impronte dei file arrivano da pacchetti.json (vedi strumenti/pacchetti.mjs).
+// sis: win, android, tv, web, linux. col: [fondo, inchiostro, accento] usati da indice, transizioni e tema del browser.
+// primo: cosa succede al primo avvio, per sistema. limiti: detti prima, non dopo. terzi: licenze da citare nelle release.
+
+const FIRMA_WIN = 'Se Windows mostra "Windows ha protetto il PC", scegli Ulteriori informazioni, poi Esegui comunque: il programma non ha la firma a pagamento.';
+const FONTE_APK = 'Apri il file scaricato. Se Android lo chiede, consenti l’installazione da quell’app e torna indietro.';
+
+export const app = [
+  {
+    slug: 'biscord', nome: 'Biscord', col: ['#2b3fe0', '#ffffff', '#f6dfb4'],
+    frase: 'Chat e chiamate senza un server in mezzo.',
+    cosa: 'Chat, server, chiamate vocali e video e schermo condiviso che viaggiano direttamente tra i dispositivi, cifrati. La cronologia resta solo su quelli dei membri.',
+    sis: ['win', 'android', 'linux', 'web'],
+    file: [
+      { sis: 'win', nome: 'Biscord.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.exe', peso: 2334720, req: 'Windows 10 o 11' },
+      { sis: 'android', nome: 'Biscord.apk', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.apk', peso: 1074386, req: 'Android 8 o successivo' },
+      { sis: 'linux', nome: 'AppImage per Linux', url: 'https://github.com/lurosso/biscord/releases/latest', peso: 2279928, req: 'Chrome o Chromium installato', pagina: true },
+      { sis: 'web', nome: 'Apri su iPhone', url: 'https://lurosso.github.io/biscord/', req: 'Safari, poi Condividi e Aggiungi alla schermata Home', pagina: true },
+    ],
+    primo: {
+      win: [FIRMA_WIN, 'Biscord chiede se installarsi: lo fa solo per il tuo utente, senza permessi di amministratore.', 'Crea l’account: la chiave resta sul tuo PC. Salvala, perché senza non si recupera.'],
+      android: [FONTE_APK, 'Crea l’account oppure collegalo a quello del PC da Impostazioni, Dispositivi.'],
+    },
+    limiti: ['I messaggi arrivano quando il destinatario è in linea; quelli persi si sincronizzano dagli altri membri al rientro.', 'Se perdi tutti i dispositivi collegati, l’account non si recupera.', 'I relay che fanno incontrare i dispositivi vedono l’indirizzo IP, mai i contenuti.'],
+  },
+  {
+    slug: 'prendilo', nome: 'Prendilo', col: ['#3ee0a0', '#04221a', '#ffffff'],
+    frase: 'Incolli il link, riconosce il sito e scarica.',
+    cosa: 'Un downloader personale di video e audio: incolli un link, Prendilo riconosce il sito, mostra le qualità disponibili e salva il file.',
+    sis: ['win', 'android'], pacchetti: ['prendilo-win', 'prendilo-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Si installa in pochi secondi solo per il tuo utente, senza permessi di amministratore. Si toglie da Impostazioni, App.', 'I file finiscono in Download, cartella Prendilo.', 'Per TikTok e Reddit serve un accesso: Impostazioni, Usa l’accesso del tuo browser.'],
+      android: [FONTE_APK, 'Da un’altra app tocca Condividi, poi Prendilo: il link arriva già incollato.', 'I video vanno in Galleria, gli audio in Musica.'],
+    },
+    limiti: ['TikTok, Reddit e Vimeo chiedono di essere connessi con un account.', 'I siti cambiano spesso: se uno smette di funzionare, aggiorna il motore dalle Impostazioni.', 'Usalo per contenuti tuoi o che hai il diritto di salvare.'],
+  },
+  {
+    slug: 'easytransfer', nome: 'EasyTransfer', col: ['#e9f2fb', '#0b2a5b', '#e23a3a'],
+    frase: 'File da un dispositivo all’altro, senza Internet.',
+    cosa: 'Manda file e cartelle tra PC e telefono sulla rete di casa. Passano direttamente da uno all’altro, cifrati, senza uscire dalla tua rete.',
+    sis: ['win', 'android'], pacchetti: ['easytransfer-win', 'easytransfer-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Quando Windows chiede l’accesso alla rete, scegli le reti private.', 'Apri EasyTransfer anche sull’altro dispositivo e controlla che il codice sia uguale.'],
+      android: [FONTE_APK, 'Telefono e PC devono stare sulla stessa rete Wi-Fi.', 'La prima volta confronta il codice a sei cifre sui due schermi, poi scegli: è un mio dispositivo, oppure è un amico.'],
+    },
+    limiti: ['I due dispositivi devono essere sulla stessa rete: va bene anche l’hotspot di un telefono.', 'Provata tra PC e telefono con file da 315 MB nei due sensi. La gestione degli amici è nuova e provata solo su emulatore.'],
+  },
+  {
+    slug: 'easyconnect', nome: 'EasyConnect', col: ['#0a5cff', '#ffffff', '#ff8a1f'],
+    frase: 'Schermo, notifiche e file del telefono, sul PC.',
+    cosa: 'Collega il telefono Android al PC: vedi e comandi lo schermo, leggi le notifiche e rispondi, passi appunti, foto e file.',
+    sis: ['win', 'android', 'web'], pacchetti: ['easyconnect-win', 'easyconnect-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Consenti l’accesso alle reti private quando Windows lo chiede.', 'Dal telefono inquadra il codice mostrato nella finestra: apre l’app o la pagina per il browser.'],
+      android: [FONTE_APK, 'Il PC compare da solo se è sulla stessa rete. Confronta il codice e conferma.', 'Ogni funzione si accende a parte, e chiede il suo permesso solo in quel momento.'],
+    },
+    limiti: ['Telefono e PC devono stare sulla stessa rete.', 'Dal browser, senza app, ci sono file, testo e trackpad.', 'Schermo, controllo e risposta alle notifiche sono provati solo su un emulatore, non ancora su un telefono vero. iPhone e Windows 10 sono da provare.'],
+  },
+  {
+    slug: 'seccam', nome: 'SecCam', col: ['#e4e9ee', '#0b0f14', '#0a5cff'],
+    frase: 'La fotocamera del telefono diventa la webcam del PC.',
+    cosa: 'Usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser, in Wi-Fi o con il cavo USB. Si accende solo quando un programma la usa.',
+    sis: ['win', 'android'], pacchetti: ['seccam-win', 'seccam-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Premi Attiva la webcam: Windows chiede il permesso una sola volta.', 'Nel programma che usi scegli la webcam chiamata SecCam.'],
+      android: [FONTE_APK, 'Apri SecCam e lasciala aperta: il PC la trova da solo.', 'Alla prima connessione tocca Consenti sul telefono.'],
+    },
+    limiti: ['La webcam virtuale richiede Windows 11.', 'Il telefono deve avere un processore a 64 bit.', 'Il collegamento con il cavo e le camere USB esterne non sono ancora stati provati a fondo.'],
+  },
+  {
+    slug: 'specchio', nome: 'Specchio', col: ['#0b0c0e', '#eef1f4', '#9fb4c8'],
+    frase: 'Lo schermo del PC su qualsiasi altro schermo.',
+    cosa: 'Trasmette lo schermo di Windows nella rete di casa. Chi guarda apre un indirizzo nel browser: televisore, telefono, tablet, console o un altro computer.',
+    sis: ['win', 'web'], pacchetti: ['specchio-win'],
+    primo: {
+      win: [FIRMA_WIN, 'Premi Trasmetti e consenti l’accesso alla rete.', 'Chi guarda inquadra il QR oppure scrive indirizzo e codice di quattro cifre.'],
+    },
+    terzi: ['Contiene i crate cssparser, selectors, dtoa-short e option-ext, con licenza MPL-2.0, non modificati: il loro codice è su crates.io.'],
+    limiti: ['Trasmette solo da Windows; riceve da ogni dispositivo con un browser recente.', 'È solo visione: mouse e tastiera non tornano indietro.', 'I contenuti protetti, come Netflix, appaiono neri.', 'Usalo in reti di cui ti fidi: la pagina passa in HTTP semplice.', 'Provato finora con due copie sullo stesso PC: con telefoni e TV è da provare. Se lo usi, raccontaci com’è andata.'],
+  },
+  {
+    slug: 'screencare', nome: 'ScreenCare', col: ['#0e1116', '#e9edf3', '#39d0ff'],
+    frase: 'Il telefono in TV, nel formato della TV.',
+    cosa: 'Trasmette siti e schermo del telefono alla TV in 16:9, così i video riempiono lo schermo. Lo stesso file fa da trasmettitore e da ricevitore.',
+    sis: ['android', 'tv'], pacchetti: ['screencare-apk'],
+    primo: {
+      android: [FONTE_APK, 'Installa lo stesso file anche sulla Google TV, per esempio con un’app che invia file alla TV.', 'Apri ScreenCare sui due schermi: la TV compare da sola nell’elenco.'],
+    },
+    limiti: ['Non può mostrare contenuti protetti (Netflix, Prime Video, Disney+).', 'Aprire un’app sulla TV lasciando libero il telefono funziona solo con TV Miracast.', 'Provata finora con due dispositivi Android, non ancora su una Google TV reale: se la provi, facci sapere.'],
+  },
+  {
+    slug: 'remoteio', nome: 'RemoteIO', col: ['#1b0533', '#ffe9c9', '#ff5a1f'],
+    frase: 'Mouse, tastiera e telecomando nel telefono.',
+    cosa: 'Il telefono Android comanda il PC come mouse e tastiera e la TV come telecomando, via Bluetooth, Wi-Fi o infrarossi.',
+    sis: ['android', 'win'], pacchetti: ['remoteio-apk', 'remoteio-win'],
+    primo: {
+      android: [FONTE_APK, 'Con il Bluetooth sul PC non serve installare niente: tocca Collega un PC e poi aggiungi il telefono dalle impostazioni di Windows.', 'Se telefono e PC erano già associati, prima rimuovi il telefono dal PC.'],
+      win: [FIRMA_WIN, 'Serve solo per il collegamento in Wi-Fi.', 'Controlla che il codice sia uguale sui due schermi.'],
+    },
+    limiti: ['Con il Bluetooth si collega un dispositivo alla volta, e solo con l’app aperta.', 'In Wi-Fi Windows non lascia comandare le finestre aperte come amministratore. In Bluetooth sì.', 'Una TV spenta del tutto di solito si accende solo con Bluetooth o infrarossi.', 'È la prima versione e non è ancora stata provata con TV e adattatori veri: se la usi, raccontaci com’è andata.'],
+  },
+  {
+    slug: 'pockettv', nome: 'PocketTV', col: ['#f0503f', '#fff4e2', '#1a0d0b'],
+    frase: 'La TV in diretta, con i numeri al posto giusto.',
+    cosa: 'Televisione in diretta su PC, telefono e TV box: canali nazionali e della tua regione, guida e pausa sulla diretta.',
+    sis: ['win', 'android', 'tv'], pacchetti: ['pockettv-win', 'pockettv-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Scegli la regione: arrivano i canali locali.', 'Frecce per cambiare canale, numeri per saltare, F per lo schermo intero.'],
+      android: [FONTE_APK, 'Su TV box e Google TV usa il telecomando: su e giù cambiano canale, OK apre la lista.'],
+    },
+    limiti: ['I canali arrivano da elenchi pubblici: alcuni possono sparire o cambiare indirizzo.', 'La versione da scaricare non comprende Rai e La7, che non offrono un collegamento libero.', 'Non funziona sulle TV Samsung e LG, che non installano app Android.'],
+  },
+  {
+    slug: 'rectask', nome: 'RecTask', col: ['#15171c', '#eceef2', '#e5484d'],
+    frase: 'Registra quello che fai. Poi lo rifà.',
+    cosa: 'Registra mouse, tastiera o tocchi e li ripete quante volte vuoi. Fa anche da autoclicker. Due app native, senza Internet.',
+    sis: ['win', 'android'], pacchetti: ['rectask-win', 'rectask-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'F8 registra, F9 ripete, F10 clicca da solo. Uno qualsiasi dei tre ferma tutto.', 'La registrazione contiene i tasti premuti, password comprese: se non ti servono, togli la spunta alla tastiera.'],
+      android: [FONTE_APK, 'Premi Attiva e accendi RecTask nell’elenco dell’Accessibilità.', 'Se l’interruttore è grigio: Impostazioni, App, RecTask, menu, Consenti impostazioni con limitazioni.'],
+    },
+    limiti: ['Le posizioni sono quelle dello schermo: per ripetere bene, le finestre devono stare dov’erano.', 'Sul telefono due tocchi quasi attaccati possono sfuggire: in quel caso compare un avviso.'],
+  },
+  {
+    slug: 'sint', nome: 'Sint', col: ['#d3d6d9', '#15161a', '#ff9d2e'],
+    frase: 'Volume, microfono ed equalizzatore accanto all’orologio.',
+    cosa: 'Un’icona vicino all’orologio di Windows con batteria delle cuffie, volume, microfono, mixer per ogni app ed equalizzatore a dieci bande.',
+    sis: ['win'], pacchetti: ['sint-win', 'sint-zip'],
+    primo: {
+      win: [FIRMA_WIN, 'Sint si installa da solo, senza permessi di amministratore, e parte con Windows. Si disattiva dal pannello.', 'Se l’icona finisce nel menu nascosto, trascinala sulla barra.'],
+    },
+    limiti: ['Batteria ed equalizzatore dentro le cuffie: provati con le SteelSeries Arctis Nova 5. Altri modelli sono previsti, ma non ancora provati.', 'Volume, microfono e mixer funzionano con qualsiasi dispositivo audio.', 'Provato su Windows 11. Su Windows 10 dovrebbe andare, ma non è ancora stato verificato.'],
+  },
+  {
+    slug: 'voicerust', nome: 'VoiceRust', col: ['#ff6a3d', '#1a0a06', '#2ee6c5'],
+    frase: 'Trentanove voci e una soundboard in un solo file.',
+    cosa: 'Cambia la voce in tempo reale e suona gli effetti con le scorciatoie, anche con un gioco in primo piano. Nessun account e nessuna telemetria.',
+    sis: ['win'], pacchetti: ['voicerust-win'],
+    primo: {
+      win: [FIRMA_WIN, 'Per farti sentire su Discord o in gioco serve un microfono virtuale: VoiceRust lo installa per te da Impostazioni, scaricando VB-CABLE dal sito ufficiale.', 'Nel programma che usi scegli il microfono chiamato VoiceRust.'],
+    },
+    terzi: ['Contiene i crate symphonia e option-ext, con licenza MPL-2.0, non modificati: il loro codice è su crates.io.'],
+    limiti: ['Le voci che cambiano il tono aggiungono circa 30 millesimi di secondo di ritardo.', 'Niente clonazione di voci: solo effetti sul segnale.'],
+  },
+  {
+    slug: 'seccamera', nome: 'SecCamera', col: ['#0c110e', '#d7e6d2', '#ff4b3e'],
+    frase: 'Il registratore delle tue telecamere, in casa tua.',
+    cosa: 'Registra in continuo le telecamere di casa su un mini PC e le mostra nel browser. Tiene gli ultimi giorni e sovrascrive i più vecchi.',
+    sis: ['win', 'web'], pacchetti: ['seccamera-win'],
+    primo: {
+      win: [FIRMA_WIN, 'Doppio clic e si apre una pagina nel browser. Premi Scopri camere, oppure Aggiungi e incolla l’indirizzo RTSP.', 'Serve ffmpeg: se manca, la pagina spiega come installarlo e non scarica niente da sola.', 'Di serie la vedi solo da quel PC. Per aprirla dal telefono imposta una password.'],
+    },
+    limiti: ['Funziona con telecamere RTSP e ONVIF, cioè quasi tutte quelle da rete.', 'Registra solo il video, senza audio.', 'Provata con un flusso RTSP di prova, non ancora con una telecamera vera.'],
+  },
+  {
+    slug: 'foglio', nome: 'Foglio', col: ['#0a62f0', '#ffffff', '#b9d6ff'],
+    frase: 'Inquadri un foglio, esce un PDF firmato.',
+    cosa: 'Scanner per Android: trova i bordi del foglio, lo raddrizza, toglie ombre e dita, legge il testo, lo firma e crea il PDF.',
+    sis: ['android'], pacchetti: ['foglio-apk'],
+    primo: {
+      android: [FONTE_APK, 'Inquadra il documento: quando i bordi sono sicuri scatta da solo.', 'Il riconoscimento del testo scarica il suo modello da Google Play Services la prima volta.'],
+    },
+    limiti: ['Il testo ricercabile e lo scanner preciso usano Google Play Services.', 'Con poco contrasto tra foglio e tavolo i bordi si sistemano a mano, trascinando i quattro angoli.'],
+  },
+  {
+    slug: 'calco', nome: 'Calco', col: ['#d5dce3', '#0a1a33', '#0a6cff'],
+    frase: 'Giri intorno a un oggetto, ottieni il modello 3D.',
+    cosa: 'Scansione 3D con la sola fotocamera del telefono: giri intorno a un oggetto, Calco costruisce la superficie e la esporta in millimetri.',
+    sis: ['android'], pacchetti: ['calco-apk'],
+    primo: {
+      android: [FONTE_APK, 'Appoggia l’oggetto su un tavolo con un po’ di trama e luce uniforme.', 'Fai un giro all’altezza dell’oggetto, uno più in alto e qualche ripresa da sopra.'],
+    },
+    limiti: ['Serve un telefono compatibile con ARCore e con la sua stima della profondità.', 'Gli oggetti lucidi, trasparenti o neri riescono peggio.'],
+  },
+  {
+    slug: 'livella', nome: 'Livella', col: ['#17181a', '#f4f6ee', '#c8f04a'],
+    frase: 'Venti strumenti di misura in un’app minuscola.',
+    cosa: 'Livella, righello, bussola, fonometro, accordatore, metronomo, torcia e altri strumenti in un’unica app Android scritta senza librerie.',
+    sis: ['android'], pacchetti: ['livella-apk'],
+    primo: {
+      android: [FONTE_APK, 'Tieni premuta l’icona per aprire subito Livella, Bussola, Torcia o Righello.'],
+    },
+    limiti: ['Barometro, luxmetro e metal detector dipendono dai sensori del tuo telefono.', 'Sono strumenti comodi, non certificati: per misure legali o di sicurezza usa quelli veri.'],
+  },
+  {
+    slug: 'penombra', nome: 'Penombra', col: ['#0b1022', '#e3dcc8', '#c59b4f'],
+    frase: 'Lo schermo più buio del minimo.',
+    cosa: 'Abbassa la luminosità di Android sotto il minimo di sistema, con programmi serali e un riquadro rapido. Quando è spenta non resta niente in esecuzione.',
+    sis: ['android'],
+    file: [{ sis: 'android', nome: 'Penombra-1.6.apk', url: 'https://github.com/lurosso/penombra/releases/download/v1.6/Penombra-1.6.apk', peso: 58115, v: '1.6', req: 'Android 12 o successivo' }],
+    codice: 'https://github.com/lurosso/penombra',
+    primo: {
+      android: [FONTE_APK, 'L’Eclissi funziona subito: al primo uso Penombra chiede di mostrarsi sopra le altre app.', 'La luce extra ridotta si sblocca una volta sola dal computer: il comando è scritto nell’app.'],
+    },
+    limiti: ['Senza il passaggio dal computer funziona solo il velo nero, l’Eclissi.', 'Google Play Protect può avvisare che l’app si mostra sopra le altre: è proprio il velo.'],
+  },
+  {
+    slug: 'taskmanager', nome: 'Task Manager', col: ['#0b0a0c', '#f5f1ec', '#ff7a3d'],
+    frase: 'Cosa sta pesando sul telefono, e come toglierlo.',
+    cosa: 'Un task manager per Android in stile Windows: RAM, CPU per core, salute della batteria, app in background e un Boost che le chiude.',
+    sis: ['android'], pacchetti: ['taskmanager-apk'],
+    primo: {
+      android: [FONTE_APK, 'Consenti l’accesso all’utilizzo: serve per vedere le app usate di recente.', 'La modalità avanzata è facoltativa e si attiva una volta dal computer.'],
+    },
+    limiti: ['Senza la modalità avanzata alcuni valori non sono leggibili: l’app lo dice invece di inventarli.', 'Nato su un realme P3 5G: su altri telefoni qualche voce può cambiare.'],
+  },
+  {
+    slug: 'stipetto', nome: 'Stipetto', col: ['#1a1240', '#f5f3ff', '#ff4fa3'],
+    frase: 'Stipendio e spese, un cassetto al mese.',
+    cosa: 'Tieni il conto di stipendi e spese: ogni stipendio apre un mese, ogni spesa ci finisce dentro. Legge le ricevute sul telefono, senza Internet.',
+    sis: ['android'], pacchetti: ['stipetto-apk'],
+    primo: {
+      android: [FONTE_APK, 'Inserisci il primo stipendio: apre il primo mese.', 'I dati stanno solo sul telefono: ogni tanto fai Altro, Esporta backup.'],
+    },
+    limiti: ['Se disinstalli l’app senza backup, i dati si perdono.', 'Le ricevute non sono nel backup: salvale in Galleria se ti servono.'],
+  },
+  {
+    slug: 'cubaria', nome: 'Cubaria', col: ['#7cc4f2', '#1d2b16', '#8fd16a'],
+    frase: 'Un mondo a cubi dentro una pagina sola.',
+    cosa: 'Un gioco di costruzione ed esplorazione a blocchi che gira nel browser: animali, meteo, notte, amici e chat vocale di prossimità.',
+    sis: ['web'],
+    file: [{ sis: 'web', nome: 'Gioca adesso', url: 'gioca/', req: 'Browser recente su PC o telefono', pagina: true, gioca: true }],
+    primo: { web: ['Crea un mondo e scegli un nome.', 'Tieni premuto C per zoomare, V per parlare agli amici vicini.'] },
+    limiti: ['Il mondo resta nel browser che usi: se cancelli i dati del sito, si perde.', 'Se una rete blocca i collegamenti diretti, il gioco va avanti ma la voce no.'],
+  },
+  {
+    slug: 'autobuy', nome: 'AutoBuy EU', col: ['#c8975a', '#1c130a', '#ffd400'],
+    frase: 'Aspetta il prezzo giusto e si ferma prima di pagare.',
+    cosa: 'Un bot per Windows che segue i prodotti della tua lista e, quando tornano disponibili al tuo prezzo, prepara l’ordine e lo verifica.',
+    sis: ['win'], privata: 'AutoBuy usa un account e una carta reali: per questo resta un progetto privato, qui si può solo guardare.',
+    limiti: ['Di serie è in prova: arriva al riepilogo dell’ordine e si ferma.', 'Se il negozio chiede una verifica, si mette in pausa e avvisa.'],
+  },
+];
+
+export const sistemi = { win: 'Windows', android: 'Android', tv: 'TV', web: 'Browser', linux: 'Linux' };

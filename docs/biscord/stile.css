@@ -1,0 +1,22 @@
+:root { --fondo: #2b3fe0; --ink: #ffffff; --acc: #f6dfb4; --voce: "biscord"; --rag: 30px; --tenue: #dfe3ff; }
+.rete { height: 100svh; min-height: 580px; overflow: hidden; }
+.rete canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rete h1 { position: absolute; left: var(--lato); right: var(--lato); top: clamp(82px, 12vh, 140px); display: flex; justify-content: space-between; flex-wrap: wrap; font-size: clamp(50px, 10.500vw, 200px); font-weight: 900; line-height: .9; letter-spacing: -.02em; pointer-events: none; }
+.rete .sotto { position: absolute; inset: auto var(--lato) clamp(28px, 6vh, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.rete .sotto p { max-width: 34ch; font-size: 19px; }
+.rete .btn { background: var(--acc); color: #3a1c10; min-height: 60px; padding: 0 32px; font-size: 18px; }
+@media (hover: hover) { .rete .btn:hover { background: #fff; color: #2b3fe0; } }
+.cifra { background: #f6dfb4; color: #3a1c10; padding: clamp(80px, 10vw, 160px) var(--lato); --ink: #3a1c10; --fondo: #f6dfb4; --acc: #2b3fe0; }
+.cifra h2 { font-size: clamp(40px, 7vw, 124px); font-weight: 900; max-width: 11ch; }
+.scrivi { display: grid; gap: 8px; margin: 34px 0 20px; font-weight: 700; max-width: 640px; }
+.scrivi input { min-height: 60px; padding: 0 22px; font-size: 19px; border: 0; border-radius: 20px; background: #fff; color: #3a1c10; }
+.confronto { position: relative; height: clamp(230px, 31vw, 400px); border-radius: 34px; overflow: hidden; --t: 58%; }
+.lato { position: absolute; inset: 0; padding: clamp(22px, 3vw, 46px); display: flex; flex-direction: column; justify-content: space-between; }
+.lato b { font-size: 17px; } .lato p { overflow-wrap: anywhere; }
+.amici { background: #fff; } .amici p { font: 900 clamp(28px, 4.700vw, 80px)/1.050 var(--voce); }
+.relay { background: #3a1c10; color: #f6dfb4; clip-path: inset(0 0 0 var(--t)); } .relay b { text-align: right; } .relay p { font: 500 clamp(19px, 2.500vw, 42px)/1.250 ui-monospace, Consolas, monospace; }
+.lama { position: absolute; top: 0; bottom: 0; left: var(--t); width: 6px; margin-left: -3px; background: #2b3fe0; pointer-events: none; } .lama::after { content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; translate: -50% -50%; border-radius: 50%; background: #2b3fe0; }
+#taglio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; touch-action: pan-y; } #taglio:focus-visible ~ .lama::after { outline: 3px solid #3a1c10; outline-offset: 3px; }
+.spiega { margin-top: 22px; max-width: 66ch; font-size: 18px; }
+.nastri { background: #3a1c10; color: #f6dfb4; padding: clamp(50px, 6vw, 100px) 0; overflow: hidden; }
+.nastri p { white-space: pre; width: max-content; font: 900 clamp(46px, 9.500vw, 172px)/1.060 var(--voce); will-change: transform; } .nastri p:nth-child(2) { font-weight: 100; color: #fff; }
