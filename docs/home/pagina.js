@@ -76,7 +76,7 @@ const righe = $('#righe'), vol = $('#volante'), qd = $('div', vol); let vx = 0, 
 righe.addEventListener('pointerover', e => { const r = e.target.closest('.riga'); if (!r || dito) return; const q = r.getBoundingClientRect(); r.style.setProperty('--da', e.clientY < q.top + q.height / 2 ? '0%' : '100%'); qd.style.backgroundImage = `url(${base}img/manifesti/${r.dataset.app}.webp)`; vol.classList.add('on'); });
 righe.addEventListener('pointerleave', () => vol.classList.remove('on'));
 if (!dito) ciclo(righe, (_, dt) => { const k = 1 - Math.exp(-dt * 10); vx += (punta.x + 34 - vx) * k; vy += (punta.y - 150 - vy) * k; vr = mix(vr, limita(punta.vx * .012, -16, 16), k); vol.style.transform = `translate(${vx}px,${vy}px) rotate(${vr}deg)`; });
-const filtra = s => { const su = () => { $$('#righe li').forEach(l => { l.hidden = !!s && !l.dataset.sis.split(' ').includes(s); }); $$('.filtri button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === s))); }; document.startViewTransition && !fermo ? document.startViewTransition(su) : su(); };
+const filtra = s => { const su = () => { $$('#righe li').forEach(l => { l.hidden = !!s && !l.dataset.sis.split(' ').includes(s); }); $$('.filtri button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === s))); }; document.startViewTransition && !fermo ? document.startViewTransition(su).ready.catch(() => {}) : su(); };
 $$('.filtri button').forEach(b => b.addEventListener('click', () => filtra(b.dataset.f)));
 
 // ------------------------------------------------------------------ dischetto

@@ -1,7 +1,10 @@
 name: Segnala un problema
 description: Un bug, un comportamento strano o un'idea su una delle app
 title: "[App] "
-labels: ["segnalazione"]
+labels:
+  - segnalazione
+assignees:
+  - lurosso
 body:
   - type: markdown
     attributes:
@@ -10,21 +13,35 @@ body:
         Se arrivi dal sito, i campi sono già compilati: controllali e premi **Create**.
   - type: input
     id: app
-    attributes: { label: App, placeholder: Livella }
-    validations: { required: true }
+    attributes:
+      label: "App"
+      placeholder: "Livella"
+    validations:
+      required: true
   - type: input
     id: tipo
-    attributes: { label: Tipo di problema, placeholder: Si blocca o si chiude }
+    attributes:
+      label: "Tipo di problema"
+      placeholder: "Si blocca o si chiude"
   - type: input
     id: versione
-    attributes: { label: Versione, placeholder: "1.0" }
+    attributes:
+      label: "Versione"
+      placeholder: "1.0"
   - type: input
     id: dispositivo
-    attributes: { label: Dispositivo e sistema, placeholder: Windows 11 oppure modello del telefono e versione di Android }
+    attributes:
+      label: "Dispositivo e sistema"
+      placeholder: "Windows 11, oppure modello del telefono e versione di Android"
   - type: textarea
     id: cosa
-    attributes: { label: Cosa è successo, description: Cosa hai visto e cosa ti aspettavi. Se hai uno screenshot, trascinalo qui. }
-    validations: { required: true }
+    attributes:
+      label: "Cosa è successo"
+      description: "Cosa hai visto e cosa ti aspettavi. Se hai uno screenshot, trascinalo qui."
+    validations:
+      required: true
   - type: textarea
     id: passi
-    attributes: { label: Come si fa a rifarlo, placeholder: "1. Apro...\n2. Tocco..." }
+    attributes:
+      label: "Come si fa a rifarlo"
+      placeholder: "1. Apro...\n2. Tocco..."

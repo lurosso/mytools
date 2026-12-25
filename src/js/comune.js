@@ -22,6 +22,8 @@ $$('a[data-file]').forEach(a => a.addEventListener('click', () => {
 
 // il manifesto cliccato diventa l'apertura della pagina successiva
 document.addEventListener('click', e => { const m = e.target.closest('a[data-app]')?.querySelector('[data-manifesto]'); if (m && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const h = $('.apertura'); if (h) h.style.viewTransitionName = 'none'; m.style.viewTransitionName = 'manifesto'; } });
+// se il browser salta la transizione tra pagine non è un errore: si passa e basta
+for (const n of ['pageswap', 'pagereveal']) addEventListener(n, e => { const v = e.viewTransition; if (v) { v.ready.catch(() => {}); v.finished.catch(() => {}); } });
 addEventListener('pageshow', e => { if (e.persisted) $$('[data-manifesto]').forEach(m => { m.style.viewTransitionName = ''; }); });
 
 // un coleottero passeggia sul bordo del riquadro "Qualcosa non funziona?"
