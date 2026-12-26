@@ -66,12 +66,12 @@ export const app = [
     frase: 'Un indirizzo email da usare e buttare.',
     cosa: 'Crea indirizzi email usa e getta, raccoglie la posta che arriva e mette in evidenza il codice di verifica. Su Android ti avvisa quando arriva posta. Gli indirizzi restano sul tuo dispositivo finché non li butti.',
     sis: ['web', 'android'], pacchetti: ['mailmaker-apk'],
-    file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Un browser recente, su PC, iPhone o Android. Non si installa niente.', pagina: true }],
+    file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Un browser recente: provata in Edge e Firefox, non ancora su iPhone. Non si installa niente.', pagina: true }],
     primo: {
       web: ['Tocca Nuovo indirizzo: è già copiato, incollalo dove serve.', 'La posta compare da sola. Se c’è un codice, toccalo: è copiato.', 'Su iPhone aggiungi la pagina alla schermata Home: Safari cancella i dati dei siti che non apri da una settimana.'],
       android: [FONTE_APK, 'Tocca Nuovo indirizzo: è già copiato, incollalo dove serve.', 'Tocca la campanella per avere gli avvisi: il codice si copia direttamente dalla notifica.', 'Per passare gli indirizzi a un altro dispositivo: Copia l’elenco, poi incollalo in Personalizza o recupera.'],
     },
-    limiti: ['Le caselle sono pubbliche: non c’è password, e chi conosce l’indirizzo può leggerne la posta. Non usarle per account importanti.', 'La posta aspetta poco: un’ora con Guerrilla Mail, 24 ore con Maildrop. Quella arrivata mentre l’app è aperta resta salvata da te.', 'A volte una mail ci mette qualche minuto. Gli avvisi su Android sono fitti per dieci minuti dopo che crei un indirizzo, poi uno ogni quarto d’ora circa; alcune marche li bloccano finché non consenti l’attività in background.', 'Gli avvisi sono provati su emulatore, non ancora su un telefono vero. Su iPhone non ci sono: il sistema ferma le pagine in secondo piano.', 'Alcuni siti rifiutano gli indirizzi usa e getta. Prova con un altro dominio.', 'Dipende da due servizi gratuiti di altri, Guerrilla Mail e Maildrop: se uno chiude, i suoi indirizzi smettono di ricevere.'],
+    limiti: ['Le caselle sono pubbliche: non c’è password, e chi conosce l’indirizzo può leggerne la posta. Non usarle per account importanti.', 'La posta aspetta poco: un’ora con Guerrilla Mail, 24 ore con Maildrop. Quella arrivata mentre l’app è aperta resta salvata da te.', 'A volte una mail ci mette qualche minuto. Gli avvisi su Android sono fitti per dieci minuti dopo che crei un indirizzo, poi uno ogni quarto d’ora circa; alcune marche li bloccano finché non consenti l’attività in background.', 'Gli avvisi sono provati su emulatore, non ancora su un telefono vero. Su iPhone non ci sono: il sistema ferma le pagine in secondo piano.', 'Alcuni siti rifiutano gli indirizzi usa e getta: prova con un altro dominio. Gli allegati non si scaricano dall’app.', 'Dipende da due servizi gratuiti di altri, Guerrilla Mail e Maildrop: se uno chiude, i suoi indirizzi smettono di ricevere.'],
   },
   {
     slug: 'seccam', nome: 'SecCam', col: ['#e4e9ee', '#0b0f14', '#0a5cff'],
@@ -253,7 +253,7 @@ export const app = [
       web: ['Scegli da dove partire: disegno, foto, video, oppure una casa già arredata.', 'Passa da Pianta a 3D, poi a Render: fermati su un’inquadratura e l’immagine si definisce da sola.', 'Il progetto resta in questo browser. Per spostarlo: menu del progetto, Salva una copia su file.'],
       android: [FONTE_APK, 'L’app non ha il permesso di usare Internet: tutto resta sul telefono.'],
     },
-    limiti: ['Le piante ricavate da foto e video vanno controllate con una misura vera: può sfuggire una porta, e la scala può sbagliare fino a circa il 10%.', 'I render usano la scheda video: su un telefono o un PC vecchio ci mettono di più.', 'I controlli sulle stanze sono indicativi: per pratiche e regolamenti comunali serve un tecnico.', 'I progetti non si sincronizzano tra PC e telefono: si passano con un file.'],
+    limiti: ['Le piante ricavate da foto e video vanno controllate con una misura vera: può sfuggire una porta, e la scala può sbagliare fino a circa il 10%. Finora il riconoscimento è provato solo su immagini di prova.', 'I PDF non si aprono direttamente: serve uno screenshot della pianta. I prezzi del preventivo sono d’esempio.', 'I render usano la scheda video: su un telefono o un PC vecchio ci mettono di più.', 'I controlli sulle stanze sono indicativi: per pratiche e regolamenti comunali serve un tecnico.', 'I progetti non si sincronizzano tra PC e telefono: si passano con un file.'],
   },
   {
     slug: 'livella', nome: 'Livella', col: ['#17181a', '#f4f6ee', '#c8f04a'],
