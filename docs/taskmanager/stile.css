@@ -20,9 +20,9 @@
 .fonti { position: relative; padding: clamp(90px, 11vw, 180px) var(--lato); overflow: hidden; isolation: isolate; }
 .fonti h2 { font-size: clamp(42px, 7.600vw, 132px); font-weight: 900; max-width: 10ch; }
 .fonti p { max-width: 56ch; margin: 26px 0 40px; font-size: 18.500px; }
-.aurora { position: absolute; inset: 0; z-index: -1; filter: blur(70px); }
-.aurora i { position: absolute; width: 62vmax; height: 40vmax; border-radius: 50%; opacity: .42; animation: vaga 21s ease-in-out infinite alternate; }
-.aurora i:nth-child(1) { background: #ff7a3d; right: -20vmax; top: -8vmax; } .aurora i:nth-child(2) { background: #ff4d7a; left: -26vmax; bottom: -16vmax; animation-duration: 27s; } .aurora i:nth-child(3) { background: #7a4a10; left: 30vmax; bottom: -20vmax; animation-duration: 33s; }
+.aurora { position: absolute; inset: 0; z-index: -1; }
+.aurora i { position: absolute; width: 96vmax; height: 74vmax; animation: vaga 21s ease-in-out infinite alternate; will-change: transform; }
+.aurora i:nth-child(1) { background: radial-gradient(closest-side, rgba(255, 122, 61, .44), transparent); right: -38vmax; top: -24vmax; } .aurora i:nth-child(2) { background: radial-gradient(closest-side, rgba(255, 77, 122, .42), transparent); left: -44vmax; bottom: -34vmax; animation-duration: 27s; } .aurora i:nth-child(3) { background: radial-gradient(closest-side, rgba(122, 74, 16, .5), transparent); left: 14vmax; bottom: -38vmax; animation-duration: 33s; }
 @keyframes vaga { to { transform: translate(-14vmax, 9vmax) scale(1.2); } }
 .fonti table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 24px; overflow: hidden; background: rgba(11, 10, 12, .72); }
 .fonti :is(th, td) { padding: 17px clamp(14px, 2vw, 28px); text-align: left; font-weight: 500; border-top: 1px solid rgba(245, 241, 236, .12); vertical-align: baseline; } .fonti tr:first-child > * { border-top: 0; }

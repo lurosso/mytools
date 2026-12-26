@@ -3,7 +3,8 @@
 .volo::after { content: ""; position: absolute; inset: auto 0 0; height: 14px; background: var(--strisce); animation: scorre 2.600s linear infinite; }
 @keyframes scorre { to { background-position: 81.200px 0; } }
 .rotta { position: absolute; inset: 0; }
-.busta { position: absolute; left: 0; top: 0; width: 250px; height: 164px; padding: 11px; border-radius: 7px; background: var(--strisce); will-change: transform, filter; box-shadow: 0 26px 40px -20px rgba(11, 42, 91, .5); }
+.busta { position: absolute; left: 0; top: 0; width: 250px; height: 164px; padding: 11px; border-radius: 7px; background: var(--strisce); will-change: transform; box-shadow: 0 26px 40px -20px rgba(11, 42, 91, .5); }
+.busta canvas { position: absolute; left: -10%; top: -15.8%; width: 120%; height: 131.6%; opacity: var(--f, 0); pointer-events: none; } .busta.via { background: none; box-shadow: none; } .busta.via > div { visibility: hidden; }
 .busta > div { position: relative; height: 100%; background: #fdfefe; padding: 16px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; border-radius: 2px; }
 .busta b { font: 900 21px/1.1 var(--voce); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .busta small { font-weight: 650; color: #3d5a86; }
 .busta .fr { position: absolute; right: 10px; top: 10px; width: 46px; height: 54px; display: grid; place-items: center; font: 900 15px/1 var(--voce); color: #fff; background: var(--c); outline: 3px dotted #fdfefe; outline-offset: -2px; }

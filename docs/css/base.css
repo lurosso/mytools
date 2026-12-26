@@ -50,7 +50,8 @@ img { max-width: 100%; }
 .testata { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: flex-start; padding: 14px var(--lato); pointer-events: none; }
 .isola {
   display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 99px; pointer-events: auto; color: var(--ink);
-  background: color-mix(in oklab, var(--fondo) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  /* niente backdrop-filter: sopra una scena a tutto schermo in Firefox costa un terzo dei fotogrammi */
+  background: color-mix(in oklab, var(--fondo) 92%, transparent);
 }
 .isola a, .isola button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 99px; font-size: 15px; font-weight: 650; text-decoration: none; transition: background-color .18s, transform .18s var(--esci); }
 .isola a:active, .isola button:active { transform: scale(.96); }
