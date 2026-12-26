@@ -190,7 +190,10 @@
   "sis": "win",
   "nome": "VoiceRust.exe",
   "v": "0.1",
-  "req": "Windows 10 o 11"
+  "req": "Windows 10 o 11",
+  "tag": "voicerust-0.1",
+  "peso": 13323264,
+  "sha256": "03239e1e067776ac6b6b254e8063c8d8ed3702c885de0eb0d71c95eee5a855d8"
  },
  "seccamera-win": {
   "app": "seccamera",
@@ -219,8 +222,8 @@
   "v": "1.0",
   "req": "Android 8 o successivo, compatibile con ARCore",
   "tag": "calco-1.0",
-  "peso": 546274,
-  "sha256": "94b4c069d13d5da1d666887ed5b677d416c66206348a3fa0bf0cccd6f68b93d5"
+  "peso": 562158,
+  "sha256": "b2800feadfe10d4210a1c123aa6f668ef71a71703898aa579888a1589f7fb596"
  },
  "livella-apk": {
   "app": "livella",

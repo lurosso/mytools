@@ -139,10 +139,10 @@ export const app = [
     cosa: 'Cambia la voce in tempo reale e suona gli effetti con le scorciatoie, anche con un gioco in primo piano. Nessun account e nessuna telemetria.',
     sis: ['win'], pacchetti: ['voicerust-win'],
     primo: {
-      win: [FIRMA_WIN, 'Per farti sentire su Discord o in gioco serve un microfono virtuale: VoiceRust lo installa per te da Impostazioni, scaricando VB-CABLE dal sito ufficiale.', 'Nel programma che usi scegli il microfono chiamato VoiceRust.'],
+      win: [FIRMA_WIN, 'Per farti sentire su Discord o in gioco serve un microfono virtuale: VoiceRust lo installa per te da Impostazioni, scaricando VB-CABLE dal sito ufficiale.', 'Nel programma che usi scegli il microfono chiamato VoiceRust.', 'Se chiudi la finestra continua a funzionare vicino all’orologio: per spegnerlo, tasto destro sull’icona, poi Esci.'],
     },
     terzi: ['Contiene i crate symphonia e option-ext, con licenza MPL-2.0, non modificati: il loro codice è su crates.io.'],
-    limiti: ['Le voci che cambiano il tono aggiungono circa 30 millesimi di secondo di ritardo.', 'Niente clonazione di voci: solo effetti sul segnale.'],
+    limiti: ['Le voci che cambiano il tono aggiungono circa 30 millesimi di secondo di ritardo.', 'Niente clonazione di voci: solo effetti sul segnale.', 'L’icona vicino all’orologio, i suoni di conferma e l’editor dei suoni sono appena arrivati: se qualcosa non va, segnalacelo.'],
   },
   {
     slug: 'seccamera', nome: 'SecCamera', col: ['#0c110e', '#d7e6d2', '#ff4b3e'],
