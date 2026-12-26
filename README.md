@@ -11,6 +11,8 @@ Il sito è statico e senza librerie: HTML, CSS e JavaScript, con WebGL scritto a
 ```
 src/dati/app.mjs         il catalogo: testi, limiti, primo avvio
 src/dati/argomenti.mjs   gli argomenti e le parole con cui si trova ogni app
+src/dati/vetrine.mjs     le vetrine: scena, colori, schermate e didascalie di ogni app
+src/vetrine/             le schermate, una cartella per app
 src/pagine/<app>/        la pagina di ogni app (html, css, js)
 src/js/nucleo.js         ciclo di animazione, puntatore, tele 2D e WebGL
 src/js/galleria.js       la galleria della home e le sue sei disposizioni
@@ -34,6 +36,15 @@ Le immagini si rigenerano aprendo `/__strumenti/manifesti.html?salva` dal server
 2. Aggiorna versione e file in `strumenti/pacchetti.elenco.json`, poi `node strumenti/pacchetti.mjs`: calcola peso e impronta SHA-256.
 3. `node strumenti/costruisci.mjs`, poi commit e push: il sito si aggiorna in un paio di minuti.
 4. `node strumenti/pubblica.mjs` mostra le release da creare, `node strumenti/pubblica.mjs --fai` le crea con i file.
+
+### Le vetrine con le schermate
+
+Ogni pagina ha una vetrina prima della sezione da scaricare. `src/js/vetrina.js` la mette in scena in uno di cinque modi (`scalinata`, `arco`, `sospeso`, `incastro`, `esploso`), scelto in `src/dati/vetrine.mjs`. Per cambiare o aggiungere una schermata:
+
+1. `python strumenti/schermate.py livella bolla=C:/foto/01.png` la rimpicciolisce e la salva al suo posto.
+2. In `vetrine.mjs` aggiungi `['bolla', 'Titolo', 'Una frase.']` alla lista `q` dell'app.
+
+Usa solo dati inventati: niente nomi, indirizzi o messaggi veri. Gli effetti vanno provati anche in Firefox, dove costano caro le ombre sfocate, le sfumature e le maschere su elementi che si muovono.
 
 ## Licenze
 

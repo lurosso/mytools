@@ -40,5 +40,5 @@ export const segni = {
   tv: S('<rect x="3" y="5" width="18" height="12" rx="2.500"/><path d="M9 21h6"/>'),
   web: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
   linux: S('<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M7 9.500l3 2.500-3 2.500M12.500 15H16"/>'),
-  giu: S('<path d="M12 4v13M6 11.500l6 6 6-6"/>'), dx: S('<path d="M4 12h15M13 6l6 6-6 6"/>'), gioca: S('<path d="M8 5l11 7-11 7z" fill="currentColor"/>'), chiudi: S('<path d="M6 6l12 12M18 6L6 18"/>'), cerca: S('<circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.500 15.500L21 21"/>'),
+  giu: S('<path d="M12 4v13M6 11.500l6 6 6-6"/>'), dx: S('<path d="M4 12h15M13 6l6 6-6 6"/>'), gioca: S('<path d="M8 5l11 7-11 7z" fill="currentColor"/>'), chiudi: S('<path d="M6 6l12 12M18 6L6 18"/>'), zoom: S('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'), cerca: S('<circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.500 15.500L21 21"/>'),
 };

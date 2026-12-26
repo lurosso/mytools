@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { app, sistemi, quante } from '../src/dati/app.mjs';
 import { icona, segni } from '../src/dati/icone.mjs';
 import { temi, parole, lente, esempi } from '../src/dati/argomenti.mjs';
+import { vetrine } from '../src/dati/vetrine.mjs';
 import { qrSvg } from '../src/dati/qr.mjs';
 
 const radice = resolve(dirname(fileURLToPath(import.meta.url)), '..'), src = join(radice, 'src'), docs = join(radice, 'docs');
@@ -61,6 +62,23 @@ function scarica(a) {
   <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">${a.codiceTesto || 'Il codice è aperto su GitHub'}</a></p>` : ''}</div></section>`;
 }
 
+// le schermate vere: senza JavaScript sono un elenco da scorrere, con JavaScript una scena (src/js/vetrina.js)
+async function misureWebp(f) {
+  const b = await readFile(f), t = b.toString('latin1', 12, 16);
+  if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (t === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+}
+async function vetrina(a) {
+  const v = vetrine[a.slug]; if (!v) return '';
+  const voci = await Promise.all(v.q.map(async ([f, t, p, strati]) => {
+    const [w, h] = await misureWebp(join(src, 'vetrine', a.slug, f + '.webp'));
+    return `<li${w > h ? ' class="largo"' : ''}${strati ? ` data-strati='${e(JSON.stringify(strati)).replace(/'/g, '&#39;')}'` : ''}><figure><img src="../img/vetrine/${a.slug}/${f}.webp" width="${w}" height="${h}" alt="${e(`${a.nome}, ${t}. ${p}`)}" loading="lazy" decoding="async"><figcaption><b>${e(t)}</b><span>${e(p)}</span></figcaption></figure></li>`;
+  }));
+  const col = ['vf', 'vi', 'va', 'v1', 'v2', 'v3'].filter(k => v[k]).map(k => `--${k}:${v[k]}`).join(';');
+  return `<section class="vetrina ve-${v.stile}" id="vetrina" data-stile="${v.stile}"${v.petali ? ` data-petali='${JSON.stringify(v.petali)}'` : ''}${v.tinte ? ` data-tinte="${v.tinte.join(',')}"` : ''} aria-labelledby="ve-t" style="${col}"><div class="ve-palco">${v.stile === 'sospeso' ? '' : '<canvas class="ve-tela" aria-hidden="true"></canvas>'}<h2 id="ve-t">${e(v.titolo)}</h2><ul class="ve-q">${voci.join('')}</ul><div class="ve-nota" aria-live="polite"><h3></h3><p></p></div><div class="ve-guida" role="group" aria-label="Schermate di ${a.nome}"><button type="button" class="ve-prec" aria-label="Schermata precedente">${segni.dx}</button><div class="ve-tacche">${v.q.map(([, t]) => `<button type="button" aria-label="${e(t)}"><i></i></button>`).join('')}</div><button type="button" class="ve-succ" aria-label="Schermata successiva">${segni.dx}</button><button type="button" class="ve-zoom" aria-label="Ingrandisci la schermata">${segni.zoom}</button></div></div><p class="ve-dice">${e(v.dice)}</p></section>`;
+}
+
 const prossima = (a, base) => { const n = app[(app.indexOf(a) + 1) % app.length]; return `<a class="prossima" data-app="${n.slug}" href="${base}${n.slug}/" style="--pc:${n.col[0]};--pi:${n.col[1]};--pf:'${n.slug}'"><img src="${base}img/manifesti/${n.slug}.webp" alt="" width="800" height="1000" loading="lazy" data-manifesto><span><b>${n.nome}</b><span>${e(n.frase)}</span></span></a>`; };
 
 const piede = base => `<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
@@ -74,13 +92,13 @@ function pagina({ slug = '', cartella, titolo, descr, corpo, base, tema, og, tes
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${e(titolo)}</title>
 <meta name="description" content="${e(descr)}">
-<meta name="theme-color" content="${tema}">
+<meta name="theme-color" content="${tema}"><script>document.documentElement.classList.add('js')</script>
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="MyTools">
 <meta property="og:title" content="${e(titolo)}"><meta property="og:description" content="${e(descr)}">
 <meta property="og:url" content="${SITO}${slug ? slug + '/' : ''}"><meta property="og:image" content="${SITO}${og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}img/icone/${existsSync(join(src, 'og', slug + '.jpg')) && slug !== 'mytools' ? slug : 'mytools'}.svg" type="image/svg+xml">
 <link rel="preload" href="${base}font/${slug && caratteri.includes(slug) ? slug : 'mytools'}.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="${base}css/caratteri.css"><link rel="stylesheet" href="${base}css/base.css"><link rel="stylesheet" href="${base}css/cerca.css"><link rel="stylesheet" href="${base}css/segnala.css"><link rel="stylesheet" href="${base}${cartella}/stile.css">
+<link rel="stylesheet" href="${base}css/caratteri.css"><link rel="stylesheet" href="${base}css/base.css"><link rel="stylesheet" href="${base}css/cerca.css"><link rel="stylesheet" href="${base}css/segnala.css"><link rel="stylesheet" href="${base}${cartella}/stile.css">${vetrine[slug] ? `<link rel="stylesheet" href="${base}css/vetrina.css">` : ''}
 <script type="module" src="${base}js/comune.js"></script><script type="module" src="${base}js/segnala.js"></script>${existsSync(join(src, 'pagine', cartella, 'pagina.js')) ? `<script type="module" src="${base}${cartella}/pagina.js"></script>` : ''}
 </head>
 <body>
@@ -107,6 +125,7 @@ await cp(join(src, 'js'), join(docs, 'js'), { recursive: true, filter: f => !f.e
 await cp(join(src, 'css'), join(docs, 'css'), { recursive: true });
 await cp(join(src, 'manifesti'), join(docs, 'img', 'manifesti'), { recursive: true });
 await cp(join(src, 'og'), join(docs, 'img', 'og'), { recursive: true });
+await cp(join(src, 'vetrine'), join(docs, 'img', 'vetrine'), { recursive: true });
 // l'indice della ricerca, caricato solo quando serve
 const nomiSis = { win: 'Windows PC computer portatile', android: 'Android telefono smartphone tablet cellulare', tv: 'TV televisore televisione', web: 'browser sito pagina iPhone Mac', linux: 'Linux' };
 await scrivi('js/indice.js', `// Scritto da strumenti/costruisci.mjs a partire da src/dati: non modificarlo a mano.\nexport const temi = ${JSON.stringify(temi.map(({ id, nome, t, ti, app }) => ({ id, nome, t, ti, app })))};\nexport const voci = ${JSON.stringify(app.map(a => ({ slug: a.slug, nome: a.nome, frase: a.frase, cosa: a.cosa, sis: a.sis, sistemi: a.sis.map(s => nomiSis[s]).join(' '), parole: parole[a.slug] })))};\nexport const esempi = ${JSON.stringify(esempi)};\n`);
@@ -134,8 +153,8 @@ for (const a of app) {
   if (!existsSync(join(dir, 'pagina.html'))) { mancano.push(a.slug); continue; }
   const corpo = (await readFile(join(dir, 'pagina.html'), 'utf8')).replace(/\{\{icona\}\}/g, icona(a.slug, 'h')).replace(/\{\{segno:(\w+)\}\}/g, (_, k) => segni[k]).replace(/\{\{qr:([^}]*)\}\}/g, (_, k) => qrSvg(SITO + k));
   await scrivi(`${a.slug}/index.html`, pagina({ slug: a.slug, cartella: a.slug, titolo: `${a.nome} · MyTools`, descr: a.cosa, base: '../', tema: a.col[0], og: `img/og/${a.slug}.jpg`,
-    corpo: `${corpo}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></section>`,
-    testata: a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : 'Scarica'}</a>`, dopo: prossima(a, '../') }));
+    corpo: `${corpo}\n${await vetrina(a)}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></section>`,
+    testata: (vetrine[a.slug] ? '<a class="largo" href="#vetrina">Anteprime</a>' : '') + (a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : 'Scarica'}</a>`), dopo: prossima(a, '../') }));
   for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
 }
 

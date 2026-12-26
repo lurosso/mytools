@@ -1,5 +1,5 @@
 // Parti presenti in ogni pagina: elenco delle app, primo avvio dopo lo scaricamento, passaggio alla pagina successiva.
-import { $, $$, tela, ciclo, fermo, dito } from './nucleo.js';
+import { $, $$, tela, ciclo, fermo, dito, appena } from './nucleo.js';
 import { Coleottero } from './coleottero.js';
 
 // ricerca: si apre dalla testata o con il tasto /; il motore si carica la prima volta che serve
@@ -28,6 +28,10 @@ document.addEventListener('click', e => { const m = e.target.closest('a[data-app
 // se il browser salta la transizione tra pagine non è un errore: si passa e basta
 for (const n of ['pageswap', 'pagereveal']) addEventListener(n, e => { const v = e.viewTransition; if (v) { v.ready.catch(() => {}); v.finished.catch(() => {}); } });
 addEventListener('pageshow', e => { if (e.persisted) $$('[data-manifesto]').forEach(m => { m.style.viewTransitionName = ''; }); });
+
+// la vetrina con le schermate si prepara poco prima di arrivarci; fuori dalla vista le sue luci si fermano
+const ve = $('#vetrina');
+if (ve) { appena(ve, () => import('./vetrina.js').then(m => m.vetrina(ve)), '60%'); new IntersectionObserver(v => ve.classList.toggle('gira', v[0].isIntersecting)).observe(ve); }
 
 // un coleottero passeggia sul bordo del riquadro "Qualcosa non funziona?"
 const c = $('.aiuto .insetto');
