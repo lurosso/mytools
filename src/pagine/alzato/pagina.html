@@ -1,0 +1,30 @@
+<section class="apertura sale" id="sale">
+  <canvas id="casa" role="img" aria-label="Il trilocale di esempio di Alzato: dalla pianta disegnata salgono i muri e gli arredi"></canvas>
+  <div class="sa-t"><h1>Alza i&nbsp;muri.</h1><p>Disegni la pianta e la casa viene su da sola, con i mobili e la luce giusta. Trascina la quota.</p><button type="button" class="btn" id="entra-b">Entra in casa</button></div>
+  <div class="quota" id="quota" role="slider" tabindex="0" aria-label="Altezza dei muri" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="270" aria-valuenow="0"><i class="asta"></i><span class="tacca" style="--q:0">pavimento</span><span class="tacca" style="--q:.333">davanzale</span><span class="tacca" style="--q:.778">porta</span><span class="tacca" style="--q:1">soffitto</span><b class="cursore"><span>0,00 m</span></b></div>
+</section>
+<section class="regia" id="entra">
+  <canvas id="stanze" tabindex="0" role="img" aria-label="L’interno del trilocale, ripreso da una regia automatica oppure percorso in prima persona"></canvas><div class="velo" id="velo" aria-hidden="true"></div>
+  <div class="didascalia" id="didascalia"><b>Dal disegno</b><span></span></div>
+  <button type="button" class="mappa" id="mappa" hidden aria-label="Pianta: clicca dove vuoi andare"><img src="pianta.webp" alt="" width="1440" height="1072" loading="lazy"><i></i></button>
+  <div class="ciak"><div class="stili" role="group" aria-label="Stile della ripresa"><button type="button" data-s="auto" aria-pressed="true">Automatico</button><button type="button" data-s="disegno" aria-pressed="false">Dal disegno</button><button type="button" data-s="drone" aria-pressed="false">Drone</button><button type="button" data-s="carrello" aria-pressed="false">Carrello</button><button type="button" data-s="passeggiata" aria-pressed="false">Passeggiata</button><button type="button" data-s="giorno" aria-pressed="false">Un giorno</button><button type="button" data-s="plastico" aria-pressed="false">Plastico</button></div>
+    <div class="comandi"><button type="button" class="btn" id="cammina">Cammina tu</button><button type="button" class="btn chiaro" id="sera">Fai sera</button><span class="salva"><button type="button" class="btn chiaro" id="salva">Salva il video</button><label><span class="solo-lettori">Formato del video</span><select id="formato"><option value="16:9">orizzontale</option><option value="9:16">verticale</option></select></label></span></div><p id="ciak-d" role="status"></p></div>
+</section>
+<section class="cinema" id="cinema">
+  <div class="ci-t"><h2>E questo è il render vero.</h2><p>Stessa casa, ma con il motore di Alzato: ogni fotogramma è calcolato dall’app, luce compresa. Oggi l’app salva le immagini una alla volta; qui sono montate in video.</p>
+    <div class="scene" role="group" aria-label="Scene"><button type="button" data-f="cucina">Cucina, alle quattro</button><button type="button" data-f="soggiorno">Soggiorno, verso sera</button><button type="button" data-f="camera">Camera, al tramonto</button><button type="button" data-f="plastico">La casa dall’alto</button><button type="button" data-f="giorno">Un giorno in otto secondi</button></div></div>
+  <div class="schermo"><video id="proiettore" muted playsinline preload="none" width="1280" height="720" poster="film/cucina.webp"></video></div>
+</section>
+<section class="confronto" id="confronto">
+  <div class="co-t"><h2>Dal disegno alla foto.</h2><p>A sinistra la pianta, a destra il render della stessa casa visto dall’alto. Sono due schermate vere di Alzato, una sopra l’altra: sposta il filo a piombo.</p></div>
+  <div class="passa" id="passa"><img src="render.webp" width="1440" height="1072" alt="Render fotorealistico del trilocale visto dall’alto" loading="lazy" decoding="async"><div class="sopra"><img src="pianta.webp" width="1440" height="1072" alt="La stessa casa nella pianta disegnata" loading="lazy" decoding="async"></div><div class="filo" id="filo" role="slider" tabindex="0" aria-label="Confronto tra pianta e render" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg viewBox="0 0 44 84" aria-hidden="true"><path d="M16 0h12v12H16z" fill="#0f2a22"/><path d="M6 18a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v22L22 84 6 40z" fill="#f5b400"/><path d="M6 40h32L22 84z" fill="#c98f00"/></svg></i></div></div>
+</section>
+<section class="ore" id="ore">
+  <div class="cielo" id="cielo"></div>
+  <div class="or-t"><h2 id="or-h">Che luce c’è alle quattro?</h2><p id="or-p" role="status">Il sole arriva sul tavolo.</p></div>
+  <div class="arco" id="arco" role="slider" tabindex="0" aria-label="Ora del giorno" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><svg viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"><path id="via" d="M20 170Q500 -90 980 170" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/></svg><b class="sole" id="sole"><span>16:00</span></b></div>
+</section>
+<section class="cartiglio">
+  <h2>Cosa entra, cosa esce.</h2>
+  <dl><div><dt>Parti da</dt><dd>Un disegno fatto lì, la foto di una pianta, una scansione, un giro a 360° della stanza con il telefono.</dd></div><div><dt>Oppure</dt><dd>Quattro case già arredate, dal monolocale alla villetta su due piani.</dd></div><div><dt>Dentro</dt><dd>Cento arredi, i materiali veri, il sole del mese e dell’ora che vuoi.</dd></div><div><dt>Porti via</dt><dd>L’immagine del render, la pianta in SVG o DXF per i programmi CAD, il modello GLB per Blender e i visori.</dd></div><div class="firma"><dt>Server usati</dt><dd>Zero</dd></div></dl>
+</section>

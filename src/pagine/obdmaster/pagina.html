@@ -1,0 +1,16 @@
+<section class="apertura raggi" id="raggi">
+  <canvas id="auto" role="img" aria-label="Un’auto vista dall’alto: dove passa lo scanner si vedono motore, cavi e centraline"></canvas>
+  <div class="ra-t"><h1>Guardale dentro.</h1><p>La spia è accesa e non dice perché. Un adattatore nella presa sotto il volante, e il telefono legge gli errori e li traduce. Passa lo scanner sull’auto.</p></div>
+  <div class="trovati" id="trovati"><p id="quanti" role="status">Nessun errore, per ora.</p><ol id="lista"></ol><button type="button" class="btn" id="cancella" hidden>Cancella gli errori</button></div>
+</section>
+<section class="giri" id="giri">
+  <canvas id="conta" aria-hidden="true"></canvas>
+  <div class="gi-t"><h2>Dai gas.</h2><p>I dati dal vivo sono quelli che la centralina sta usando in quell’istante. Tieni premuto e guarda come si muovono insieme.</p><button type="button" class="pedale" id="pedale"><span>Tieni premuto</span></button></div>
+  <dl class="dati" id="dati"><div><dt>Regime motore</dt><dd>830 giri/min</dd></div><div><dt>Velocità</dt><dd>0 km/h</dd></div><div><dt>Carico motore</dt><dd>22 %</dd></div><div><dt>Pedale acceleratore</dt><dd>14 %</dd></div><div><dt>Temperatura liquido</dt><dd>88 °C</dd></div><div><dt>Tensione centralina</dt><dd>14,08 V</dd></div></dl>
+</section>
+<section class="serrature" id="serrature">
+  <div class="se-t"><h2>Legge tutto. Tocca poco, e con prudenza.</h2><p>Sulle auto del gruppo Volkswagen dal 2010 circa può anche cambiare qualche impostazione. Prima salva il valore che c’era, poi scrive, poi rilegge per controllare. Quello che ti tiene in vita non lo tocca. Prova.</p></div>
+  <ul id="chiavi"><li data-ok="1"><button type="button" role="switch" aria-checked="false"><b>Chiusura delle porte in marcia</b><span>Spenta</span></button></li><li data-ok="1"><button type="button" role="switch" aria-checked="true"><b>Luci di cortesia all’apertura</b><span>Accese</span></button></li><li><button type="button" role="switch" aria-checked="true"><b>Airbag</b><span>Solo lettura</span></button></li><li><button type="button" role="switch" aria-checked="true"><b>Freni</b><span>Solo lettura</span></button></li><li><button type="button" role="switch" aria-checked="true"><b>Sterzo</b><span>Solo lettura</span></button></li></ul>
+  <p class="esito" id="chiavi-e" role="status">Tocca un interruttore.</p>
+  <p class="numero"><b>981</b> codici di errore spiegati in italiano, dentro l’app. Funzionano anche in un garage senza segnale.</p>
+</section>

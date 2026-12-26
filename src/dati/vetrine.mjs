@@ -24,6 +24,11 @@ export const vetrine = {
     q: [['casa', 'Cosa è acceso', 'Le stanze, le luci accese e quanto stai consumando adesso.'], ['stanze', 'Ogni luce del suo colore', 'La barra di ogni lampada è della tinta che ha in quel momento.'], ['comodino', 'Il colore', 'Tocchi la tavolozza e la lampada cambia mentre trascini.'], ['pannelli', 'Marche diverse, un posto solo', 'Pannelli, strisce e lampadine si comandano allo stesso modo.'], ['presa', 'Quanto costa', 'Una presa ti dice i watt, e quanto spendi se resta così.'], ['tenda', 'Anche le tende', 'Apri, fermi, chiudi, o scegli a che punto.'], ['aggiungi', 'Le trova lei', 'Cerca intorno a te via Bluetooth e Wi-Fi.']],
   },
 
+  obdmaster: {
+    stile: 'scalinata', vf: '#0b0703', vi: '#ffe9c2', va: '#ffb000', v1: '#ff9a1f', v2: '#ff3b24', v3: '#ffd98a', titolo: 'Un’auto, sedici centraline.', dice: 'Schermate vere, con l’auto dimostrativa dell’app: gli errori sono inventati.',
+    q: [['scansione', 'La scansione', 'L’onda attraversa l’auto e interroga una centralina alla volta.'], ['mappa', 'Dove sta il guasto', 'Rosso se c’è adesso, ambra se è rimasto in memoria.'], ['centraline', 'Centralina per centralina', 'Motore, freni, airbag, porte: ognuna con i suoi errori.'], ['diagnosi', 'Spiegato in italiano', 'Il codice, cosa vuol dire e com’era il motore quando è comparso.'], ['dati', 'Dati dal vivo', 'Giri, temperature, carico: tocchi una voce e diventa un grafico.'], ['permessi', 'Cosa puoi fare', 'Dipende dall’auto e dall’adattatore. Le modifiche partono spente.']],
+  },
+
   // ------------------------------------------------------------ arco
   penombra: {
     stile: 'arco', vf: '#070a16', vi: '#e3dcc8', va: '#c59b4f', v1: '#3b4a86', v2: '#ffe2a6', v3: '#7a5cff', titolo: 'Le fasi, una per una.', dice: 'Schermate vere. Le ultime sono buie perché lo è lo schermo.',
@@ -39,7 +44,7 @@ export const vetrine = {
   },
   taskmanager: {
     stile: 'arco', vf: '#080609', vi: '#f5f1ec', va: '#ff7a3d', v1: '#ff4a6b', v2: '#ffc48a', v3: '#ff7a3d', titolo: 'Il telefono, sotto esame.', dice: ESEMPIO,
-    q: [['sistema', 'Sistema', 'Memoria, frequenza di ogni core, batteria. Un tasto chiude quello che pesa.'], ['processi', 'Processi', 'Le app aperte o in attesa, in ordine di memoria.'], ['batteria', 'Batteria', 'La capacità che le è rimasta, i cicli, la potenza di carica.'], ['risparmio', 'Risparmio', 'Undici impostazioni da controllare, con quanto conta ciascuna.']],
+    q: [['sistema', 'Sistema', 'Memoria, frequenza di ogni core, batteria. «Libera RAM» chiude le app ferme.'], ['processi', 'Processi', 'Le app aperte o in attesa, in ordine di memoria.'], ['batteria', 'Batteria', 'La capacità che le è rimasta, i cicli, la potenza di carica.'], ['risparmio', 'Risparmio', 'Undici impostazioni da controllare, con quanto conta ciascuna.']],
   },
   seccam: {
     stile: 'arco', vf: '#080b10', vi: '#e4e9ee', va: '#3f86ff', v1: '#0a5cff', v2: '#cfe6ff', v3: '#25c1ff', titolo: 'Prima chiede, poi trasmette.', dice: 'Schermate vere. La stanza è quella finta dell’emulatore, gatto compreso.',
@@ -51,6 +56,11 @@ export const vetrine = {
     stile: 'sospeso', vf: '#160d38', vi: '#f5f3ff', va: '#ff4fa3', v1: '#6b3df0', titolo: 'Dentro i cassetti.', dice: 'Schermate vere dell’app, con spese e stipendi inventati.',
     q: [['home', 'Quanto ti rimane', 'Il numero grande è quello che conta, fino al prossimo stipendio.'], ['movimenti', 'Movimenti', 'Ogni spesa con la sua categoria, giorno per giorno.'], ['spesa', 'Una spesa in due tocchi', 'Fa anche le somme: scrivi 7,50 + 4,20 e pensa lui al totale.'], ['storico', 'Giorno per giorno', 'Si vede subito qual è stato il giorno più caro.'], ['mesi', 'Mese per mese', 'Entrate, uscite e quanto è avanzato, da confrontare.'], ['altro', 'Solo su questo telefono', 'Niente account. Esporti una copia quando vuoi.']],
     petali: [[0, .085, .4, .83, .073, -.175, .24, 1.12, 1.2, -6], [0, .075, .195, .56, .08, .165, -.31, .74, .7, 6], [1, .05, .128, .9, .068, -.175, .2, 1.12, 1.2, -6], [2, .12, .495, .76, .075, -.18, -.1, 1.1, 1.3, -7], [2, .035, .845, .95, .06, .17, .3, 1.02, .9, 5], [3, .07, .6, .86, .2, -.18, .2, 1.12, 1.3, -7], [3, .51, .345, .45, .095, .17, .31, .66, .9, 6], [4, .04, .277, .92, .108, -.18, -.08, 1.12, 1.2, -6], [4, .04, .757, .92, .108, .17, .3, .98, 1, 5]],
+  },
+  mailmaker: {
+    stile: 'sospeso', vf: '#f4a5bc', vi: '#3a0b20', va: '#d12f1f', v1: '#fff1f4', titolo: 'Una casella per ogni scusa.', dice: 'Schermate vere dell’app, con mittenti e messaggi inventati.',
+    q: [['casella', 'Il codice, già staccato', 'La posta compare da sola. Se dentro c’è un codice, un tocco e lo copi.'], ['elenco', 'Un francobollo per indirizzo', 'Ognuno ha il suo colore e la nota di dove l’hai usato.'], ['pc', 'Anche nel browser del PC', 'La stessa app in una pagina. Non si installa niente.'], ['inizio', 'Si parte da qui', 'Un tocco e l’indirizzo è pronto, già copiato.']],
+    petali: [[0, .02, .372, .96, .088, -.18, .2, 1.12, 1.3, -6], [0, .03, .096, .94, .178, .165, -.3, .74, .8, 6], [1, .03, .066, .94, .076, -.18, -.12, 1.12, 1.2, -6], [1, .11, .916, .78, .058, .17, .3, 1.04, .9, 5], [2, .285, .03, .42, .19, -.22, .35, 1.1, 1.2, -5], [2, .86, .355, .125, .09, .21, .33, 2.1, 1.2, 6], [3, .14, .25, .72, .155, -.18, .12, 1.08, 1.3, -7], [3, .035, .834, .93, .068, .17, .3, 1.02, .9, 5]],
   },
   easytransfer: {
     stile: 'sospeso', vf: '#dcebfb', vi: '#0b2a5b', va: '#e23a3a', v1: '#ffffff', titolo: 'Un invio, dall’inizio alla fine.', dice: ESEMPIO,
@@ -74,6 +84,10 @@ export const vetrine = {
   },
 
   // ------------------------------------------------------------ incastro
+  alzato: {
+    stile: 'incastro', vf: '#0f2a22', vi: '#eef5f0', va: '#f5b400', tinte: ['#1b3d33', '#f5b400', '#24483d', '#1b3d33'], titolo: 'Una casa, dalla matita alla foto.', dice: 'Schermate vere, con il trilocale già arredato che trovi dentro l’app.',
+    q: [['render', 'Il render', 'Ti fermi su un’inquadratura e l’immagine si definisce da sola, in pochi secondi.'], ['pianta', 'La pianta', 'Muri, porte e quote. I metri quadri si aggiornano mentre disegni.'], ['tre', 'In 3D', 'La giri, togli il tetto, abbassi i muri per guardare dentro.'], ['cammina', 'Cammina', 'Ci entri a piedi e guardi intorno, stanza per stanza.'], ['inizio', 'Da dove parti', 'Un disegno, una foto, un video, oppure una casa già pronta.']],
+  },
   easyconnect: {
     stile: 'incastro', vf: '#0a5cff', vi: '#ffffff', va: '#ffd23f', tinte: ['#ff8a1f', '#7df0c0', '#c9b8ff'], titolo: 'Ogni app, la sua finestra.', dice: 'Schermate vere, con un PC e un telefono d’esempio. Nomi, messaggi e importi sono inventati.',
     q: [['finestre', 'Le app del telefono, sul PC', 'Ognuna nella sua finestra, da spostare e ridimensionare come un programma.'], ['app', 'Si aprono da qui', 'Si configura una volta sola. Poi basta un clic, e il telefono resta libero.'], ['messaggi', 'SMS e notifiche', 'Leggi e rispondi dalla tastiera del PC. Gli avvisi compaiono in alto a destra.'], ['collegato', 'Con l’app Android', 'Scegli cosa vede il PC: notifiche, foto, file, fotocamera.'], ['browser', 'Dal browser, anche su iPhone', 'File e testo nei due sensi, senza installare niente.'], ['trackpad', 'Trackpad', 'Muovi il cursore del PC e comandi la musica.']],

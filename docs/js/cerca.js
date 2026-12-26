@@ -63,6 +63,7 @@ export function cerca(testo, { tema = '', sis = '' } = {}) {
       for (const [peso, ws, scritta] of v.campi) {
         if (w.length < 2 && peso < 10) continue;
         let p = 0; for (const x of ws) p = Math.max(p, peso * somiglia(w, x, !esiste[n]));
+        if (p === 6.8) p = 9; // proprio quella parola: «auto» è la diagnosi dell’auto, prima di AutoBuy
         if (p > max) { altre += max; max = p; da = scritta; } else altre += p;
       }
       if (max > .5) { prese++; somma += max + altre * .06; if (da && !perche && !v.vista.some(x => somiglia(w, x) > .6)) perche = da; }

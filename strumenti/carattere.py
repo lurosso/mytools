@@ -44,6 +44,10 @@ VOCI = {
     "cubaria":     dict(geo="sq", a=dict(t=140, k=.98, r=0, x=560), b=dict(t=140, k=1.2, r=0, x=560)),
     "lume":        dict(geo="di", a=dict(t=42, k=.98, r=1, q=1, sp=1.3, x=500), b=dict(t=112, k=1.0, r=1, q=1, sp=1.15, x=510)),
     "mscleaner":   dict(geo="di", a=dict(t=70, c=1.3, k=.84, r=.74, x=505), b=dict(t=166, c=1.2, k=.96, r=.74, x=540)),
+    "mailmaker":   dict(geo="di", a=dict(t=96, c=1.5, k=.86, r=.3, x=500), b=dict(t=176, c=1.4, k=.98, r=.3, x=525)),
+    "alzato":      dict(geo="di", a=dict(t=62, k=.78, r=.05, x=520), b=dict(t=116, k=.82, r=.05, x=530)),
+    "obdmaster":   dict(geo="sq", a=dict(t=80, k=1.12, r=.42, x=500), b=dict(t=136, k=1.22, r=.42, x=510)),
+    "risacca":     dict(geo="di", a=dict(t=54, k=1.12, r=1, q=1, sp=1.25, x=540), b=dict(t=118, k=1.16, r=1, q=1, sp=1.1, x=545)),
     "autobuy":     dict(geo="di", a=dict(t=148, k=.74, r=.18, x=545), b=dict(t=164, k=.92, r=.18, x=550)),
 }
 BASE = dict(t=110, c=1, k=1, r=.5, q=0, sp=1, sl=0, x=510)

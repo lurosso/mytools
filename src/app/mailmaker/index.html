@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Il browser può parlare solo con i due servizi di posta. Vale anche per le mail aperte, che ereditano queste regole. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.guerrillamail.com https://api.maildrop.cc; img-src 'self' data: https: http:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Indirizzi email usa e getta che puoi salvare e riutilizzare.">
+<meta name="theme-color" content="#f3f3f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme:dark)">
+<title>MailMaker</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-v="start">
+
+<svg hidden>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15A1.5 1.5 0 0 1 4 13.5V6a2 2 0 0 1 2-2h7.5A1.5 1.5 0 0 1 15 5.5"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M4.5 7h15M10 4h4M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/></symbol>
+  <symbol id="bell-icon" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10 21h4"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4h-4"/></symbol>
+</svg>
+
+<aside>
+  <h1><img src="icon.svg" alt="" width="28" height="28">MailMaker</h1>
+
+  <section class="make">
+    <button id="new" class="btn"><svg><use href="#plus"/></svg>Nuovo indirizzo</button>
+    <details id="custom">
+      <summary>Personalizza o recupera<span id="with"></span></summary>
+      <form id="form">
+        <label for="name">Nome, oppure un indirizzo che avevi già</label>
+        <input id="name" placeholder="lascia vuoto per uno a caso" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="hint">
+        <label for="domain">Dominio</label>
+        <select id="domain"></select>
+        <p id="hint"></p>
+        <button class="btn soft">Aggiungi</button>
+      </form>
+    </details>
+  </section>
+
+  <ul id="list"></ul>
+
+  <footer>
+    <p>Caselle pubbliche: chi conosce l'indirizzo può leggerne la posta. Non usarle per account importanti.</p>
+    <button id="export" class="link">Copia l'elenco</button>
+    <button id="install" class="link" hidden>Installa l'app</button>
+  </footer>
+</aside>
+
+<main>
+  <section id="start">
+    <div id="fan" aria-hidden="true"></div>
+    <h2>Un indirizzo da usare al posto del tuo</h2>
+    <p>Crealo con un tocco, incollalo dove serve e leggi qui la posta che arriva. Resta salvato: lo riapri quando vuoi.</p>
+  </section>
+
+  <section id="inbox">
+    <header id="env">
+      <button class="icon back" data-back aria-label="Torna agli indirizzi"><svg><use href="#back"/></svg></button>
+      <div class="who">
+        <p id="addr"></p>
+        <input id="note" placeholder="Per cosa lo usi? Aggiungi una nota" aria-label="Nota" maxlength="60" autocomplete="off" enterkeyhint="done">
+        <div class="acts">
+          <button id="copy-addr" class="btn ink"><svg><use href="#copy"/></svg><span>Copia</span></button>
+          <button id="remove" class="btn bare">Rimuovi</button>
+        </div>
+      </div>
+      <div id="post" aria-hidden="true"></div>
+    </header>
+    <div class="bar">
+      <h2>Posta</h2>
+      <p id="status" role="status"></p>
+      <button id="bell" class="icon" aria-label="Avvisami quando arriva posta" hidden><svg><use href="#bell-icon"/></svg></button>
+      <button id="sync-now" class="icon" aria-label="Controlla adesso"><svg><use href="#sync"/></svg></button>
+    </div>
+    <ul id="mails"></ul>
+    <p id="keep"></p>
+  </section>
+
+  <article id="mail">
+    <div class="bar">
+      <button class="btn bare" data-back><svg><use href="#back"/></svg>Posta</button>
+      <button id="del" class="btn bare"><svg><use href="#bin"/></svg>Elimina</button>
+    </div>
+    <header>
+      <div>
+        <h2 id="subject" tabindex="-1"></h2>
+        <p id="meta"></p>
+      </div>
+      <div id="big-code"></div>
+    </header>
+    <p id="notice"></p>
+    <div id="paper"></div>
+  </article>
+</main>
+
+<div id="toast" role="status"></div>
+</body>
+</html>

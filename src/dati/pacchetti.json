@@ -70,6 +70,58 @@
   "peso": 86614,
   "sha256": "6bfe084653a39738266b3d8d476740e10b6d5c88584af1195c87b9fff3e502dd"
  },
+ "mailmaker-apk": {
+  "app": "mailmaker",
+  "sis": "android",
+  "nome": "MailMaker.apk",
+  "v": "2026.12.27",
+  "req": "Android 11 o successivo",
+  "tag": "mailmaker-2026.12.27",
+  "peso": 45725,
+  "sha256": "64b63e96087cf55c8730b4b26632f8a91ffa7a8857ef97ce1b39db6773af95fe"
+ },
+ "alzato-html": {
+  "app": "alzato",
+  "sis": "win",
+  "nome": "Alzato.html",
+  "v": "1.0.1",
+  "req": "Si apre con un doppio clic in Edge, Chrome o Firefox, anche senza rete",
+  "etichetta": "Per PC, un file solo",
+  "tag": "alzato-1.0.1",
+  "peso": 493898,
+  "sha256": "f4b9770903a41f39f10f974aa5524685c1605ca9f79f6748348e07673f3704e7"
+ },
+ "alzato-apk": {
+  "app": "alzato",
+  "sis": "android",
+  "nome": "Alzato.apk",
+  "v": "1.0.1",
+  "req": "Android 10 o successivo",
+  "tag": "alzato-1.0.1",
+  "peso": 185009,
+  "sha256": "b6965bba5e7035a7a6fb300729a9e113f8928e4a7648753f91f4020e3e420e56"
+ },
+ "obdmaster-apk": {
+  "app": "obdmaster",
+  "sis": "android",
+  "nome": "OBDMaster.apk",
+  "v": "1.0",
+  "req": "Android 8 o successivo, con un adattatore OBD Bluetooth o Wi-Fi"
+ },
+ "risacca-win": {
+  "app": "risacca",
+  "sis": "win",
+  "nome": "Risacca.exe",
+  "v": "1.0",
+  "req": "Windows 10 o 11"
+ },
+ "risacca-apk": {
+  "app": "risacca",
+  "sis": "android",
+  "nome": "Risacca.apk",
+  "v": "1.0",
+  "req": "Android 8 o successivo"
+ },
  "seccam-win": {
   "app": "seccam",
   "sis": "win",
@@ -209,11 +261,11 @@
   "app": "foglio",
   "sis": "android",
   "nome": "Foglio.apk",
-  "v": "1.0",
+  "v": "1.1",
   "req": "Android 10 o successivo",
-  "tag": "foglio-1.0",
-  "peso": 1483591,
-  "sha256": "dd4e7e75fe3da07237a8eced5e45d429b4f09bf04d5027990c053bfb921ef339"
+  "tag": "foglio-1.1",
+  "peso": 1499247,
+  "sha256": "70c80b53d4950d100e9030fee5e13415cb0a0d62f4234a4ccf8f5937c9f377fe"
  },
  "calco-apk": {
   "app": "calco",
@@ -236,11 +288,11 @@
   "app": "taskmanager",
   "sis": "android",
   "nome": "TaskManager.apk",
-  "v": "1.2",
+  "v": "1.3",
   "req": "Android 12 o successivo",
-  "tag": "taskmanager-1.2",
-  "peso": 2226702,
-  "sha256": "8252d6934da6f722a375381381e4756ca317774f8da8ca1ac8208b19acb54d52"
+  "tag": "taskmanager-1.3",
+  "peso": 2293442,
+  "sha256": "7ed670e9e2c4905f971eb80b4c87e9aa862ccc3b3307e57c2346c391d41ce164"
  },
  "stipetto-apk": {
   "app": "stipetto",
@@ -265,5 +317,12 @@
   "nome": "Lume.apk",
   "v": "1.0",
   "req": "Android 8 o successivo"
+ },
+ "lume-win": {
+  "app": "lume",
+  "sis": "win",
+  "nome": "Lume.exe",
+  "v": "1.0",
+  "req": "Windows 10 o 11"
  }
 }

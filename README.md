@@ -1,6 +1,6 @@
 # MyTools
 
-Ventitré app fatte in casa per Android, Windows, TV e browser, ognuna con la sua pagina.
+Ventisette app fatte in casa per Android, Windows, TV e browser, ognuna con la sua pagina.
 
 **[lurosso.github.io/mytools](https://lurosso.github.io/mytools/)** · [Segnala un problema](https://lurosso.github.io/mytools/segnala/) · [Tutti i download](https://github.com/lurosso/mytools/releases)
 

@@ -1,0 +1,244 @@
+/* Base neutra: il colore arriva sempre dal francobollo dell'indirizzo aperto (--ink).
+   Da fermo non si muove nulla: niente animazioni continue, quindi niente lavoro per la scheda video. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --side: #f3f3f4;
+  --fg: #17181b;
+  --mut: #62656d;
+  --line: #e2e2e6;
+  --bad: #b3261e;
+  --pad: max(40px, (100% - 940px) / 2);
+  --top: env(safe-area-inset-top, 0px);       /* tacca e barre del telefono: i colori ci passano sotto, i testi no */
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --out: cubic-bezier(.23, 1, .32, 1);
+  font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+:root, .inked {
+  --tint: color-mix(in oklab, var(--ink, #17181b) 11%, var(--bg));
+  --deep: color-mix(in oklab, var(--ink, #17181b) 80%, #000);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141518; --side: #1c1d21; --fg: #f2f2f4; --mut: #a0a3ad; --line: #2e3037; --bad: #ff9c93; }
+  :root, .inked {
+    --tint: color-mix(in oklab, var(--ink, #888) 27%, var(--bg));
+    --deep: color-mix(in oklab, var(--ink, #888) 42%, #fff);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button, summary, select { cursor: pointer; }
+button { border: 0; background: none; padding: 0; text-align: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+::selection { background: var(--ink); color: #fff; }
+input { caret-color: var(--deep); }
+::placeholder { color: var(--mut); opacity: 1; }
+#list, #mails { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* ── Struttura ── */
+
+body { height: 100dvh; display: grid; grid-template: minmax(0, 1fr) / 316px minmax(0, 1fr); overflow: hidden; background: var(--bg); color: var(--fg); }
+aside { display: flex; flex-direction: column; min-height: 0; padding-top: var(--top); background: var(--side); }
+main { min-width: 0; min-height: 0; }
+main > * { height: 100%; }
+[data-v=start] :is(#inbox, #mail), [data-v=list] :is(#start, #mail), [data-v=inbox] :is(#start, #mail), [data-v=mail] :is(#start, #inbox) { display: none; }
+
+/* ── Comandi ── */
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; white-space: nowrap; transition: transform .16s var(--out), background-color .16s; }
+.btn.ink { background: var(--ink); color: #fff; }
+.btn.soft { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.bare { background: none; color: inherit; padding: 0 12px; }
+.icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; flex: none; transition: transform .16s var(--out), background-color .16s; }
+.btn:active, .icon:active, .code:active { transform: scale(.97); }
+.link { font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 3px; }
+:is(.btn, .icon) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .btn:hover { background: color-mix(in oklab, var(--fg) 86%, var(--bg)); }
+  .btn.ink:hover { background: color-mix(in oklab, var(--ink) 88%, #000); }
+  .btn.soft:hover { background: color-mix(in oklab, var(--fg) 5%, var(--bg)); }
+  :is(.btn.bare, .icon):hover { background: color-mix(in oklab, currentColor 9%, transparent); }
+  .link:hover { text-decoration-color: currentColor; }
+}
+#sync-now.on svg { animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ── Colonna degli indirizzi ── */
+
+h1 { display: flex; align-items: center; gap: 10px; padding: 20px 20px 16px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.make { padding: 0 16px 12px; }
+#new { width: 100%; min-height: 48px; font-size: 16px; }
+summary { padding: 10px 4px 6px; font-size: 13px; font-weight: 600; list-style: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 9px 2px 2px; border: solid; border-width: 0 1.8px 1.8px 0; transform: rotate(-45deg); transition: transform .16s var(--out); }
+[open] > summary::before { transform: rotate(45deg) translate(-2px, -1px); }
+#with { font-weight: 400; color: var(--mut); }
+#with::before { content: " · "; }
+form { display: grid; gap: 6px; padding: 8px 4px 4px; font-size: 14px; }
+form label { font-weight: 600; font-size: 13px; }
+form :is(input, select) { width: 100%; height: 42px; margin-bottom: 6px; padding: 0 12px; border: 1px solid color-mix(in oklab, var(--fg) 28%, transparent); border-radius: 10px; background: var(--bg); }
+form :disabled { opacity: .5; }
+#hint { font-size: 13px; color: var(--mut); margin-bottom: 4px; }
+.bad { color: var(--bad) !important; }
+
+#list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
+.row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 8px; border-radius: 12px; }
+.row .stamp { width: 36px; display: block; }
+.names { display: grid; }
+.names > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.names b { font-weight: 600; }
+.names small { font-size: 13px; color: var(--mut); }
+.count { min-width: 22px; padding: 0 7px; border-radius: 11px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .row:hover { background: color-mix(in oklab, var(--fg) 5%, transparent); } }
+.row[aria-current] { background: var(--tint); }
+.row[aria-current] small { color: var(--deep); }
+footer { padding: 12px 20px calc(16px + var(--bottom)); font-size: 13px; line-height: 1.4; color: var(--mut); }
+footer .link { margin: 8px 16px 0 0; color: var(--fg); }
+
+/* ── Busta: indirizzo, francobollo e timbro ── */
+
+#inbox { display: flex; flex-direction: column; }
+#env { position: relative; display: flex; justify-content: space-between; gap: 96px; padding: calc(32px + var(--top)) var(--pad) 24px; background: var(--tint); }
+#env::after { content: ""; position: absolute; inset: 100% 0 auto; height: 26px; margin-top: -1px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; } /* linguetta */
+.who { min-width: 0; }
+#addr { font: 400 27px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; letter-spacing: -.015em; overflow-wrap: anywhere; user-select: all; }
+#addr b { font-weight: 700; }
+#note { width: 100%; max-width: 380px; margin: 6px 0 16px -8px; padding: 5px 8px; border: 0; border-radius: 8px; background: none; color: var(--deep); text-overflow: ellipsis; transition: background-color .16s; }
+#note::placeholder { color: var(--deep); }
+@media (hover: hover) { #note:hover { background: color-mix(in oklab, var(--deep) 9%, transparent); } }
+#note:focus { background: var(--bg); color: var(--fg); outline-color: var(--deep); }
+.acts { display: flex; gap: 4px; }
+#copy-addr { min-width: 112px; }
+#post { position: relative; flex: none; width: 100px; height: 120px; rotate: 3deg; }
+#post .stamp { width: 100%; display: block; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .18)); }
+.postmark { position: absolute; left: -76px; top: 30px; width: 136px; opacity: .8; rotate: -8deg; }
+.postmark.hit { animation: hit .22s var(--out); }
+@keyframes hit { from { opacity: 0; transform: scale(1.35); } }
+.back { display: none; }
+
+/* ── Elenco della posta ── */
+
+.bar { display: flex; align-items: center; gap: 8px; padding: 18px calc(var(--pad) - 10px) 6px var(--pad); }
+.bar h2 { margin-right: auto; font-size: 17px; font-weight: 700; }
+#status { font-size: 13px; color: var(--mut); text-align: right; }
+#bell[aria-pressed=true] { color: var(--deep); }
+#bell[aria-pressed=true] svg { fill: currentColor; }
+#mails { flex: 1; min-height: 0; overflow-y: auto; padding: 0 calc(var(--pad) - 24px); }
+#mails li { position: relative; }
+#mails li + li::before { content: ""; position: absolute; inset: 0 24px auto; height: 1px; background: var(--line); }
+.letter { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; width: 100%; padding: 13px 24px; border-radius: 12px; }
+.letter > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.letter time { font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.subj, .peek { grid-column: 1 / -1; }
+.peek { font-size: 13px; color: var(--mut); }
+.new :is(.from, .subj) { font-weight: 650; }
+li:has(.code) :is(.subj, .peek) { margin-right: 128px; }
+.new .letter::before { content: ""; position: absolute; left: 7px; top: 19px; width: 9px; height: 9px; border-radius: 50%; background: var(--deep); }
+@media (hover: hover) { .letter:hover { background: color-mix(in oklab, var(--fg) 4%, transparent); } }
+.fresh { animation: drop .26s var(--out); }
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
+#mails .none { display: grid; justify-items: start; gap: 2px; max-width: 52ch; padding: 18px 24px; color: var(--mut); }
+.none b { color: var(--fg); }
+.none .btn { margin-top: 12px; }
+#keep { padding: 12px var(--pad) calc(18px + var(--bottom)); font-size: 13px; color: var(--mut); }
+
+/* Codice di verifica: un francobollo da staccare */
+#mails .code { position: absolute; right: 24px; bottom: 11px; }
+.code { flex: none; border-radius: 6px; transition: transform .16s var(--out); }
+.code span { display: grid; place-items: center; height: 40px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .code:hover span { background: color-mix(in oklab, var(--ink) 88%, #000); } }
+
+/* ── Mail aperta: un foglio sulla scrivania ── */
+
+#mail { display: flex; flex-direction: column; padding-top: var(--top); background: var(--tint); }
+#mail .bar { justify-content: space-between; padding: 14px calc(var(--pad) - 20px) 0; }
+#mail header { display: flex; justify-content: space-between; align-items: start; gap: 20px; padding: 10px calc(var(--pad) - 8px) 16px; }
+#subject { font: 700 22px/1.25 "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+#meta { margin-top: 4px; font-size: 13px; color: var(--deep); overflow-wrap: anywhere; }
+#notice { padding: 0 calc(var(--pad) - 8px) 12px; font-size: 13px; color: var(--deep); }
+#notice:empty { display: none; }
+#paper { flex: 1; min-height: 0; margin: 0 calc(var(--pad) - 16px); border-radius: 12px 12px 0 0; background: #fff; overflow: hidden; }
+iframe { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
+
+/* ── Primo avvio ── */
+
+#start { display: grid; place-content: center; justify-items: center; gap: 10px; padding: 32px; text-align: center; }
+#fan { display: flex; margin-bottom: 22px; }
+#fan .stamp { width: 92px; margin: 0 -9px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .22)); }
+#fan > :first-child { rotate: -9deg; translate: 0 8px; }
+#fan > :last-child { rotate: 9deg; translate: 0 8px; }
+#fan > :nth-child(2) { z-index: 1; }
+#start h2 { font: 700 25px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+#start p { max-width: 46ch; color: var(--mut); text-wrap: pretty; }
+
+/* ── Avvisi ── */
+
+#toast { position: fixed; left: 50%; bottom: calc(24px + var(--bottom)); display: flex; gap: 16px; width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--fg); color: var(--bg); font-weight: 600; box-shadow: 0 6px 20px rgb(0 0 0 / .22); opacity: 0; visibility: hidden; transform: translate(-50%, 12px); transition: opacity .16s, transform .2s var(--out), visibility 0s .2s; }
+#toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+
+/* ── Finestra stretta su PC: francobollo più piccolo, l'indirizzo resta intero ── */
+
+@media (min-width: 760px) and (max-width: 939px) {
+  :root { --pad: 28px; }
+  #env { gap: 64px; }
+  #addr { font-size: 24px; }
+  #post { width: 64px; height: 77px; }
+  .postmark { width: 92px; left: -54px; top: 18px; }
+}
+
+/* ── Telefono: una schermata alla volta, comandi in basso a portata di pollice ── */
+
+@media (max-width: 759px) {
+  :root { font-size: 16px; }
+  body { grid-template-columns: minmax(0, 1fr); }
+  [data-v=list] main, [data-v=inbox] aside, [data-v=mail] aside { display: none; }
+  [data-v=start] { grid-template-rows: minmax(0, 1fr) auto; }
+  [data-v=start] main { order: -1; }
+  [data-v=start] aside { padding-top: 0; }
+  [data-v=start] :is(h1, #list) { display: none; }
+  .make { order: 1; padding: 12px 16px 4px; box-shadow: 0 -1px var(--line); }
+  [data-v=start] .make { box-shadow: none; }
+  #new { min-height: 54px; }
+  form :is(input, select) { height: 48px; font-size: 16px; } /* sotto i 16px l'iPhone ingrandisce la pagina */
+  footer { order: 2; padding: 6px 20px calc(12px + var(--bottom)); }
+  #list { padding: 0 8px; }
+  .row { grid-template-columns: 42px minmax(0, 1fr) auto; padding: 9px 12px; }
+  .row .stamp { width: 42px; }
+  .row[aria-current] { background: none; }
+  .row[aria-current] small { color: var(--mut); }
+  .row:active { background: color-mix(in oklab, var(--fg) 7%, transparent); }
+
+  #env { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: calc(6px + var(--top)) 20px 16px; }
+  .back { display: grid; margin: 0 0 6px -10px; width: 44px; height: 44px; }
+  .who { grid-area: 2 / 1 / 3 / 3; }
+  #addr { font-size: 25px; }
+  #note { font-size: 16px; }
+  .btn { min-height: 46px; }
+  #copy-addr { flex: 1; }
+  #post { width: 60px; height: 72px; margin: 8px 6px 0 0; }
+  .postmark { width: 92px; left: -54px; top: 16px; }
+  .bar { padding: 20px 10px 4px 20px; }
+  #mails { padding: 0; }
+  .letter { padding: 13px 20px; border-radius: 0; }
+  .new .letter::before { left: 6px; width: 8px; height: 8px; }
+  #mails li + li::before { inset: 0 20px auto; }
+  #mails .code { right: 20px; }
+  #mails .none { padding: 18px 20px; }
+  #keep { padding: 10px 20px calc(14px + var(--bottom)); }
+  .icon { width: 44px; height: 44px; }
+  #mail .bar { padding: 4px 8px 0; }
+  #mail header { display: grid; gap: 12px; padding: 6px 20px 14px; }
+  #notice { padding: 0 20px 12px; }
+  #paper { margin: 0 8px; }
+  [data-v=inbox] #inbox, [data-v=mail] #mail { animation: enter .24s var(--out); }
+}
+@keyframes enter { from { opacity: 0; transform: translateX(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01s !important; transition-duration: .01s !important; }
+}

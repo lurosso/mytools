@@ -18,7 +18,7 @@ const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 const peso = b => b >= 1048576 ? (b / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' MB' : Math.round(b / 1024) + ' KB';
 
 for (const a of app) {
-  a.file ??= (a.pacchetti || []).map(id => { const p = pacchetti[id]; return { ...p, url: p.tag ? `${RIL}${p.tag}/${p.nome}` : '' }; });
+  a.file = [...(a.file || []), ...(a.pacchetti || []).map(id => { const p = pacchetti[id]; return { ...p, url: p.tag ? `${RIL}${p.tag}/${p.nome}` : '' }; })];
   a.leggero = Math.min(...a.file.filter(f => f.peso).map(f => f.peso));
 }
 
@@ -160,6 +160,8 @@ for (const a of app) {
     corpo: `${corpo}\n${await vetrina(a)}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></section>`,
     testata: (vetrine[a.slug] ? '<a class="largo" href="#vetrina">Anteprime</a>' : '') + (a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : a.file.some(f => f.url) ? 'Scarica' : 'In arrivo'}</a>`), dopo: prossima(a, '../') }));
   for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
+  // le app che girano nel browser stanno in src/app/<slug>/, cosi' come le produce il loro progetto
+  const viva = join(src, 'app', a.slug); if (existsSync(viva)) await cp(viva, join(docs, a.slug, 'app'), { recursive: true }); else if (a.file.some(f => f.url === './app/')) mancano.push(`${a.slug}/app`);
 }
 
 // il gioco: la stessa pagina di Cubaria, con il carattere del sito al posto di quello di Google

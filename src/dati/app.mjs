@@ -13,9 +13,9 @@ export const app = [
     cosa: 'Chat, server, chiamate vocali e video e schermo condiviso che viaggiano direttamente tra i dispositivi, cifrati. La cronologia resta solo su quelli dei membri.',
     sis: ['win', 'android', 'linux', 'web'],
     file: [
-      { sis: 'win', nome: 'Biscord.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.exe', peso: 2334720, req: 'Windows 10 o 11' },
-      { sis: 'android', nome: 'Biscord.apk', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.apk', peso: 1074386, req: 'Android 8 o successivo' },
-      { sis: 'linux', nome: 'AppImage per Linux', url: 'https://github.com/lurosso/biscord/releases/latest', peso: 2279928, req: 'Chrome o Chromium installato', pagina: true },
+      { sis: 'win', nome: 'Biscord.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.exe', peso: 2356736, req: 'Windows 10 o 11' },
+      { sis: 'android', nome: 'Biscord.apk', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.apk', peso: 1078482, req: 'Android 8 o successivo' },
+      { sis: 'linux', nome: 'AppImage per Linux', url: 'https://github.com/lurosso/biscord/releases/latest', peso: 2284024, req: 'Chrome o Chromium installato', pagina: true },
       { sis: 'web', nome: 'Apri su iPhone', url: 'https://lurosso.github.io/biscord/', req: 'Safari, poi Condividi e Aggiungi alla schermata Home', pagina: true },
     ],
     primo: {
@@ -62,6 +62,18 @@ export const app = [
     limiti: ['Telefono e PC devono stare sulla stessa rete: da fuori casa non si collega.', 'Dal browser, senza app, ci sono file, testo e trackpad.', 'App in finestra e SMS chiedono il debug wireless. Le app delle banche e i video protetti possono restare neri: lo decide l’app.', 'Con Android 10, 11 e 12 le finestre possono fermarsi a schermo spento. La webcam non compare nell’app Fotocamera di Windows né nei programmi a 32 bit.', 'Su un telefono vero, con Android 16, sono provati lo schermo e le app in finestra. Da provare su telefoni veri: configurazione con il codice QR e risposta alle notifiche. Da provare del tutto: iPhone e Windows 10.'],
   },
   {
+    slug: 'mailmaker', nome: 'MailMaker', col: ['#f7b3c6', '#3a0b20', '#d12f1f'],
+    frase: 'Un indirizzo email da usare e buttare.',
+    cosa: 'Crea indirizzi email usa e getta, raccoglie la posta che arriva e mette in evidenza il codice di verifica. Su Android ti avvisa quando arriva posta. Gli indirizzi restano sul tuo dispositivo finché non li butti.',
+    sis: ['web', 'android'], pacchetti: ['mailmaker-apk'],
+    file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Un browser recente, su PC, iPhone o Android. Non si installa niente.', pagina: true }],
+    primo: {
+      web: ['Tocca Nuovo indirizzo: è già copiato, incollalo dove serve.', 'La posta compare da sola. Se c’è un codice, toccalo: è copiato.', 'Su iPhone aggiungi la pagina alla schermata Home: Safari cancella i dati dei siti che non apri da una settimana.'],
+      android: [FONTE_APK, 'Tocca Nuovo indirizzo: è già copiato, incollalo dove serve.', 'Tocca la campanella per avere gli avvisi: il codice si copia direttamente dalla notifica.', 'Per passare gli indirizzi a un altro dispositivo: Copia l’elenco, poi incollalo in Personalizza o recupera.'],
+    },
+    limiti: ['Le caselle sono pubbliche: non c’è password, e chi conosce l’indirizzo può leggerne la posta. Non usarle per account importanti.', 'La posta aspetta poco: un’ora con Guerrilla Mail, 24 ore con Maildrop. Quella arrivata mentre l’app è aperta resta salvata da te.', 'A volte una mail ci mette qualche minuto. Gli avvisi su Android sono fitti per dieci minuti dopo che crei un indirizzo, poi uno ogni quarto d’ora circa; alcune marche li bloccano finché non consenti l’attività in background.', 'Gli avvisi sono provati su emulatore, non ancora su un telefono vero. Su iPhone non ci sono: il sistema ferma le pagine in secondo piano.', 'Alcuni siti rifiutano gli indirizzi usa e getta. Prova con un altro dominio.', 'Dipende da due servizi gratuiti di altri, Guerrilla Mail e Maildrop: se uno chiude, i suoi indirizzi smettono di ricevere.'],
+  },
+  {
     slug: 'seccam', nome: 'SecCam', col: ['#e4e9ee', '#0b0f14', '#0a5cff'],
     frase: 'La fotocamera del telefono diventa la webcam del PC.',
     cosa: 'Usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser, in Wi-Fi o con il cavo USB. Si accende solo quando un programma la usa.',
@@ -85,13 +97,13 @@ export const app = [
   },
   {
     slug: 'mscleaner', nome: 'MsCleaner', col: ['#ffe85e', '#17191f', '#ffe85e'],
-    frase: 'Windows pulito, con un file da meno di un mega.',
+    frase: 'Windows pulito, con un file da un mega.',
     cosa: 'Toglie file inutili, pubblicità e telemetria da Windows, ti disiscrive dalle newsletter e riduce i consumi del PC. Un solo file, niente da installare, e ogni modifica si annulla.',
     sis: ['win'], pacchetti: ['mscleaner-win'],
     primo: {
       win: [FIRMA_WIN, 'Si apre senza permessi di amministratore: solo per le voci con lo scudo Windows chiede conferma.', 'Prima di ogni modifica salva il valore originale: Impostazioni, Annulla tutto riporta il PC com’era.'],
     },
-    limiti: ['È in arrivo perché le voci con lo scudo (servizi, criteri di sistema, punto di ripristino) non sono ancora state provate sul serio.', 'Non tocca di proposito Defender, firewall e Windows Update, e non pulisce il registro.', 'La posta funziona con Gmail, Yahoo, iCloud e gli altri provider IMAP, non con Outlook.com e Microsoft 365.', 'Due linee sommate aiutano i browser e i download in più parti, non un singolo flusso.'],
+    limiti: ['È in arrivo perché le voci con lo scudo (servizi, criteri di sistema, punto di ripristino) non sono ancora state provate sul serio.', 'Non tocca di proposito Defender, firewall e Windows Update, e non pulisce il registro.', 'La posta funziona con Gmail, Yahoo, iCloud e gli altri provider IMAP, non con Outlook.com e Microsoft 365.', 'L’antivirus è spento finché non lo accendi, e affianca Defender: non lo sostituisce.', 'Due linee sommate aiutano i browser e i download in più parti, non un singolo flusso.'],
   },
   {
     slug: 'screencare', nome: 'ScreenCare', col: ['#0e1116', '#e9edf3', '#39d0ff'],
@@ -126,6 +138,16 @@ export const app = [
     limiti: ['I canali arrivano da elenchi pubblici: alcuni possono sparire o cambiare indirizzo.', 'La versione da scaricare non comprende Rai e La7, che non offrono un collegamento libero.', 'Non funziona sulle TV Samsung e LG, che non installano app Android.'],
   },
   {
+    slug: 'obdmaster', nome: 'OBD Master', col: ['#ffb000', '#17110a', '#d4180f'],
+    frase: 'La spia è accesa. Ora scopri perché.',
+    cosa: 'Diagnosi dell’auto dal telefono, con un adattatore OBD generico: legge gli errori delle centraline, li spiega e mostra i dati del motore dal vivo. Pesa meno di una foto.',
+    sis: ['android'], pacchetti: ['obdmaster-apk'],
+    primo: {
+      android: [FONTE_APK, 'Inserisci l’adattatore nella presa OBD e accendi il quadro, a motore spento.', 'Tocca Collega adattatore e consenti il Bluetooth. Senza auto puoi provare quella dimostrativa.', 'Avvia la scansione. In Cosa puoi fare vedi che cosa permettono la tua auto e il tuo adattatore.'],
+    },
+    limiti: ['È in arrivo perché finora ha parlato solo con auto simulate: con un adattatore e un’auto veri è ancora da provare.', 'Gli errori del motore si leggono su quasi tutte le auto; quelli di ogni centralina solo sul gruppo Volkswagen, dal 2004 in poi.', 'Le modifiche sono spente finché non le accendi, e solo su auto del gruppo Volkswagen dal 2010 circa. Airbag, freni e sterzo si leggono soltanto.', 'Sulle Volkswagen dal 2020 circa la protezione SFD blocca le modifiche: l’app legge e lo segnala.'],
+  },
+  {
     slug: 'rectask', nome: 'RecTask', col: ['#15171c', '#eceef2', '#e5484d'],
     frase: 'Registra quello che fai. Poi lo rifà.',
     cosa: 'Registra mouse, tastiera o tocchi e li ripete quante volte vuoi. Fa anche da autoclicker. Due app native, senza Internet.',
@@ -145,6 +167,17 @@ export const app = [
       win: [FIRMA_WIN, 'Sint si installa da solo, senza permessi di amministratore, e parte con Windows. Si disattiva dal pannello.', 'Se l’icona finisce nel menu nascosto, trascinala sulla barra.'],
     },
     limiti: ['Batteria ed equalizzatore dentro le cuffie: provati con le SteelSeries Arctis Nova 5. Altri modelli sono previsti, ma non ancora provati.', 'Volume, microfono e mixer funzionano con qualsiasi dispositivo audio.', 'L’equalizzatore è dentro le Nova 5; con le altre cuffie serve Equalizer APO. Quello del microfono usa VB-CABLE.', 'Sulle Nova 5 porta al massimo il volume del microfono salvato nelle cuffie, e quel valore resta anche se disinstalli Sint.', 'Provato su Windows 11. Su Windows 10 dovrebbe andare, ma non è ancora stato verificato.'],
+  },
+  {
+    slug: 'risacca', nome: 'Risacca', col: ['#ff8a6b', '#06222b', '#fff3e2'],
+    frase: 'La musica va e viene, come le onde.',
+    cosa: 'Un lettore musicale per Android e Windows: i tuoi file, il catalogo libero di Audius, le radio e le playlist che ti porti dietro da altri servizi.',
+    sis: ['android', 'win'], pacchetti: ['risacca-win', 'risacca-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Non si installa: si apre con un doppio clic.', 'Per portarti una playlist: Libreria, Importa, e incolla il link.'],
+      android: [FONTE_APK, 'Da Spotify usa Condividi, poi Importa in Risacca: arriva l’elenco dei brani.'],
+    },
+    limiti: ['È in arrivo perché cambia ancora ogni giorno. Il download arriva quando si ferma.', 'Molte canzoni famose non ci sono: nei cataloghi aperti pubblicano gli artisti da soli.', 'Telefono e PC si sincronizzano se accendi il server sul tuo PC e stanno sulla stessa rete di casa. I dati viaggiano senza cifratura: usa una password che non usi altrove.', 'Da un link di Spotify arrivano al massimo 100 brani, da YouTube 15.'],
   },
   {
     slug: 'voicerust', nome: 'VoiceRust', col: ['#ff6a3d', '#1a0a06', '#2ee6c5'],
@@ -175,17 +208,19 @@ export const app = [
     primo: {
       android: [FONTE_APK, 'Inquadra il documento: quando i bordi sono sicuri scatta da solo.', 'Il riconoscimento del testo scarica il suo modello da Google Play Services la prima volta.'],
     },
-    limiti: ['Il testo ricercabile e lo scanner preciso usano Google Play Services.', 'Con poco contrasto tra foglio e tavolo i bordi si sistemano a mano, trascinando i quattro angoli.'],
+    novita: { v: '1.1', voci: ['Il foglio si riconosce anche dal colore, non solo dai bordi: su un tavolo chiaro il ritaglio viene molto meglio.', 'Vale mentre inquadri, allo scatto, sulle foto importate e con il pulsante Rileva.'] },
+    limiti: ['Il testo ricercabile e lo scanner preciso usano Google Play Services.', 'Con ombre forti, o con un foglio quasi del colore del tavolo, un lato può venire storto: si sistema a mano trascinando gli angoli.', 'Il nuovo riconoscimento è provato su foto salvate, non ancora con la fotocamera dal vivo.'],
   },
   {
     slug: 'lume', nome: 'Lume', col: ['#0d1d21', '#fff1d6', '#ffb45c'],
     frase: 'Le luci e le prese di casa, senza passare dal cloud.',
-    cosa: 'Trova strisce LED, lampadine, prese e sensori smart via Bluetooth e Wi-Fi e li comanda direttamente dal telefono. Per le prese mostra i consumi e quanto ti costano.',
-    sis: ['android'], pacchetti: ['lume-apk'],
+    cosa: 'Trova strisce LED, lampadine, prese e sensori smart via Bluetooth e Wi-Fi e li comanda direttamente, dal telefono o dal PC. Per le prese mostra i consumi e quanto ti costano.',
+    sis: ['android', 'win'], pacchetti: ['lume-apk', 'lume-win'],
     primo: {
       android: [FONTE_APK, 'Avvia la ricerca: Lume cerca i dispositivi vicini, in Bluetooth e sulla rete di casa.', 'Smart Life e Tapo ubbidiscono solo a chi ha la loro chiave o il loro account: l’app spiega come fare, una volta sola.'],
+      win: [FIRMA_WIN, 'Non si installa: si apre con un doppio clic.', 'Per avere gli stessi dispositivi del telefono: un codice di sei cifre, una volta sola.'],
     },
-    limiti: ['È in arrivo perché finora ha comandato solo dispositivi simulati: con luci e prese vere, e in Bluetooth, è ancora da provare.', 'Telefono e dispositivi Wi-Fi devono stare sulla stessa rete di casa.', 'La stima della spesa usa il prezzo dell’energia che imposti tu.', 'Il programma per Windows, sincronizzato con il telefono, è ancora da scrivere.'],
+    limiti: ['È in arrivo perché finora ha comandato solo dispositivi simulati: con luci e prese vere, e in Bluetooth, è ancora da provare.', 'Telefono e dispositivi Wi-Fi devono stare sulla stessa rete di casa.', 'La stima della spesa usa il prezzo dell’energia che imposti tu.'],
   },
   {
     slug: 'calco', nome: 'Calco', col: ['#d5dce3', '#0a1a33', '#0a6cff'],
@@ -196,6 +231,18 @@ export const app = [
       android: [FONTE_APK, 'Appoggia l’oggetto su un tavolo con un po’ di trama e luce uniforme.', 'Fai un giro all’altezza dell’oggetto, uno più in alto e qualche ripresa da sopra.'],
     },
     limiti: ['È in arrivo perché la versione 1.0 sbagliava molto le forme. La 1.1 ha un motore nuovo, e prima di tornare qui deve riuscire in una scansione vera.', 'Se hai già la 1.0, non fidarti dei suoi modelli: la prossima versione si installerà sopra.', 'Serve un telefono compatibile con ARCore e con la sua stima della profondità.', 'Gli oggetti lucidi, trasparenti o neri riescono peggio.'],
+  },
+  {
+    slug: 'alzato', nome: 'Alzato', col: ['#e2eae5', '#0f2a22', '#f5b400'],
+    frase: 'Disegni la pianta, esce la casa.',
+    cosa: 'Planimetrie, arredo in 3D e render fotorealistici, tutto sul tuo dispositivo. Parti da un disegno, dalla foto di una pianta o da un video della stanza: nessun server, nessun account.',
+    sis: ['web', 'android'], pacchetti: ['alzato-html', 'alzato-apk'],
+    file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Edge, Chrome o Firefox aggiornati. Meglio su un PC, con lo schermo grande.', pagina: true }],
+    primo: {
+      web: ['Scegli da dove partire: disegno, foto, video, oppure una casa già arredata.', 'Passa da Pianta a 3D, poi a Render: fermati su un’inquadratura e l’immagine si definisce da sola.', 'Il progetto resta in questo browser. Per spostarlo: menu del progetto, Salva una copia su file.'],
+      android: [FONTE_APK, 'L’app non ha il permesso di usare Internet: tutto resta sul telefono.'],
+    },
+    limiti: ['Le piante ricavate da foto e video vanno controllate con una misura vera: può sfuggire una porta, e la scala può sbagliare fino a circa il 10%.', 'I render usano la scheda video: su un telefono o un PC vecchio ci mettono di più.', 'I controlli sulle stanze sono indicativi: per pratiche e regolamenti comunali serve un tecnico.', 'I progetti non si sincronizzano tra PC e telefono: si passano con un file.'],
   },
   {
     slug: 'livella', nome: 'Livella', col: ['#17181a', '#f4f6ee', '#c8f04a'],
@@ -227,7 +274,8 @@ export const app = [
     primo: {
       android: [FONTE_APK, 'Consenti l’accesso all’utilizzo: serve per vedere le app usate di recente.', 'La modalità avanzata è facoltativa e si attiva una volta dal computer.'],
     },
-    limiti: ['Nella modalità base il Boost è guidato: apre una alla volta le app da chiudere e tu tocchi Forza arresto.', 'Senza la modalità avanzata alcuni valori non sono leggibili: l’app lo dice invece di inventarli.', 'Il monitor nelle notifiche e i consumi per app sono nuovi e provati solo su emulatore: se li usi, raccontaci com’è andata.', 'Nato su un realme P3 5G: su altri telefoni qualche voce può cambiare.'],
+    novita: { v: '1.3', voci: ['Libera RAM: un tocco chiude le app ferme, come dopo un riavvio. Con la modalità avanzata, su un telefono vero, ha liberato 1,6 GB.', 'Le app che stai usando e quelle che escludi restano aperte.', 'Libera RAM si aggiunge anche alla tendina delle impostazioni rapide e al monitor nelle notifiche.'] },
+    limiti: ['Nella modalità base il Boost è guidato: apre una alla volta le app da chiudere e tu tocchi Forza arresto.', 'La modalità avanzata va riattivata dopo ogni riavvio del telefono. Senza, alcuni valori non si leggono: l’app lo dice invece di inventarli.', 'Il pulsante nella tendina e la chiusura di una sola app sono provati solo su emulatore: se li usi, raccontaci com’è andata.', 'Nato su un realme P3 5G: su altri telefoni qualche voce può cambiare.'],
   },
   {
     slug: 'stipetto', nome: 'Stipetto', col: ['#1a1240', '#f5f3ff', '#ff4fa3'],

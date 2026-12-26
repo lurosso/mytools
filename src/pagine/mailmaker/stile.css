@@ -1,0 +1,27 @@
+:root { --fondo: #f7b3c6; --ink: #3a0b20; --acc: #d12f1f; --voce: "mailmaker"; --rag: 8px; --tenue: #6a2f47; }
+
+/* Stacca */
+.muro { height: 100svh; min-height: 640px; overflow: hidden; background: #f7b3c6; touch-action: pan-y; }
+.muro canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; } .muro.presa canvas { cursor: grabbing; }
+.titolo { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(12px, 2vh, 22px); transform-origin: 0 0; pointer-events: none; }
+.titolo h1 { font-size: var(--th, 100px); font-weight: 900; line-height: .86; letter-spacing: -.02em; }
+.titolo p { max-width: 34ch; font-size: clamp(15.500px, 1.300vw, 20px); font-weight: 600; line-height: 1.42; } .titolo .btn { pointer-events: auto; background: var(--acc); color: #fff; min-height: 52px; }
+@media (hover: hover) and (pointer: fine) { .titolo .btn:hover { background: var(--ink); } }
+
+/* Usa */
+.usa { background: #fff3ee; padding: clamp(84px, 11vw, 180px) var(--lato); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(34px, 5vw, 90px); align-items: center; }
+.usa h2, .butta h2 { font-size: clamp(84px, 14vw, 250px); font-weight: 900; line-height: .8; letter-spacing: -.03em; } .us-t p { margin-top: 26px; max-width: 38ch; font-size: 18.500px; }
+.banco { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; } .chi { font-weight: 700; font-size: 14.500px; color: var(--tenue); }
+.sito, .casella { background: #fff; border-radius: 14px; padding: 24px; min-height: 372px; } .sito { box-shadow: 0 0 0 2px var(--ink); } .casella { background: #fbdbe4; margin-top: 54px; }
+.sito h3 { font-size: 34px; font-weight: 700; margin: 8px 0 20px; } .em { padding: 13px 14px; border-radius: 8px; background: #fff3ee; font-weight: 650; overflow-wrap: anywhere; margin-bottom: 12px; min-height: 52px; }
+.sito .btn { width: 100%; } .cod { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 18px; }
+.cod i { font: 500 30px/52px var(--voce); height: 52px; text-align: center; border-radius: 7px; background: #fff3ee; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ink) 18%, transparent); transition: background-color .2s, color .2s; } .cod i.si { background: var(--ink); color: #fff; box-shadow: none; }
+.esito { min-height: 26px; margin-top: 14px; font-weight: 700; }
+#arrivi { display: grid; gap: 10px; margin-top: 14px; } #arrivi li { background: #fff; border-radius: 9px; padding: 13px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; } #arrivi li span { font-size: 15px; color: var(--tenue); grid-column: 1; } #arrivi .vecchia { opacity: .62; }
+.codice-b { grid-column: 2; grid-row: 1 / span 2; height: 48px; padding: 0 15px; font: 500 24px/48px var(--voce); color: #fff; letter-spacing: .02em; --p: 8px; --r: 2.500px; background: #1b7a4b; -webkit-mask: radial-gradient(circle var(--r) at 50% 0, #0000 98%, #000) 0 0 / var(--p) 51% repeat-x, radial-gradient(circle var(--r) at 50% 100%, #0000 98%, #000) 0 100% / var(--p) 51% repeat-x; mask: radial-gradient(circle var(--r) at 50% 0, #0000 98%, #000) 0 0 / var(--p) 51% repeat-x, radial-gradient(circle var(--r) at 50% 100%, #0000 98%, #000) 0 100% / var(--p) 51% repeat-x; transition: transform .2s var(--esci); }
+.codice-b:active { transform: scale(.96); } .vola { position: fixed; z-index: 60; margin: 0; pointer-events: none; font: 500 26px/1 var(--voce); color: #1b7a4b; }
+@media (max-width: 1100px) { .usa { grid-template-columns: 1fr; } } @media (max-width: 620px) { .banco { grid-template-columns: 1fr; } .casella { margin-top: 0; order: -1; } .sito, .casella { min-height: 0; padding: 20px; } #arrivi { min-height: 172px; align-content: start; } #arrivi .vecchia:last-child { display: none; } .em { font-size: 15px; } .sito h3 { font-size: 28px; margin-bottom: 14px; } }
+
+/* Butta */
+.butta { position: relative; height: 92svh; min-height: 620px; background: #3a0b20; color: #f7b3c6; --ink: #f7b3c6; --fondo: #3a0b20; --tenue: #d795a9; overflow: hidden; }
+.butta canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .bu-t { position: absolute; left: var(--lato); top: clamp(70px, 11vh, 130px); display: grid; gap: 18px; justify-items: start; pointer-events: none; } .bu-t p { max-width: 36ch; font-size: 18.500px; } .bu-t .btn { pointer-events: auto; } .conta { font-weight: 700; }
