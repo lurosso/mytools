@@ -12,6 +12,7 @@ const linea = (x, p, w, c, cap = 'round') => { x.beginPath(); p.forEach(([a, b],
 const lin = (x, a, b, c, d, stop) => { const g = x.createLinearGradient(a, b, c, d); stop.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
 const rad = (x, a, b, r, stop) => { const g = x.createRadialGradient(a, b, 0, a, b, r); stop.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
 const caso = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const mixM = (a, b, t) => a + (b - a) * t;
 
 export const BISCOTTO = 'M46.56,70.19A20.88,20.88 0 0 0 74.68,47.83A6.96,6.96 0 0 1 68.15,39.83A6.96,6.96 0 0 1 62.23,34.86A6.96,6.96 0 0 1 53.22,29.81A20.88,20.88 0 0 0 37.43,63.39L33.12,77.94Z';
 export const GOCCE = [[44.14, 48.36, 2.9], [57.48, 44.88, 2.61], [55.16, 59.96, 2.9]];
@@ -271,6 +272,22 @@ export const manifesti = {
     x.fillStyle = '#17110a'; for (const a of [a0, a1]) x.fillRect(a - 4, -22, 8, 484); for (const [a, k] of [[a0, 0], [a1, 1]]) for (const b of [-22, 454]) x.fillRect(k ? a - 40 : a, b, 40, 8);
     for (const [a, b] of [[172, 203], [256, 176], [404, 290]]) { x.beginPath(); x.arc(a, b, 34, 0, 7); x.lineWidth = 5; x.strokeStyle = 'rgba(255,59,36,.75)'; x.stroke(); cerchio(x, a, b, 16, '#ff3b24'); cerchio(x, a, b, 6, '#fff'); } x.restore();
     const z = adatta(x, 'OBD Master', 'obdmaster', 900, 708); scrivi(x, 'OBD', 'obdmaster', 900, 46, 940, z, '#d4180f'); scrivi(x, 'Master', 'obdmaster', 900, 754, 940, z, '#17110a', 'right');
+  },
+  ponte(x) {
+    x.fillStyle = lin(x, 0, 0, 0, 640, [[0, '#6fbcc3'], [.62, '#b7dedd'], [1, '#e3f1ea']]); x.fillRect(0, 0, L, A); const vx = 400, vy = 548, O = '#e8402a', S = '#b92c1b';
+    cerchio(x, 516, 418, 62, 'rgba(255,250,236,.95)'); x.fillStyle = lin(x, 0, vy - 6, 0, A, [[0, '#cfe6e2'], [.2, '#4f98a0'], [1, '#17505a']]); x.fillRect(0, vy, L, A - vy);
+    // la torre lontana, gia' nella nebbia, e lo schermo acceso in fondo
+    x.save(); x.globalAlpha = .5; for (const s of [-1, 1]) { x.fillStyle = O; x.fillRect(vx + s * 46 - 8, 392, 16, 176); } for (const y of [396, 446, 500]) x.fillRect(vx - 46, y, 92, 11); x.restore(); tondo(x, vx - 27, 519, 54, 31, 3, '#0a2a30'); tondo(x, vx - 24, 522, 48, 25, 2, '#effffb');
+    // la strada, che corre verso il punto di fuga
+    poli(x, [[vx - 15, vy], [vx + 15, vy], [L + 210, A], [-210, A]], '#0f3038'); for (const s of [-1, 1]) { poli(x, [[vx + s * 15, vy], [vx + s * 17, vy], [vx + s * 650, A], [vx + s * 600, A]], O); poli(x, [[vx + s * 12.5, vy], [vx + s * 13.3, vy], [vx + s * 520, A], [vx + s * 496, A]], '#e3f1ea'); } for (let i = 0, y = vy + 12; y < 730; i++) { const h = (y - vy) * .34, a = (y - vy) * .012, b = (y + h - vy) * .012; poli(x, [[vx - a, y], [vx + a, y], [vx + b, y + h], [vx - b, y + h]], '#e3f1ea'); y += h * 2.5; }
+    // i cavi scendono dalle cime: dietro verso il fondo, davanti verso chi guarda
+    for (const s of [-1, 1]) { x.strokeStyle = S; x.lineWidth = 2; for (let i = 1; i < 12; i++) { const t = i / 12, px = vx + s * mixM(252, 20, Math.pow(t, .62)), cy = mixM(62, 505, Math.pow(t, .5)); x.lineWidth = 3.4 - t * 2.6; x.beginPath(); x.moveTo(px, cy); x.lineTo(px, vy + (px - vx) * s * .11); x.stroke(); } x.beginPath(); x.moveTo(vx + s * 252, 60); x.quadraticCurveTo(vx + s * 92, 400, vx + s * 44, 398); x.strokeStyle = O; x.lineWidth = 9; x.stroke(); x.beginPath(); x.moveTo(vx + s * 252, 56); x.quadraticCurveTo(vx + s * 340, 330, vx + s * 520, 560); x.lineWidth = 21; x.stroke(); for (let i = 1; i < 5; i++) { const t = i / 5, q = 1 - t, px = q * q * 252 + 2 * q * t * 340 + t * t * 520, py = q * q * 56 + 2 * q * t * 330 + t * t * 560; linea(x, [[vx + s * px, py], [vx + s * px, 900]], 5 + i, S, 'butt'); } }
+    // la torre: due gambe a gradoni, quattro traverse scanalate
+    for (const s of [-1, 1]) for (const [y0, y1, w] of [[30, 236, 68], [236, 440, 82], [440, 760, 98]]) { x.fillStyle = O; x.fillRect(vx + s * 252 - w / 2, y0, w, y1 - y0); x.fillStyle = S; x.fillRect(vx + s * 252 - w * .2, y0 + 16, w * .4, y1 - y0 - 22); x.fillStyle = 'rgba(255,214,190,.5)'; x.fillRect(vx + (s < 0 ? s * 252 + w / 2 - 7 : s * 252 - w / 2), y0, 7, y1 - y0); }
+    for (const [y, h] of [[44, 56], [176, 62], [330, 70]]) { x.fillStyle = O; x.fillRect(vx - 226, y, 452, h); x.fillStyle = S; for (let i = 0; i < 9; i++) x.fillRect(vx - 196 + i * 44, y + 11, 26, h - 22); }
+    x.fillStyle = lin(x, 0, 470, 0, 690, [[0, 'rgba(227,241,234,0)'], [.45, 'rgba(227,241,234,.78)'], [1, 'rgba(227,241,234,0)']]); x.fillRect(0, 470, L, 220); tondo(x, vx - 24, 522, 48, 25, 2, 'rgba(239,255,251,.9)');
+    // il nome dipinto sull'asfalto, in prospettiva
+    const t = document.createElement('canvas'); t.width = L; t.height = 420; const y = t.getContext('2d'), z = adatta(y, 'Ponte', 'ponte', 900, 660); y.save(); y.translate(400, 400); y.scale(1, 400 / (z * .74)); scrivi(y, 'Ponte', 'ponte', 900, 0, 0, z, '#fff', 'center'); y.restore(); const ya = 712, yb = 968, za = 1 / (ya - vy), zb = 1 / (yb - vy); for (let r = ya; r < yb; r++) { const v = q => (1 / (q - vy) - za) / (zb - za) * 420, k = (r - vy) / (yb - vy) * 1.12, v0 = v(r), v1 = v(r + 1); x.drawImage(t, 0, v0, L, Math.max(.4, v1 - v0), vx - 400 * k, r, 800 * k, 1.35); }
   },
   risacca(x) {
     x.fillStyle = lin(x, 0, 0, 0, 620, [[0, '#ff8a6b'], [1, '#ffd0a3']]); x.fillRect(0, 0, L, A); cerchio(x, 470, 338, 214, '#fff3e2');

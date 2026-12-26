@@ -6,7 +6,7 @@ const p = (x, y, dentro) => `<g class="cr-p" style="--x:${x};--y:${y}">${dentro}
 
 export const temi = [
   {
-    id: 'insieme', nome: 'Telefono e PC', t: '#bfe0fb', ti: '#0b2447', app: 'easyconnect easytransfer remoteio seccam | specchio',
+    id: 'insieme', nome: 'Telefono e PC', t: '#bfe0fb', ti: '#0b2447', app: 'easyconnect easytransfer remoteio ponte seccam | specchio',
     disegno: p(-3, -2, '<path d="M4 8a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v22H4z" fill="#0b2447"/><path d="M8 9h30v17H8z" fill="#2f7de1"/><path d="M18 30h10l2 7H16z" fill="#0b2447"/>') + p(4, 3, '<rect x="41" y="14" width="19" height="31" rx="4" fill="#fff"/><path d="M44 19h13v18H44z" fill="#2f7de1"/>'),
   },
   {
@@ -65,6 +65,7 @@ export const parole = {
   mscleaner: 'pulire Windows, pulizia, liberare spazio, file inutili, PC lento, velocizzare, pubblicità di Windows, telemetria, app preinstallate, debloat, newsletter, posta, email, disiscriversi, consumi, risparmio energetico',
   screencare: 'telefono sulla TV, trasmettere alla TV, schermo intero, bande nere, 16:9, siti in TV, streaming, Android TV, Fire TV, cast, televisore',
   remoteio: 'mouse, tastiera, telecomando, telefono come mouse, touchpad, trackpad, Bluetooth, infrarossi, controllare il PC, telecomando della TV, presentazioni, comandare',
+  ponte: 'accesso remoto, controllo remoto, desktop remoto, controllare il PC da fuori, usare il PC da lontano, PC di casa, assistenza, telelavoro, vedere lo schermo del PC, comandare il telefono, come TeamViewer, come AnyDesk, RDP, VNC',
   pockettv: 'televisione, TV in diretta, canali, guida TV, programmi, regionali, telegiornale, digitale terrestre, vedere la TV, dirette',
   rectask: 'macro, autoclicker, clic automatico, ripetere, registrare azioni, automatico, automatizzare, tocchi, mouse, tastiera, lavoro ripetitivo, bot',
   sint: 'volume, equalizzatore, mixer, cuffie, batteria delle cuffie, microfono, bassi, suono, audio, altoparlanti, casse, muto, Bluetooth',

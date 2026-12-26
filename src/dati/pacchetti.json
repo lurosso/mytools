@@ -182,6 +182,20 @@
   "peso": 27136,
   "sha256": "35e38195f42e4854e017934000d46955f280c19fa4e68b37e803153af8cc52eb"
  },
+ "ponte-win": {
+  "app": "ponte",
+  "sis": "win",
+  "nome": "Ponte.exe",
+  "v": "1.0.0",
+  "req": "Windows 10 o 11"
+ },
+ "ponte-apk": {
+  "app": "ponte",
+  "sis": "android",
+  "nome": "Ponte.apk",
+  "v": "1.0.0",
+  "req": "Android 10 o successivo"
+ },
  "pockettv-win": {
   "app": "pockettv",
   "sis": "win",

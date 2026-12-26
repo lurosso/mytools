@@ -127,6 +127,17 @@ export const app = [
     limiti: ['Con il Bluetooth si collega un dispositivo alla volta, e solo con l’app aperta.', 'In Wi-Fi Windows non lascia comandare le finestre aperte come amministratore. In Bluetooth sì.', 'Una TV spenta del tutto di solito si accende solo con Bluetooth o infrarossi.', 'È la prima versione, provata finora solo in simulazione: con TV, adattatori a infrarossi e Bluetooth veri è da provare. Se la usi, raccontaci com’è andata.'],
   },
   {
+    slug: 'ponte', nome: 'Ponte', col: ['#9fd4d6', '#0a2a30', '#e8402a'],
+    frase: 'Il PC di casa, a portata di telefono.',
+    cosa: 'Vedi e usi il PC dal telefono o da un altro PC: schermo, audio, mouse, tastiera e appunti. Il collegamento è diretto e cifrato, senza account e senza un’azienda in mezzo.',
+    sis: ['win', 'android'], pacchetti: ['ponte-win', 'ponte-apk'],
+    primo: {
+      win: [FIRMA_WIN, 'Ponte resta vicino all’orologio e risponde solo ai dispositivi che abbini tu.', 'Scegli Aggiungi dispositivo: compaiono un codice QR e sei cifre.'],
+      android: [FONTE_APK, 'Tocca + e inquadra il codice che vedi sul PC, oppure scrivi le sei cifre.', 'Se vuoi far usare il telefono dal PC serve un permesso di Android: Ponte ti porta nel punto giusto.'],
+    },
+    limiti: ['È in arrivo: ci stiamo lavorando proprio in questi giorni.', 'Un PC spento o in sospensione non si raggiunge.', 'Quando Windows è bloccato o chiede un’autorizzazione, quella schermata non si può mostrare.', 'Per trovarsi da fuori casa i due dispositivi usano servizi pubblici gratuiti, che vedono messaggi cifrati e mai lo schermo.'],
+  },
+  {
     slug: 'pockettv', nome: 'PocketTV', col: ['#f0503f', '#fff4e2', '#1a0d0b'],
     frase: 'La TV in diretta, con i numeri al posto giusto.',
     cosa: 'Televisione in diretta su PC, telefono e TV box: canali nazionali e della tua regione, guida e pausa sulla diretta.',
