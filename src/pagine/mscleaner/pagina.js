@@ -8,12 +8,12 @@ vec3 scena(vec2 u,float l){ return textureLod(uS,clamp(u,.002,.998),l).rgb; }
 vec3 gocce(vec2 p,float k,float dens){ vec2 g=p*k, id=floor(g), f=fract(g)-.5; if(h2(id+k)>dens) return vec3(0.); vec2 c=(vec2(h2(id+3.1),h2(id+7.7))-.5)*.5; float q=.09+.25*pow(h2(id+1.7),1.6); vec2 d=(f-c)*vec2(1.,.84)/q; float l=length(d); return vec3(d,smoothstep(1.,.80,l)); }
 vec3 posa(vec3 c,vec3 q,float asp,float k){ if(q.z<=0.) return c; vec3 r=scena(uv-vec2(q.x/asp,q.y)*k,1.4)*(1.06-.62*pow(length(q.xy),3.)); r+=vec3(.95)*smoothstep(.36,.10,length(q.xy-vec2(-.36,.40))); return mix(c,r,q.z*.94); }
 void main(){
-  float asp=R.x/R.y; vec2 p=vec2(uv.x*asp,uv.y); vec4 m=texture(uD,uv); float vic=textureLod(uD,uv,3.6).r;
-  float n=fbm(p*7.), n2=fbm(p*2.1+9.), s=smoothstep(.64,.36,m.r+(n-.5)*.15), umido=m.g*(1.-s);
+  float asp=R.x/R.y; vec2 p=vec2(uv.x*asp,uv.y); vec4 m=texture(uD,uv); 
+  float n=fbm(p*7.), s=smoothstep(.64,.36,m.r+(n-.5)*.15), umido=m.g*(1.-s);
   // pulito: nitido, con un velo d'acqua che asciuga in un secondo
-  vec2 w=vec2(vn(p*vec2(9.,70.)+T*.5)-.5,vn(p*vec2(7.,46.)-T*.4)-.5)*.013*umido; vec3 c=scena(uv+w,umido*1.3)+umido*.07;
+  vec2 w=umido>.004?vec2(vn(p*vec2(9.,70.)+T*.5)-.5,vn(p*vec2(7.,46.)-T*.4)-.5)*.013*umido:vec2(0.); vec3 c=scena(uv+w,umido*1.3)+umido*.07;
   if(s>.002){
-    vec3 b=vec3(0.); float j=h2(gl_FragCoord.xy)*6.28; for(int i=0;i<9;i++){ float a=j+float(i)*2.4, r=sqrt((float(i)+.5)/9.)*.05; b+=scena(uv+vec2(cos(a)/asp,sin(a))*r,4.); } b/=9.;
+    float n2=fbm(p*2.1+9.), vic=textureLod(uD,uv,3.6).r; vec3 b=vec3(0.); float j=h2(gl_FragCoord.xy)*6.28; for(int i=0;i<6;i++){ float a=j+float(i)*2.4, r=sqrt((float(i)+.5)/6.)*.05; b+=scena(uv+vec2(cos(a)/asp,sin(a))*r,4.); } b/=6.;
     float cola=pow(vn(vec2(p.x*30.+n2*2.4,p.y*2.+n*.9)),2.)*.62+pow(vn(vec2(p.x*92.,p.y*2.7+4.)),3.)*.5, mac=smoothstep(.30,.72,n2)*.6+n*.45;
     vec3 g=mix(vec3(.070,.078,.094),vec3(.31,.322,.345),mac*.74+cola*.42); vec3 z=mix(b*vec3(.60,.58,.56),g,.70+.20*mac); z*=.84+.30*vn(p*210.);
     float pol=smoothstep(.80,.97,vn(p*64.+2.))*smoothstep(.45,.7,n); z=mix(z,vec3(.50,.50,.49),pol*.5);
@@ -37,7 +37,7 @@ function scena() {
 }
 
 // la maschera: rosso = quanto è pulito, verde = quanto è ancora bagnato
-const D = document.createElement('canvas'), d = D.getContext('2d'), P = document.createElement('canvas'); P.width = 48; P.height = 28; const p = P.getContext('2d', { willReadFrequently: true }); D.width = innerWidth < 800 ? 540 : 960; D.height = innerWidth < 800 ? 960 : 560; d.fillStyle = '#000'; d.fillRect(0, 0, D.width, D.height);
+const D = document.createElement('canvas'), d = D.getContext('2d'), P = document.createElement('canvas'); P.width = 48; P.height = 28; const p = P.getContext('2d', { willReadFrequently: true }); D.width = innerWidth < 800 ? 420 : 800; D.height = innerWidth < 800 ? 760 : 470; d.fillStyle = '#000'; d.fillRect(0, 0, D.width, D.height);
 let W = 1, H = 1, L = 240, G = 96, cambiata = true, ultimo = -9e9, conto = 0, sporca = 0, vista = -1;
 const B = { x: -300, y: 200, a: 0 }, mira = { x: -200, y: 200 }; let mano = false;
 function lama(x, y, a) { const c = Math.cos(a) * L / 2, s = Math.sin(a) * L / 2; return [[x + c, y + s], [x - c, y - s]]; }

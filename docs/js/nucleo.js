@@ -165,7 +165,11 @@ ${frag}`);
     c.width = Math.max(1, Math.round(o.w * o.d)); c.height = Math.max(1, Math.round(o.h * o.d)); o.misura?.(o); desta();
   };
   new ResizeObserver(mis).observe(c); addEventListener('resa', mis); mis();
-  o.immagine = (nome, src, op) => { if (trame[nome]) g.deleteTexture(trame[nome]); trame[nome] = trama(g, src, op); };
+  o.immagine = (nome, src, op) => {
+    const m = `${src.width}x${src.height}`, t = trame[nome];
+    if (t?.misura === m) { g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.texSubImage2D(g.TEXTURE_2D, 0, 0, 0, g.RGBA, g.UNSIGNED_BYTE, src); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); if (op?.mip) g.generateMipmap(g.TEXTURE_2D); return; }
+    if (t) g.deleteTexture(t); trame[nome] = trama(g, src, op); trame[nome].misura = m;
+  };
   o.disegna = (t, valori = {}) => {
     g.viewport(0, 0, c.width, c.height); g.useProgram(pr); g.bindVertexArray(vao);
     let i = 0; const s = {};
