@@ -34,41 +34,41 @@
   "app": "easytransfer",
   "sis": "win",
   "nome": "EasyTransfer.exe",
-  "v": "1.1.0",
-  "req": "Windows 10 o 11",
-  "tag": "easytransfer-1.1.0",
-  "peso": 1522688,
-  "sha256": "7dfbeb450b40d876091c56ecb05b19f36276e343d8ca5dc0dc2ea7344c7d2d1f"
+  "v": "1.2.1",
+  "req": "Windows 10 o 11 a 64 bit",
+  "tag": "easytransfer-1.2.1",
+  "peso": 1592832,
+  "sha256": "a0ed7a3e8d814f127a516e21c8573273d4301f2cbc2295b35a059562f4faad68"
  },
  "easytransfer-apk": {
   "app": "easytransfer",
   "sis": "android",
   "nome": "EasyTransfer.apk",
-  "v": "1.1.0",
+  "v": "1.2.0",
   "req": "Android 10 o successivo",
-  "tag": "easytransfer-1.1.0",
-  "peso": 62141,
-  "sha256": "e3ef05eded609b1027d1bce80f086a6426d260a661b5460089f7f786ecb212b6"
+  "tag": "easytransfer-1.2.1",
+  "peso": 66239,
+  "sha256": "2d70123bbc82bfeb4421845d13d2dc47139293dacaf4281eda6830ab76420064"
  },
  "easyconnect-win": {
   "app": "easyconnect",
   "sis": "win",
   "nome": "EasyConnect.exe",
-  "v": "1.0.0",
-  "req": "Windows 10 o 11",
-  "tag": "easyconnect-1.0.0",
-  "peso": 1849344,
-  "sha256": "8a604555ee75bd95b3de66dbb56a0ff5d73f71daaf1459df731d44ad24f36319"
+  "v": "1.1.1",
+  "req": "Windows 10 o 11 a 64 bit",
+  "tag": "easyconnect-1.1.1",
+  "peso": 2310144,
+  "sha256": "aa461210a0c0f1fdded368c054e0323569c115c596a2b1cd2a1e546fb6e75770"
  },
  "easyconnect-apk": {
   "app": "easyconnect",
   "sis": "android",
   "nome": "EasyConnect.apk",
-  "v": "1.0.0",
+  "v": "1.1.1",
   "req": "Android 10 o successivo",
-  "tag": "easyconnect-1.0.0",
-  "peso": 66134,
-  "sha256": "09dde642901cd4e729d025b26759ebf81d51b04662296c8e24cb95e98009a130"
+  "tag": "easyconnect-1.1.1",
+  "peso": 86614,
+  "sha256": "6bfe084653a39738266b3d8d476740e10b6d5c88584af1195c87b9fff3e502dd"
  },
  "seccam-win": {
   "app": "seccam",
@@ -219,11 +219,8 @@
   "app": "calco",
   "sis": "android",
   "nome": "Calco.apk",
-  "v": "1.0",
-  "req": "Android 8 o successivo, compatibile con ARCore",
-  "tag": "calco-1.0",
-  "peso": 562158,
-  "sha256": "af73496ff2cc6b829c220d3c8b35acf5ebe9135c8da0e5260e36a3033534dfad"
+  "v": "1.1",
+  "req": "Android 8 o successivo, compatibile con ARCore"
  },
  "livella-apk": {
   "app": "livella",

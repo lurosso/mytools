@@ -28,7 +28,7 @@ export function attiva(f) {
     $('.c-testo', cart).textContent = cosa.value.trim().slice(0, 90) || 'descrivi cosa è successo';
     $('.c-dove', cart).textContent = amb.value.split(' · ').slice(0, 2).join(', ');
   };
-  app.addEventListener('change', () => { $('[name=versione]', f).value = app.selectedOptions[0]?.dataset.v || ''; });
+  app.addEventListener('change', () => { const d = app.selectedOptions[0]?.dataset || {}; $('[name=versione]', f).value = (/Android/.test(navigator.userAgent) && d.va) || d.v || ''; });
   f.addEventListener('input', aggiorna); f.addEventListener('change', aggiorna);
   ambiente().then(a => { if (!amb.value) amb.value = a; aggiorna(); });
 

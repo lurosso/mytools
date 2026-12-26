@@ -83,6 +83,12 @@ img { max-width: 100%; }
 .qr svg { width: 124px; height: 124px; flex: none; background: #fff; border-radius: 14px; padding: 10px; color: #000; }
 .qr p { max-width: 24ch; font-size: 15.5px; color: var(--tenue); }
 @media (hover: none), (max-width: 760px) { .qr { display: none; } }
+.con-novita { grid-template-rows: auto auto 1fr; }
+.con-novita .note { grid-column: 2; grid-row: 2 / span 2; }
+.novita { align-self: start; padding: 26px 28px 14px; border-radius: var(--rag); background: var(--velo); }
+.novita h3 { font-size: 23px; font-weight: 700; margin: 0 0 8px; }
+.novita li { display: grid; grid-template-columns: 14px 1fr; gap: 14px; padding: 11px 0; }
+.novita li::before { content: ""; width: 14px; height: 14px; margin-top: .36em; background: linear-gradient(var(--ink) 0 0) 50%/100% 3px no-repeat, linear-gradient(var(--ink) 0 0) 50%/3px 100% no-repeat; }
 .note h3 { font-size: 23px; font-weight: 700; margin: 0 0 12px; }
 .note > div + div, .note > div + ul, .note .limiti { margin-top: 38px; }
 .note ol { counter-reset: n; display: grid; gap: 12px; }
@@ -96,7 +102,7 @@ img { max-width: 100%; }
 .sistemi { display: flex; gap: 6px; margin-bottom: 16px; }
 .sistemi button { min-height: 40px; padding: 0 16px; border-radius: 99px; font-weight: 650; background: var(--velo); }
 .sistemi button[aria-pressed=true] { background: var(--ink); color: var(--fondo); }
-@media (max-width: 860px) { .scarica { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .scarica { grid-template-columns: 1fr; } .con-novita .note { grid-column: 1; grid-row: auto; } }
 
 /* Aiuto: qui passeggia il coleottero */
 .aiuto { position: relative; margin: 0 var(--lato) clamp(60px, 8vw, 110px); padding: 26px 28px; border-radius: var(--rag); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; background: var(--velo); }

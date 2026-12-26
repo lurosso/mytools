@@ -50,8 +50,8 @@ export const lente = p(-2, -2, '<circle cx="26" cy="21" r="17" fill="#101214"/><
 export const parole = {
   biscord: 'chat, messaggi, chiamate, videochiamate, condividere lo schermo, gruppi, canali, server, amici, messaggi vocali, parlare, cifrata, privata, come Discord',
   prendilo: 'scaricare video, scaricare musica, download, downloader, MP3, MP4, YouTube, TikTok, Instagram, Facebook, SoundCloud, canzoni, reel, salvare un video, 4K, link',
-  easytransfer: 'passare file, inviare file, mandare foto, trasferire, spostare, condividere, copiare cartelle, senza cavo, Wi-Fi, come AirDrop, ricevere file',
-  easyconnect: 'telefono sul computer, notifiche, SMS, schermo del telefono, controllare il telefono, appunti, copia e incolla, collegare, rispondere ai messaggi, duplicare lo schermo',
+  easytransfer: 'passare file, inviare file, mandare foto, trasferire, spostare, condividere, copiare cartelle, senza cavo, Wi-Fi, come AirDrop, ricevere file, mandare file a un amico, a distanza',
+  easyconnect: 'telefono sul computer, notifiche, SMS, schermo del telefono, controllare il telefono, appunti, copia e incolla, collegare, rispondere ai messaggi, duplicare lo schermo, app del telefono in finestra, telefono come webcam',
   seccam: 'webcam, fotocamera, videochiamate, riunioni, Teams, Zoom, Meet, OBS, telefono come webcam, cavo USB, inquadrare',
   specchio: 'duplicare lo schermo, trasmettere lo schermo, proiettare, presentazione, mirroring, televisore, secondo schermo, streaming, monitor, senza cavo HDMI',
   mscleaner: 'pulire Windows, pulizia, liberare spazio, file inutili, PC lento, velocizzare, pubblicità di Windows, telemetria, app preinstallate, debloat, newsletter, posta, email, disiscriversi, consumi, risparmio energetico',

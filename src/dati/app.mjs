@@ -1,6 +1,7 @@
 // Catalogo di MyTools. Pesi, versioni e impronte dei file arrivano da pacchetti.json (vedi strumenti/pacchetti.mjs).
 // sis: win, android, tv, web, linux. col: [fondo, inchiostro, accento] usati da indice, transizioni e tema del browser.
-// primo: cosa succede al primo avvio, per sistema. limiti: detti prima, non dopo. terzi: licenze da citare nelle release.
+// primo: cosa succede al primo avvio, per sistema. novita: cosa cambia nell'ultima versione, solo se il file si scarica.
+// limiti: detti prima, non dopo. terzi: licenze da citare nelle release.
 
 const FIRMA_WIN = 'Se Windows mostra "Windows ha protetto il PC", scegli Ulteriori informazioni, poi Esegui comunque: il programma non ha la firma a pagamento. Se in Windows 11 è attivo il Controllo intelligente delle app, può restare bloccato.';
 const FONTE_APK = 'Apri il file scaricato. Se Android lo chiede, consenti l’installazione da quell’app e torna indietro.';
@@ -39,24 +40,26 @@ export const app = [
   {
     slug: 'easytransfer', nome: 'EasyTransfer', col: ['#e9f2fb', '#0b2a5b', '#e23a3a'],
     frase: 'File da un dispositivo all’altro, senza Internet.',
-    cosa: 'Manda file e cartelle tra PC e telefono sulla rete di casa. Passano direttamente da uno all’altro, cifrati, senza uscire dalla tua rete.',
+    cosa: 'Manda file e cartelle tra PC e telefono sulla rete di casa. Passano direttamente da uno all’altro, cifrati, senza server e senza account. In prova c’è anche l’invio da lontano, che si accende solo se lo vuoi.',
     sis: ['win', 'android'], pacchetti: ['easytransfer-win', 'easytransfer-apk'],
     primo: {
-      win: [FIRMA_WIN, 'Quando Windows chiede l’accesso alla rete, scegli le reti private.', 'Apri EasyTransfer anche sull’altro dispositivo e controlla che il codice sia uguale.'],
-      android: [FONTE_APK, 'Telefono e PC devono stare sulla stessa rete Wi-Fi.', 'La prima volta confronta il codice a sei cifre sui due schermi, poi scegli: è un mio dispositivo, oppure è un amico.'],
+      win: [FIRMA_WIN, 'Quando Windows chiede l’accesso alla rete, scegli le reti private.', 'Apri EasyTransfer anche sull’altro dispositivo e controlla che il codice sia uguale.', 'I file arrivano in Download, cartella EasyTransfer.'],
+      android: [FONTE_APK, 'Per cominciare, telefono e PC devono stare sulla stessa rete Wi-Fi.', 'La prima volta confronta il codice a sei cifre sui due schermi, poi scegli: è un mio dispositivo, oppure è un amico.'],
     },
-    limiti: ['I due dispositivi devono essere sulla stessa rete: va bene anche l’hotspot di un telefono.', 'Provata tra PC e telefono con file da 315 MB nei due sensi. La gestione degli amici è nuova e provata solo su emulatore.'],
+    novita: { v: '1.2', voci: ['Invio da lontano, in prova: sul PC accendi «Raggiungibile da internet» e i dispositivi che hai già aggiunto lo ritrovano anche da fuori casa.', 'Per un amico lontano crei un invito da mandargli: vale una volta sola, per 24 ore.', 'Se un FRITZ!Box rifiuta di aprire la porta, l’app spiega dove dare il permesso.'] },
+    limiti: ['Di norma i due dispositivi stanno sulla stessa rete: va bene anche l’hotspot di un telefono.', 'Da lontano serve un PC acceso con l’app aperta, dietro un router con UPnP e un indirizzo IP pubblico. Due telefoni in rete mobile non si collegano tra loro.', 'Con un FRITZ!Box va dato un permesso al PC: Internet, Abilitazioni, Abilitazioni porte.', 'L’invio da lontano è sperimentale: ha funzionato in simulazione, ma non è ancora riuscito attraverso un router vero.', 'Sulla rete di casa è provata tra PC e telefono con file da 315 MB nei due sensi. La parte degli amici è provata solo su emulatore; Windows 10 e altre marche di telefono sono da provare.'],
   },
   {
     slug: 'easyconnect', nome: 'EasyConnect', col: ['#0a5cff', '#ffffff', '#ff8a1f'],
-    frase: 'Schermo, notifiche e file del telefono, sul PC.',
-    cosa: 'Collega il telefono Android al PC: vedi e comandi lo schermo, leggi le notifiche e rispondi, passi appunti, foto e file.',
+    frase: 'Schermo, app, notifiche e file del telefono, sul PC.',
+    cosa: 'Collega il telefono Android al PC: vedi e comandi lo schermo, apri ogni app in una finestra sua, leggi le notifiche e rispondi, passi appunti, foto e file.',
     sis: ['win', 'android', 'web'], pacchetti: ['easyconnect-win', 'easyconnect-apk'],
     primo: {
-      win: [FIRMA_WIN, 'Consenti l’accesso alle reti private quando Windows lo chiede.', 'Dal telefono inquadra il codice mostrato nella finestra: apre l’app o la pagina per il browser. Nel browser compare un avviso sul certificato: è quello creato dal tuo PC.'],
-      android: [FONTE_APK, 'Il PC compare da solo se è sulla stessa rete. Confronta il codice e conferma.', 'Ogni funzione si accende a parte, e chiede il suo permesso solo in quel momento.'],
+      win: [FIRMA_WIN, 'Consenti l’accesso alle reti private quando Windows lo chiede.', 'Dal telefono inquadra il codice mostrato nella finestra: Android scarica l’app, gli altri aprono il browser. L’avviso sul certificato è previsto: è quello creato dal tuo PC.', 'Conferma solo se il codice a sei cifre è uguale sui due schermi.', 'Per le app in finestra: scheda App, Configura, tre passi una volta sola. Usa il debug wireless di Android, che dà a questo PC poteri ampi sul telefono: accendilo solo su reti fidate.', 'Se chiudi la finestra resta attivo vicino all’orologio. Per uscire: clic destro sull’icona, Esci.'],
+      android: [FONTE_APK, 'Il PC compare da solo se è sulla stessa rete. Confronta il codice e conferma.', 'Ogni funzione si accende a parte, e chiede il suo permesso solo in quel momento.', 'Se Android parla di impostazioni con limitazioni: Info app, i tre puntini in alto, Consenti impostazioni con limitazioni.'],
     },
-    limiti: ['Telefono e PC devono stare sulla stessa rete.', 'Dal browser, senza app, ci sono file, testo e trackpad.', 'Schermo, controllo e risposta alle notifiche sono provati solo su un emulatore, non ancora su un telefono vero. iPhone e Windows 10 sono da provare.'],
+    novita: { v: '1.1', voci: ['Ogni app del telefono si apre in una finestra sua, anche più d’una insieme. «Desktop» le raccoglie tutte in una finestra grande.', 'SMS da leggere e scrivere, file del telefono da sfogliare e cercare, immagini negli appunti.', 'Il telefono fa da webcam: finora provato in Edge, non ancora in Zoom e Teams.', 'Il telefono si ricollega da solo appena si accende lo schermo.'] },
+    limiti: ['Telefono e PC devono stare sulla stessa rete: da fuori casa non si collega.', 'Dal browser, senza app, ci sono file, testo e trackpad.', 'App in finestra e SMS chiedono il debug wireless. Le app delle banche e i video protetti possono restare neri: lo decide l’app.', 'Con Android 10, 11 e 12 le finestre possono fermarsi a schermo spento. La webcam non compare nell’app Fotocamera di Windows né nei programmi a 32 bit.', 'Su un telefono vero, con Android 16, sono provati lo schermo e le app in finestra. Da provare su telefoni veri: configurazione con il codice QR e risposta alle notifiche. Da provare del tutto: iPhone e Windows 10.'],
   },
   {
     slug: 'seccam', nome: 'SecCam', col: ['#e4e9ee', '#0b0f14', '#0a5cff'],
@@ -192,7 +195,7 @@ export const app = [
     primo: {
       android: [FONTE_APK, 'Appoggia l’oggetto su un tavolo con un po’ di trama e luce uniforme.', 'Fai un giro all’altezza dell’oggetto, uno più in alto e qualche ripresa da sopra.'],
     },
-    limiti: ['Serve un telefono compatibile con ARCore e con la sua stima della profondità.', 'Gli oggetti lucidi, trasparenti o neri riescono peggio.'],
+    limiti: ['È in arrivo perché la versione 1.0 sbagliava molto le forme. La 1.1 ha un motore nuovo, e prima di tornare qui deve riuscire in una scansione vera.', 'Se hai già la 1.0, non fidarti dei suoi modelli: la prossima versione si installerà sopra.', 'Serve un telefono compatibile con ARCore e con la sua stima della profondità.', 'Gli oggetti lucidi, trasparenti o neri riescono peggio.'],
   },
   {
     slug: 'livella', nome: 'Livella', col: ['#17181a', '#f4f6ee', '#c8f04a'],

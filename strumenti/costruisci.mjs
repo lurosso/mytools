@@ -36,10 +36,13 @@ const gruppi = riga => temi.map(t => `<section class="cr-gruppo" data-tema="${t.
 
 const elenco = base => `<dialog class="elenco" id="elenco" aria-label="Cerca un’app"><div class="el-cima">${casella()}<button type="button" class="btn chiudi" data-chiudi aria-label="Chiudi">${segni.chiudi}<span>Chiudi</span></button></div>${tessere()}<p class="solo-lettori cr-n" role="status"></p><div class="cr-gruppi">${gruppi(a => `<li data-app="${a.slug}" data-sis="${a.sis.join(' ')}"><a href="${base}${a.slug}/" style="--cf:'${a.slug}'"><b>${a.nome}</b><span class="cr-fr">${e(a.frase)}</span><small class="cr-per"></small></a></li>`)}</div></dialog>`;
 
+// la versione da proporre nelle segnalazioni: solo di file che si scaricano, e a parte quella Android quando è diversa
+const versione = (a, s) => a.file.find(f => f.v && f.url && (!s || f.sis === s))?.v || '';
+const versioni = a => { const v = versione(a), va = versione(a, 'android'); return ` data-v="${v}"${va && va !== v ? ` data-va="${va}"` : ''}`; };
 const modulo = (h = 'h2') => `<div class="modulo">
   <div class="teca" aria-hidden="true"><canvas></canvas><div class="cartellino"><b class="c-nome">App</b><span class="c-tipo"></span><span class="c-testo"></span><span class="c-dove"></span></div></div>
   <div class="campi"><${h} id="sg-t">Segnala un problema</${h}>
-    <div class="due"><label><span>App</span><select name="app">${app.map(a => `<option value="${a.slug}" data-v="${a.file.find(f => f.v)?.v || ''}">${a.nome}</option>`).join('')}<option value="sito">Questo sito</option></select></label>
+    <div class="due"><label><span>App</span><select name="app">${app.map(a => `<option value="${a.slug}"${versioni(a)}>${a.nome}</option>`).join('')}<option value="sito">Questo sito</option></select></label>
       <label><span>Versione</span><input name="versione" autocomplete="off" maxlength="20"></label></div>
     <fieldset><legend>Che tipo di problema è?</legend><div class="tipi">${['Si blocca o si chiude', 'Non fa quello che dovrebbe', 'Si vede male', 'Non si scarica o non si installa', 'Ho un’idea'].map((t, i) => `<label><input type="radio" name="tipo" value="${t}"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
     <label><span>Cosa è successo?</span><textarea name="cosa" maxlength="3500" required placeholder="Per esempio: premo Esporta e la schermata resta bianca."></textarea></label>
@@ -56,8 +59,9 @@ function scarica(a) {
     ? `<li><a class="file-b${x.pagina ? ' pag' : ''}" href="${e(x.url)}"${x.pagina ? '' : ` data-file="${e(x.nome)}" data-sis="${x.sis}"`}>${icona(a.slug, 's' + i)}<span><b>${x.pagina ? e(x.nome) : `${x.etichetta || sistemi[x.sis]}`}</b><small>${x.pagina ? sistemi[x.sis] + (x.peso ? ` · ${peso(x.peso)}` : '') : `${e(x.nome)} · ${peso(x.peso)}${x.v ? ` · versione ${x.v}` : ''}`}</small></span>${(x.gioca ? segni.gioca : x.pagina ? segni.dx : segni.giu).replace('<svg', '<svg class="fr"')}</a><p>${e(x.req)}</p>${x.sha256 ? `<details><summary>Impronta SHA-256 per verificare il file</summary><code>${x.sha256}</code></details>` : ''}</li>`
     : `<li><div class="file-b attesa" aria-disabled="true">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>In arrivo</small></span></div><p>${e(x.req)}</p></li>`;
   const qr = f.some(x => x.sis === 'android' && x.url) ? `<li class="qr">${qrSvg(`${SITO}${a.slug}/#scarica`)}<p>Sei al computer? Inquadra il codice per aprire questa pagina sul telefono.</p></li>` : '';
-  return `<section class="scarica" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : `Scarica ${a.nome}`}</h2>
-  ${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}
+  const nov = a.novita && f.some(x => x.url) ? `<div class="novita"><h3>Novità della ${e(a.novita.v)}</h3><ul>${a.novita.voci.map(v => `<li>${e(v)}</li>`).join('')}</ul></div>` : '';
+  return `<section class="scarica${nov ? ' con-novita' : ''}" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : f.some(x => x.url) ? `Scarica ${a.nome}` : `${a.nome} è in arrivo`}</h2>
+  ${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}${nov}
   <div class="note">${conSis.length ? `<div class="primo"><h3>La prima volta</h3>${conSis.length > 1 ? `<div class="sistemi" role="group" aria-label="Sistema">${conSis.map((s, i) => `<button type="button" data-per="${s}" aria-pressed="${!i}">${sistemi[s]}</button>`).join('')}</div>` : ''}${conSis.map((s, i) => `<div data-primo="${s}"${i ? ' hidden' : ''}><ol>${a.primo[s].map(p => `<li>${e(p)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
   <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">${a.codiceTesto || 'Il codice è aperto su GitHub'}</a></p>` : ''}</div></section>`;
 }
@@ -154,7 +158,7 @@ for (const a of app) {
   const corpo = (await readFile(join(dir, 'pagina.html'), 'utf8')).replace(/\{\{icona\}\}/g, icona(a.slug, 'h')).replace(/\{\{segno:(\w+)\}\}/g, (_, k) => segni[k]).replace(/\{\{qr:([^}]*)\}\}/g, (_, k) => qrSvg(SITO + k));
   await scrivi(`${a.slug}/index.html`, pagina({ slug: a.slug, cartella: a.slug, titolo: `${a.nome} · MyTools`, descr: a.cosa, base: '../', tema: a.col[0], og: `img/og/${a.slug}.jpg`,
     corpo: `${corpo}\n${await vetrina(a)}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></section>`,
-    testata: (vetrine[a.slug] ? '<a class="largo" href="#vetrina">Anteprime</a>' : '') + (a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : 'Scarica'}</a>`), dopo: prossima(a, '../') }));
+    testata: (vetrine[a.slug] ? '<a class="largo" href="#vetrina">Anteprime</a>' : '') + (a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : a.file.some(f => f.url) ? 'Scarica' : 'In arrivo'}</a>`), dopo: prossima(a, '../') }));
   for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
 }
 

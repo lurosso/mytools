@@ -33,7 +33,7 @@ Le immagini si rigenerano aprendo `/__strumenti/manifesti.html?salva` dal server
 ## Aggiungere o aggiornare un'app
 
 1. Aggiungi o modifica la voce in `src/dati/app.mjs` e, se è nuova, il manifesto in `src/js/manifesti.js`, l'icona in `src/dati/icone.mjs`, la voce in `strumenti/carattere.py`, la cartella in `src/pagine/` e, in `src/dati/argomenti.mjs`, l'argomento e le parole con cui cercarla: se mancano, `costruisci.mjs` si ferma e lo dice.
-2. Aggiorna versione e file in `strumenti/pacchetti.elenco.json`, poi `node strumenti/pacchetti.mjs`: calcola peso e impronta SHA-256.
+2. Aggiorna versione e file in `strumenti/pacchetti.elenco.json`, poi `node strumenti/pacchetti.mjs .. <app>`: calcola peso e impronta SHA-256 di quella app. Senza nomi le controlla tutte e avvisa se un file è cambiato ma la versione no. In `app.mjs`, `novita` dice cosa cambia.
 3. `node strumenti/costruisci.mjs`, poi commit e push: il sito si aggiorna in un paio di minuti.
 4. `node strumenti/pubblica.mjs` mostra le release da creare, `node strumenti/pubblica.mjs --fai` le crea con i file.
 
