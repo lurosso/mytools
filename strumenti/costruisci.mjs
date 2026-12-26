@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, sistemi, quante } from '../src/dati/app.mjs';
 import { icona, segni } from '../src/dati/icone.mjs';
+import { temi, parole, lente, esempi } from '../src/dati/argomenti.mjs';
 import { qrSvg } from '../src/dati/qr.mjs';
 
 const radice = resolve(dirname(fileURLToPath(import.meta.url)), '..'), src = join(radice, 'src'), docs = join(radice, 'docs');
@@ -23,7 +24,16 @@ for (const a of app) {
 const caratteri = ['mytools', ...app.map(a => a.slug)];
 const fontCss = `@font-face{font-family:"Manrope";src:url("../font/manrope.woff2") format("woff2");font-weight:500 800;font-display:swap}\n` + caratteri.map(n => `@font-face{font-family:"${n}";src:url("../font/${n}.woff") format("woff");font-weight:100 900;font-display:swap}`).join('\n') + '\n';
 
-const elenco = base => `<dialog class="elenco" id="elenco" aria-label="Tutte le app"><button type="button" class="btn chiudi" data-chiudi>Chiudi</button><ul>${app.map(a => `<li><a href="${base}${a.slug}/" style="font-family:'${a.slug}';--c:${a.col[2] === '#1a0d0b' || a.col[2] === '#0a5cff' || a.col[2] === '#0a6cff' ? a.col[1] === '#0b0f14' || a.col[1] === '#0a1a33' ? '#6fb1ff' : '#ff8d7a' : a.col[2]}">${a.nome}<small>${a.sis.map(s => sistemi[s]).join(', ')}</small></a></li>`).join('')}</ul></dialog>`;
+// ricerca: la stessa casella, le stesse tessere e gli stessi gruppi stanno nella home e nel pannello della testata
+for (const a of app) { const t = temi.filter(x => x.prime.includes(a.slug)); if (t.length !== 1) throw new Error(`${a.slug} deve stare sotto un argomento solo, ne ha ${t.length}`); if (!parole[a.slug]) throw new Error(`mancano le parole per cercare ${a.slug}`); }
+const disegno = d => `<svg viewBox="0 0 64 48" aria-hidden="true">${d}</svg>`, quante_ = n => `${n} app`;
+const casella = () => `<div class="cr-campo">${segni.cerca}<button type="button" class="cr-gett" hidden aria-label="Togli l’argomento"><span></span>${segni.chiudi}</button><div class="cr-scritta"><input type="search" aria-label="Cerca un’app" placeholder="Cerca un’app" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><p class="cr-giro" aria-hidden="true">Cerca <span>${esempi[0]}</span></p></div><button type="button" class="cr-vuota" hidden aria-label="Cancella la ricerca">${segni.chiudi}</button></div>`;
+const tessere = () => `<div class="cr-temi" role="group" aria-label="Argomenti">${temi.map(t => `<button type="button" class="cr-tema" data-t="${t.id}" aria-pressed="false" style="--t:${t.t};--ti:${t.ti}">${disegno(t.disegno)}<b>${t.nome}</b><small>${t.app.length}</small></button>`).join('')}</div>`;
+const gruppi = riga => temi.map(t => `<section class="cr-gruppo" data-tema="${t.id}" style="--t:${t.t};--ti:${t.ti}"><div class="cr-capo"><div class="cr-carta">${disegno(t.disegno)}<h3>${t.nome}</h3><p>${quante_(t.prime.length)}</p></div></div><ul>${t.prime.map(s => riga(app.find(a => a.slug === s))).join('')}</ul></section>`).join('\n')
+  + `\n<section class="cr-gruppo cr-esiti" hidden><div class="cr-capo"><div class="cr-carta">${disegno(lente)}<h3>Risultati</h3><p></p><button type="button" data-azzera>Torna a tutte</button></div></div><ul></ul></section>
+<div class="cr-nulla" hidden><b></b><p>Prova con una parola sola, oppure scegli un argomento qui sopra.</p><button type="button" class="btn" data-azzera>Mostra tutte le app</button></div>`;
+
+const elenco = base => `<dialog class="elenco" id="elenco" aria-label="Cerca un’app"><div class="el-cima">${casella()}<button type="button" class="btn chiudi" data-chiudi aria-label="Chiudi">${segni.chiudi}<span>Chiudi</span></button></div>${tessere()}<p class="solo-lettori cr-n" role="status"></p><div class="cr-gruppi">${gruppi(a => `<li data-app="${a.slug}" data-sis="${a.sis.join(' ')}"><a href="${base}${a.slug}/" style="--cf:'${a.slug}'"><b>${a.nome}</b><span class="cr-fr">${e(a.frase)}</span><small class="cr-per"></small></a></li>`)}</div></dialog>`;
 
 const modulo = (h = 'h2') => `<div class="modulo">
   <div class="teca" aria-hidden="true"><canvas></canvas><div class="cartellino"><b class="c-nome">App</b><span class="c-tipo"></span><span class="c-testo"></span><span class="c-dove"></span></div></div>
@@ -70,12 +80,12 @@ function pagina({ slug = '', cartella, titolo, descr, corpo, base, tema, og, tes
 <meta property="og:url" content="${SITO}${slug ? slug + '/' : ''}"><meta property="og:image" content="${SITO}${og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}img/icone/${existsSync(join(src, 'og', slug + '.jpg')) && slug !== 'mytools' ? slug : 'mytools'}.svg" type="image/svg+xml">
 <link rel="preload" href="${base}font/${slug && caratteri.includes(slug) ? slug : 'mytools'}.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="${base}css/caratteri.css"><link rel="stylesheet" href="${base}css/base.css"><link rel="stylesheet" href="${base}css/segnala.css"><link rel="stylesheet" href="${base}${cartella}/stile.css">
+<link rel="stylesheet" href="${base}css/caratteri.css"><link rel="stylesheet" href="${base}css/base.css"><link rel="stylesheet" href="${base}css/cerca.css"><link rel="stylesheet" href="${base}css/segnala.css"><link rel="stylesheet" href="${base}${cartella}/stile.css">
 <script type="module" src="${base}js/comune.js"></script><script type="module" src="${base}js/segnala.js"></script>${existsSync(join(src, 'pagine', cartella, 'pagina.js')) ? `<script type="module" src="${base}${cartella}/pagina.js"></script>` : ''}
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testata"><nav class="isola" aria-label="Sito"><a class="marchio" href="${base}">MyTools</a></nav><nav class="isola" aria-label="Azioni"><button type="button" data-elenco>Tutte le app</button><button type="button" class="largo" data-segnala="${slug || 'sito'}">Segnala un problema</button>${testata}</nav></header>
+<header class="testata"><nav class="isola" aria-label="Sito"><a class="marchio" href="${base}">MyTools</a></nav><nav class="isola" aria-label="Azioni"><button type="button" class="cerca" data-elenco>${segni.cerca}<span>Cerca<span class="largo"> un’app</span></span><kbd>/</kbd></button><button type="button" class="largo" data-segnala="${slug || 'sito'}">Segnala un problema</button>${testata}</nav></header>
 <main id="contenuto">
 ${corpo}
 </main>
@@ -97,6 +107,9 @@ await cp(join(src, 'js'), join(docs, 'js'), { recursive: true, filter: f => !f.e
 await cp(join(src, 'css'), join(docs, 'css'), { recursive: true });
 await cp(join(src, 'manifesti'), join(docs, 'img', 'manifesti'), { recursive: true });
 await cp(join(src, 'og'), join(docs, 'img', 'og'), { recursive: true });
+// l'indice della ricerca, caricato solo quando serve
+const nomiSis = { win: 'Windows PC computer portatile', android: 'Android telefono smartphone tablet cellulare', tv: 'TV televisore televisione', web: 'browser sito pagina iPhone Mac', linux: 'Linux' };
+await scrivi('js/indice.js', `// Scritto da strumenti/costruisci.mjs a partire da src/dati: non modificarlo a mano.\nexport const temi = ${JSON.stringify(temi.map(({ id, nome, t, ti, app }) => ({ id, nome, t, ti, app })))};\nexport const voci = ${JSON.stringify(app.map(a => ({ slug: a.slug, nome: a.nome, frase: a.frase, cosa: a.cosa, sis: a.sis, sistemi: a.sis.map(s => nomiSis[s]).join(' '), parole: parole[a.slug] })))};\nexport const esempi = ${JSON.stringify(esempi)};\n`);
 await scrivi('css/caratteri.css', fontCss); await scrivi('.nojekyll', '');
 for (const a of app) await scrivi(`img/icone/${a.slug}.svg`, icona(a.slug, 'f').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'));
 await scrivi('img/icone/mytools.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" rx="17" fill="#101214"/><path d="M8 17l15 6v26L8 55z" fill="#ff3b2f"/><path d="M27 25h7v22h-7z" fill="#f4c81f"/><path d="M38 25h7v22h-7z" fill="#3ee0a0"/><path d="M49 23l15-6v38l-15-6z" fill="#2f7bff"/></svg>');
@@ -105,8 +118,8 @@ await scrivi('img/icone/mytools.svg', '<svg xmlns="http://www.w3.org/2000/svg" v
 {
   const n = s => app.filter(a => a.sis.includes(s)).length;
   const conta = { conteggi: `${n('android')} per Android, ${n('win')} per Windows, ${n('tv')} per la TV, ${n('web')} anche nel browser.`, base: './', quante,
-    filtri: ['win', 'android', 'tv', 'web'].map(s => `<button type="button" data-f="${s}" aria-pressed="false">${sistemi[s]}</button>`).join(''),
-    righe: app.map(a => `<li data-sis="${a.sis.join(' ')}"><a class="riga" data-app="${a.slug}" href="./${a.slug}/" style="--c:${a.col[0]};--ci:${a.col[1]};--cf:'${a.slug}'"><b>${a.nome}</b><span class="fr">${e(a.frase)}</span><span class="pi"><span class="icone">${a.sis.map(s => segni[s].replace('aria-hidden="true"', `role="img" aria-label="${sistemi[s]}"`)).join('')}</span><span>${Number.isFinite(a.leggero) ? peso(a.leggero) : a.file.length && a.file.every(f => !f.url) ? 'in arrivo' : ''}</span></span></a></li>`).join('\n'),
+    ricerca: `${casella()}${tessere()}<div class="cr-conta"><p role="status" class="cr-n">${quante_(app.length)}</p><div class="cr-sis" role="group" aria-label="Sistema">${['', 'win', 'android', 'tv', 'web'].map(s => `<button type="button" data-f="${s}" aria-pressed="${!s}"${s ? '' : ' aria-label="Tutti i sistemi"'}>${s ? sistemi[s] : 'Tutti'}</button>`).join('')}</div></div>`,
+    righe: gruppi(a => `<li data-app="${a.slug}" data-sis="${a.sis.join(' ')}"><a class="riga" data-app="${a.slug}" href="./${a.slug}/" style="--c:${a.col[0]};--ci:${a.col[1]};--cf:'${a.slug}'"><b>${a.nome}</b><span class="fr">${e(a.frase)}<small class="cr-per"></small></span><span class="pi"><span class="icone">${a.sis.map(s => segni[s].replace('aria-hidden="true"', `role="img" aria-label="${sistemi[s]}"`)).join('')}</span><span>${Number.isFinite(a.leggero) ? peso(a.leggero) : a.file.length && a.file.every(f => !f.url) ? 'in arrivo' : ''}</span></span></a></li>`),
     gettoni: app.flatMap(a => a.file.filter(f => f.peso && !f.pagina && f.peso < 1440 * 1024).map(f => ({ nome: a.file.filter(x => x.peso && !x.pagina).length > 1 ? `${a.nome} ${f.sis === 'win' ? 'PC' : 'Android'}` : a.nome, peso: f.peso }))).sort((x, y) => x.peso - y.peso).map(t => `<button type="button" data-nome="${e(t.nome)}" data-peso="${t.peso}" aria-pressed="false">${e(t.nome)} <small>${Math.round(t.peso / 1024)} KB</small></button>`).join('') };
   const corpo = (await leggi('pagine/home/pagina.html')).replace(/\{\{(\w+)\}\}/g, (_, k) => conta[k] ?? '');
   const dati = `<script type="application/json" id="dati">${JSON.stringify(app.map(({ slug, nome, frase, col }) => ({ slug, nome, frase, col }))).replace(/</g, '\\u003c')}</script>`;

@@ -1,6 +1,7 @@
 import { $, $$, limita, mix, tratto, dolce, ciclo, corsa, punta, fermo, dito, tela, spezza, entra, appena } from '../js/nucleo.js';
 import { galleria } from '../js/galleria.js';
 import { Coleottero } from '../js/coleottero.js';
+import { monta } from '../js/cerca.js';
 
 const app = JSON.parse($('#dati').textContent), base = document.documentElement.dataset.base;
 const stanza = $('#stanza'), scena = $('.scena'), c = $('#galleria'), st = $$('.st'), modi = $$('.modi button'), centro = $('#centro');
@@ -76,8 +77,14 @@ const righe = $('#righe'), vol = $('#volante'), qd = $('div', vol); let vx = 0, 
 righe.addEventListener('pointerover', e => { const r = e.target.closest('.riga'); if (!r || dito) return; const q = r.getBoundingClientRect(); r.style.setProperty('--da', e.clientY < q.top + q.height / 2 ? '0%' : '100%'); qd.style.backgroundImage = `url(${base}img/manifesti/${r.dataset.app}.webp)`; vol.classList.add('on'); });
 righe.addEventListener('pointerleave', () => vol.classList.remove('on'));
 if (!dito) ciclo(righe, (_, dt) => { const k = 1 - Math.exp(-dt * 10); vx += (punta.x + 34 - vx) * k; vy += (punta.y - 150 - vy) * k; vr = mix(vr, limita(punta.vx * .012, -16, 16), k); vol.style.transform = `translate(${vx}px,${vy}px) rotate(${vr}deg)`; });
-const filtra = s => { const su = () => { $$('#righe li').forEach(l => { l.hidden = !!s && !l.dataset.sis.split(' ').includes(s); }); $$('.filtri button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === s))); }; document.startViewTransition && !fermo ? document.startViewTransition(su).ready.catch(() => {}) : su(); };
-$$('.filtri button').forEach(b => b.addEventListener('click', () => filtra(b.dataset.f)));
+// la ricerca scrive il suo stato nell'indirizzo: tornando indietro da un'app si ritrova l'elenco com'era
+const catalogo = $('#catalogo'), dove = new URL(location.href).searchParams;
+const trova = monta(catalogo, {
+  alCambio(s) { const u = new URL(location.href); for (const [k, v] of [['cerca', s.q.trim()], ['argomento', s.tema], ['sistema', s.sis]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k); if (u.href !== location.href) history.replaceState(history.state, '', u); },
+  // porta in vista quello che serve: la carta dell'argomento sul telefono, la casella quando i risultati sarebbero troppo in basso
+  scorri(e, esiti) { if (esiti ? esiti.getBoundingClientRect().top > innerHeight * .52 : innerWidth <= 1040) e.scrollIntoView({ block: 'start', behavior: fermo ? 'auto' : 'smooth' }); },
+});
+if (dove.get('cerca') || dove.get('argomento') || dove.get('sistema')) { trova.applica({ q: dove.get('cerca') || '', tema: dove.get('argomento') || '', sis: dove.get('sistema') || '' }); if (!location.hash && scrollY < 10) catalogo.scrollIntoView(); }
 
 // ------------------------------------------------------------------ dischetto
 const PIENO = 1440 * 1024, flo = $('#floppy'), dentroDisco = new Map(); let mostrato = 0, tot = 0;

@@ -1,12 +1,15 @@
 // Parti presenti in ogni pagina: elenco delle app, primo avvio dopo lo scaricamento, passaggio alla pagina successiva.
-import { $, $$, tela, ciclo, fermo } from './nucleo.js';
+import { $, $$, tela, ciclo, fermo, dito } from './nucleo.js';
 import { Coleottero } from './coleottero.js';
 
-const el = $('#elenco');
+// ricerca: si apre dalla testata o con il tasto /; il motore si carica la prima volta che serve
+const el = $('#elenco'); let ricerca = null;
+const apriRicerca = () => { if (el.open) return; el.showModal(); el.scrollTop = 0; if (!dito) $('input', el).focus(); ricerca ??= import('./cerca.js').then(m => m.monta(el)); };
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-elenco]')) el.showModal();
+  if (e.target.closest('[data-elenco]')) apriRicerca();
   if (e.target.closest('[data-chiudi]')) el.close();
 });
+document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select,[contenteditable]') || $('dialog[open]')) return; e.preventDefault(); apriRicerca(); });
 
 // sistema del visitatore: apre subito le istruzioni giuste
 const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /iPhone|iPad/.test(ua) ? 'web' : '';
