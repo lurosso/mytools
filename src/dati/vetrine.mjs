@@ -75,8 +75,8 @@ export const vetrine = {
 
   // ------------------------------------------------------------ incastro
   easyconnect: {
-    stile: 'incastro', vf: '#0a5cff', vi: '#ffffff', va: '#ffd23f', tinte: ['#ff8a1f', '#7df0c0', '#c9b8ff'], titolo: 'Con l’app, o dal browser.', dice: 'Schermate vere, con un PC d’esempio.',
-    q: [['collegato', 'Con l’app Android', 'Scegli cosa vede il PC: notifiche, foto, fotocamera, controllo.'], ['browser', 'Dal browser, anche su iPhone', 'File e testo nei due sensi, senza installare niente.'], ['trackpad', 'Trackpad', 'Muovi il cursore del PC e comandi la musica.']],
+    stile: 'incastro', vf: '#0a5cff', vi: '#ffffff', va: '#ffd23f', tinte: ['#ff8a1f', '#7df0c0', '#c9b8ff'], titolo: 'Ogni app, la sua finestra.', dice: 'Schermate vere, con un PC e un telefono d’esempio. Nomi, messaggi e importi sono inventati.',
+    q: [['finestre', 'Le app del telefono, sul PC', 'Ognuna nella sua finestra, da spostare e ridimensionare come un programma.'], ['app', 'Si aprono da qui', 'Si configura una volta sola. Poi basta un clic, e il telefono resta libero.'], ['messaggi', 'SMS e notifiche', 'Leggi e rispondi dalla tastiera del PC. Gli avvisi compaiono in alto a destra.'], ['collegato', 'Con l’app Android', 'Scegli cosa vede il PC: notifiche, foto, file, fotocamera.'], ['browser', 'Dal browser, anche su iPhone', 'File e testo nei due sensi, senza installare niente.'], ['trackpad', 'Trackpad', 'Muovi il cursore del PC e comandi la musica.']],
   },
   cubaria: {
     stile: 'incastro', vf: '#8fd0f6', vi: '#13230f', va: '#2f7d1f', tinte: ['#5a8f3a'], titolo: 'Cartoline da un mondo a cubi.', dice: 'Fotografie scattate dentro il gioco, nel mondo «rifugio». Scrivi quel seme e ci vai anche tu.',
