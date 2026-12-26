@@ -1,0 +1,44 @@
+<section class="apertura muro" id="muro">
+  <canvas id="neon" aria-hidden="true"></canvas>
+  <h1 class="solo-lettori">Lume</h1>
+  <div class="motto">
+    <p>Tutte le luci e le prese smart di casa in una sola app. Le comanda direttamente, senza passare dal cloud.</p>
+    <p id="dritta">Clicca una lettera per spegnerla. Trascinala: di lato cambia colore, in alto fa più luce.</p>
+  </div>
+  <form class="quadretto" id="quadretto" onsubmit="return false" aria-label="Quattro luci da provare">
+    <div class="stanze" role="group" aria-label="Quale luce">
+      <button type="button" aria-pressed="true">Salotto</button><button type="button" aria-pressed="false">Cucina</button><button type="button" aria-pressed="false">Scrivania</button><button type="button" aria-pressed="false">Camera</button>
+    </div>
+    <button type="button" class="bilanciere" id="tasto" role="switch" aria-checked="true" aria-label="Luce accesa"><i></i></button>
+    <div class="corsoi">
+      <label><span>Colore</span><input type="range" id="tinta" min="0" max="100" value="24"></label>
+      <label><span>Luminosità</span><input type="range" id="forza" min="4" max="100" value="90"></label>
+    </div>
+    <button type="button" class="tutte" id="tutte">Spegni tutto</button>
+  </form>
+</section>
+
+<section class="conto" id="conto">
+  <div class="contatore"><canvas id="disco" aria-hidden="true"></canvas></div>
+  <div class="spina">
+    <h2>Se resta così, quanto ti costa?</h2>
+    <div class="carichi" role="group" aria-label="Cosa c’è attaccato alla presa">
+      <button type="button" data-w="9" aria-pressed="false">Lampadina LED <small>9 W</small></button>
+      <button type="button" data-w="90" aria-pressed="true">Televisore <small>90 W</small></button>
+      <button type="button" data-w="350" aria-pressed="false">PC da gioco <small>350 W</small></button>
+      <button type="button" data-w="2000" aria-pressed="false">Stufetta <small>2.000 W</small></button>
+    </div>
+    <p class="stima" aria-live="polite"><span><b id="giorno" class="cifre">0,54 €</b> al giorno</span><span><b id="mese" class="cifre">16,20 €</b> al mese</span></p>
+    <label class="prezzo"><span>Prezzo dell’energia <output id="pz">0,25 €/kWh</output></span><input type="range" id="prezzo" min="10" max="60" value="25"></label>
+    <p class="piccolo">Sul telefono i watt li misura la presa smart, il prezzo lo scrivi tu. Qui sono esempi, e un secondo vale un’ora.</p>
+  </div>
+</section>
+
+<section class="quadro" id="quadro">
+  <div class="testa-q"><h2>Parla con quello che hai già.</h2><p>Circa cento tipi di luci, prese, tende e sensori. Alza un interruttore per sapere come si collega.</p></div>
+  <div class="barra-din" id="barra">
+    <button type="button" class="mt" data-k="tuya"><b>Smart Life</b><i></i></button><button type="button" class="mt" data-k="tapo"><b>Tapo</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Shelly</b><i></i></button><button type="button" class="mt" data-k="tasto"><b>Philips Hue</b><i></i></button><button type="button" class="mt" data-k="ble"><b>Strisce LED</b><i></i></button><button type="button" class="mt" data-k="ble"><b>SwitchBot</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>WiZ</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Yeelight</b><i></i></button><button type="button" class="mt" data-k="token"><b>Xiaomi</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Tasmota</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Twinkly</b><i></i></button><button type="button" class="mt" data-k="tasto"><b>Nanoleaf</b><i></i></button>
+  </div>
+  <p class="come" id="come" aria-live="polite">Tutto spento. Prova dal primo.</p>
+  <p class="piccolo">Finora Lume ha parlato con 35 dispositivi simulati. Con quelli veri è ancora da provare: per questo il download non c’è ancora.</p>
+</section>

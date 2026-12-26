@@ -7,7 +7,7 @@ canvas{width:100%;display:block}
 <script type="module">
 // Disegna i manifesti; con ?salva li scrive in src/manifesti/ (webp) e src/og/ (jpg) tramite il server locale.
 import { manifesti, anteprima, anteprimaHome, L, A } from '/__src/js/manifesti.js';
-import { app } from '/__src/dati/app.mjs';
+import { app, quante } from '/__src/dati/app.mjs';
 const voci = [...Object.keys(manifesti), 'mytools'];
 await Promise.all(voci.map(async n => document.fonts.add(await new FontFace(n, `url(/__src/font/${n}.woff)`, { weight: '100 900' }).load())));
 document.fonts.add(await new FontFace('Manrope', 'url(/__src/font/manrope.woff2)', { weight: '500 800' }).load());
@@ -25,6 +25,6 @@ for (const a of app) {
     if (solo) document.body.append(o);
   }
 }
-if (q.has('salva') && !solo) { const o = document.createElement('canvas'); o.width = 1200; o.height = 630; anteprimaHome(o.getContext('2d'), tutti); await salva(o, 'og/mytools.jpg', 'image/jpeg', .88); document.body.prepend(o); }
+if (q.has('salva') && !solo) { const o = document.createElement('canvas'); o.width = 1200; o.height = 630; anteprimaHome(o.getContext('2d'), tutti, `${quante} app fatte in casa.`); await salva(o, 'og/mytools.jpg', 'image/jpeg', .88); document.body.prepend(o); }
 document.title = 'fatto ' + Math.round(tot / 1024) + ' KB';
 </script></html>

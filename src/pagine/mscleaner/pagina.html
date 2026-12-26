@@ -1,0 +1,52 @@
+<section class="apertura vetrata" id="vetrata">
+  <canvas id="lastra" aria-hidden="true"></canvas>
+  <h1 class="solo-lettori">MsCleaner: Windows, pulito.</h1>
+  <svg class="tergi" id="tergi" viewBox="-130 -26 260 236" aria-hidden="true">
+    <path d="M-13 12h26l5 62c1 14-3 24-3 40v76a15 15 0 0 1-30 0v-76c0-16-4-26-3-40z" fill="#17191f"/><path d="M-9 118h18M-9 132h18M-9 146h18M-9 160h18M-9 174h18" stroke="#ffe85e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-34 10h68l-14 22h-40z" fill="#c9ced6"/><rect x="-124" y="-10" width="248" height="24" rx="7" fill="#f3f5f8"/><rect x="-124" y="4" width="248" height="10" rx="5" fill="#b3bac5"/><rect x="-128" y="-20" width="256" height="13" rx="4" fill="#17191f"/>
+  </svg>
+  <div class="targa">
+    <p>Toglie file inutili, pubblicità e telemetria da Windows. Un solo file da 876 KB, e ogni modifica si annulla.</p>
+    <div class="esito"><p id="quanto" aria-live="off">Vetro pulito allo <b class="cifre">0%</b></p><button type="button" class="btn" id="sporca">Sporca di nuovo</button></div>
+  </div>
+</section>
+
+<section class="adesivi" id="adesivi">
+  <div class="testa-a">
+    <h2>Stacca quello che non usi.</h2>
+    <p>Trentuno impostazioni sicure si applicano in blocco. Altre cinquantatré le scegli tu, e ognuna dice prima cosa smette di funzionare.</p>
+  </div>
+  <ul class="foglio-a" id="foglio-a">
+    <li style="--c:#17191f;--t:#ffe85e;--g:-2.2deg"><p><b>Sicura</b>Le app non possono più riconoscerti per mostrarti annunci mirati.</p><button type="button">ID pubblicità</button></li>
+    <li style="--c:#ff6b3d;--t:#17191f;--g:1.6deg"><p><b>Sicura</b>Niente app consigliate né avvisi sull’account Microsoft.</p><button type="button">Suggerimenti nel menu Start</button></li>
+    <li style="--c:#ffffff;--t:#17191f;--g:-1deg"><p><b>Sicura</b>Windows non salva istantanee di quello che fai sullo schermo.</p><button type="button">Recall</button></li>
+    <li style="--c:#0b7a75;--t:#ffffff;--g:2.4deg"><p><b>Sicura</b>La ricerca mostra solo app, file e impostazioni. Più rapida e privata.</p><button type="button">Risultati web nella ricerca</button></li>
+    <li style="--c:#ffffff;--t:#0b7a75;--g:1.8deg"><p><b>A scelta</b>Non funzionano più Game Pass, app Xbox, Minecraft e i salvataggi nel cloud Xbox.</p><button type="button">Servizi Xbox</button></li>
+    <li style="--c:#17191f;--t:#ffffff;--g:-1.4deg"><p><b>A scelta</b>Non si stampa più, nemmeno con «Stampa su PDF».</p><button type="button">Stampa</button></li>
+    <li style="--c:#0b7a75;--t:#ffe85e;--g:-2.6deg"><p><b>A scelta</b>Si scollegano cuffie, mouse, tastiere e controller Bluetooth.</p><button type="button">Bluetooth</button></li>
+    <li style="--c:#ff6b3d;--t:#ffffff;--g:1.2deg"><p><b>A scelta</b>Non funzionano CIE, tessera sanitaria e firma digitale su chiavetta.</p><button type="button">Smart card</button></li>
+  </ul>
+  <div class="sotto-a"><p id="stato-a" aria-live="polite">Clicca un adesivo per staccarlo.</p><button type="button" class="btn" id="annulla" disabled>Annulla tutto</button></div>
+</section>
+
+<section class="secchio" id="secchio">
+  <canvas id="acqua" aria-hidden="true"></canvas>
+  <div class="rubinetti">
+    <h2>Due linee, un secchio solo.</h2>
+    <p>Usa insieme cavo, Wi-Fi e telefono via USB: ogni connessione prende la linea più libera.</p>
+    <div class="linee" role="group" aria-label="Linee aperte">
+      <button type="button" data-v="40" aria-pressed="true">Cavo <small>40 MB/s</small></button><button type="button" data-v="20" aria-pressed="true">Wi-Fi <small>20 MB/s</small></button><button type="button" data-v="10" aria-pressed="false">Telefono USB <small>10 MB/s</small></button>
+    </div>
+    <p class="somma" aria-live="polite"><b id="tot" class="cifre">60 MB/s</b><span id="tempo">Un gioco da 12 GB arriva in 3 minuti e 25 secondi.</span></p>
+    <p class="piccolo">Velocità di esempio. Nelle prove, con due linee simulate da 40 e 20 MB/s, è arrivato a 60. Vale per i browser e per i download in più parti: un singolo flusso resta su una linea.</p>
+  </div>
+</section>
+
+<section class="resto">
+  <h2>E già che c’è.</h2>
+  <dl>
+    <div><dt>Posta</dt><dd>Trova i siti a cui sei iscritto, ti toglie dalle newsletter, sposta i messaggi nel Cestino e apre la pagina per eliminare l’account.</dd></div>
+    <div><dt>Energia</dt><dd>Risparmio e Ultra calmano processore e programmi in secondo piano, e oscurano i monitor che non usi. Mostra i watt misurati.</dd></div>
+    <div><dt>Avvio</dt><dd>I programmi che partono con Windows e quanta memoria usano, con lo stesso interruttore di Gestione attività.</dd></div>
+  </dl>
+</section>

@@ -81,6 +81,16 @@ export const app = [
     limiti: ['Trasmette solo da Windows; riceve da ogni dispositivo con un browser recente.', 'È solo visione: mouse e tastiera non tornano indietro.', 'I contenuti protetti, come Netflix, appaiono neri.', 'Usalo in reti di cui ti fidi: la pagina passa in HTTP semplice.', 'Provato finora con due copie sullo stesso PC: con telefoni e TV è da provare. Se lo usi, raccontaci com’è andata.'],
   },
   {
+    slug: 'mscleaner', nome: 'MsCleaner', col: ['#ffe85e', '#17191f', '#ffe85e'],
+    frase: 'Windows pulito, con un file da meno di un mega.',
+    cosa: 'Toglie file inutili, pubblicità e telemetria da Windows, ti disiscrive dalle newsletter e riduce i consumi del PC. Un solo file, niente da installare, e ogni modifica si annulla.',
+    sis: ['win'], pacchetti: ['mscleaner-win'],
+    primo: {
+      win: [FIRMA_WIN, 'Si apre senza permessi di amministratore: solo per le voci con lo scudo Windows chiede conferma.', 'Prima di ogni modifica salva il valore originale: Impostazioni, Annulla tutto riporta il PC com’era.'],
+    },
+    limiti: ['È in arrivo perché le voci con lo scudo (servizi, criteri di sistema, punto di ripristino) non sono ancora state provate sul serio.', 'Non tocca di proposito Defender, firewall e Windows Update, e non pulisce il registro.', 'La posta funziona con Gmail, Yahoo, iCloud e gli altri provider IMAP, non con Outlook.com e Microsoft 365.', 'Due linee sommate aiutano i browser e i download in più parti, non un singolo flusso.'],
+  },
+  {
     slug: 'screencare', nome: 'ScreenCare', col: ['#0e1116', '#e9edf3', '#39d0ff'],
     frase: 'Il telefono in TV, nel formato della TV.',
     cosa: 'Trasmette siti e schermo del telefono alla TV in 16:9, così i video riempiono lo schermo. Lo stesso file fa da trasmettitore e da ricevitore.',
@@ -165,6 +175,16 @@ export const app = [
     limiti: ['Il testo ricercabile e lo scanner preciso usano Google Play Services.', 'Con poco contrasto tra foglio e tavolo i bordi si sistemano a mano, trascinando i quattro angoli.'],
   },
   {
+    slug: 'lume', nome: 'Lume', col: ['#0d1d21', '#fff1d6', '#ffb45c'],
+    frase: 'Le luci e le prese di casa, senza passare dal cloud.',
+    cosa: 'Trova strisce LED, lampadine, prese e sensori smart via Bluetooth e Wi-Fi e li comanda direttamente dal telefono. Per le prese mostra i consumi e quanto ti costano.',
+    sis: ['android'], pacchetti: ['lume-apk'],
+    primo: {
+      android: [FONTE_APK, 'Avvia la ricerca: Lume cerca i dispositivi vicini, in Bluetooth e sulla rete di casa.', 'Smart Life e Tapo ubbidiscono solo a chi ha la loro chiave o il loro account: l’app spiega come fare, una volta sola.'],
+    },
+    limiti: ['È in arrivo perché finora ha comandato solo dispositivi simulati: con luci e prese vere, e in Bluetooth, è ancora da provare.', 'Telefono e dispositivi Wi-Fi devono stare sulla stessa rete di casa.', 'La stima della spesa usa il prezzo dell’energia che imposti tu.', 'Il programma per Windows, sincronizzato con il telefono, è ancora da scrivere.'],
+  },
+  {
     slug: 'calco', nome: 'Calco', col: ['#d5dce3', '#0a1a33', '#0a6cff'],
     frase: 'Giri intorno a un oggetto, ottieni il modello 3D.',
     cosa: 'Scansione 3D con la sola fotocamera del telefono: giri intorno a un oggetto, Calco costruisce la superficie e la esporta in millimetri.',
@@ -235,3 +255,6 @@ export const app = [
 ];
 
 export const sistemi = { win: 'Windows', android: 'Android', tv: 'TV', web: 'Browser', linux: 'Linux' };
+
+/** Quante app ci sono, in lettere: lo usano la home, le anteprime e il titolo del sito. */
+export const quante = ({ 21: 'Ventuno', 22: 'Ventidue', 23: 'Ventitré', 24: 'Ventiquattro', 25: 'Venticinque', 26: 'Ventisei', 27: 'Ventisette', 28: 'Ventotto', 29: 'Ventinove', 30: 'Trenta' })[app.length] || String(app.length);

@@ -42,6 +42,8 @@ VOCI = {
     "taskmanager": dict(geo="di", a=dict(t=118, k=.6, r=.14, x=540), b=dict(t=150, k=.78, r=.14, x=550)),
     "stipetto":    dict(geo="di", a=dict(t=92, c=1.9, k=.94, r=.8, x=510), b=dict(t=120, c=1.7, k=1.04, r=.8, x=525)),
     "cubaria":     dict(geo="sq", a=dict(t=140, k=.98, r=0, x=560), b=dict(t=140, k=1.2, r=0, x=560)),
+    "lume":        dict(geo="di", a=dict(t=42, k=.98, r=1, q=1, sp=1.3, x=500), b=dict(t=112, k=1.0, r=1, q=1, sp=1.15, x=510)),
+    "mscleaner":   dict(geo="di", a=dict(t=70, c=1.3, k=.84, r=.74, x=505), b=dict(t=166, c=1.2, k=.96, r=.74, x=540)),
     "autobuy":     dict(geo="di", a=dict(t=148, k=.74, r=.18, x=545), b=dict(t=164, k=.92, r=.18, x=550)),
 }
 BASE = dict(t=110, c=1, k=1, r=.5, q=0, sp=1, sl=0, x=510)

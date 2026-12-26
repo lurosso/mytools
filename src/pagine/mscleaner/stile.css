@@ -1,0 +1,46 @@
+/* MsCleaner. Dietro lo sporco c'è il giallo limone; nero e bianco vengono dall'icona dell'app. */
+:root { --fondo: #ffe85e; --ink: #17191f; --acc: #0b7a75; --voce: "mscleaner"; --rag: 22px; }
+
+.vetrata { height: 100svh; min-height: 620px; overflow: hidden; background: #3a3f48; touch-action: pan-y; cursor: none; }
+.vetrata canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vetrata canvas.senza-gl { background: linear-gradient(#fff3a0, #ffe14a); }
+.tergi { position: absolute; left: 0; top: 0; width: var(--lt, 300px); overflow: visible; pointer-events: none; will-change: transform; filter: drop-shadow(0 16px 14px rgba(10, 12, 16, .42)); }
+.targa { position: absolute; left: var(--lato); right: var(--lato); bottom: clamp(20px, 4vh, 44px); display: flex; justify-content: space-between; align-items: center; gap: 18px 40px; padding: 18px 18px 18px 28px; border-radius: 26px; background: var(--ink); color: #f6f4e6; cursor: default; }
+.targa > p { max-width: 50ch; font-size: clamp(16.5px, 1.3vw, 20px); }
+.esito { display: flex; align-items: center; gap: 24px; white-space: nowrap; } .esito b { display: inline-block; min-width: 2.6em; font: 900 27px/1 var(--voce); color: var(--fondo); }
+.targa .btn { background: var(--fondo); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .targa .btn:hover { background: #fff; color: var(--ink); } }
+
+/* Gli adesivi: il pezzo staccato è lo stesso foglio riflesso lungo la piega */
+.adesivi { padding: clamp(80px, 10vw, 160px) var(--lato); overflow: hidden; }
+.testa-a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 50px; }
+.testa-a h2 { font-size: clamp(44px, 7.4vw, 132px); font-weight: 900; max-width: 9ch; letter-spacing: -.02em; line-height: .96; } .testa-a p { max-width: 40ch; font-size: 18.5px; }
+.foglio-a { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 34px); margin: clamp(38px, 5vw, 80px) 0 34px; }
+.foglio-a li { position: relative; aspect-ratio: 1.28; rotate: var(--g); }
+.foglio-a li > p { position: absolute; inset: 0; display: grid; align-content: center; gap: 8px; padding: clamp(14px, 1.5vw, 26px); border-radius: 18px; border: 2px dashed rgba(23, 25, 31, .38); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.42; }
+.foglio-a li > p b { font: 700 clamp(19px, 1.6vw, 26px)/1 var(--voce); }
+.foglio-a button { position: absolute; inset: 0; width: 100%; text-align: left; border-radius: 18px; transition: opacity .2s; -webkit-tap-highlight-color: transparent; }
+.fr-a, .re-a { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; }
+.fr-a { display: flex; align-items: end; padding: clamp(16px, 1.7vw, 28px); background: var(--c); color: var(--t); border: 7px solid #fffdf2; font: 900 clamp(24px, 2.5vw, 44px)/.98 var(--voce); letter-spacing: -.01em; box-shadow: inset 0 0 0 1px rgba(23, 25, 31, .12); }
+.fr-a::after { content: ""; position: absolute; inset: -7px; background: linear-gradient(-52deg, transparent var(--s, 0px), rgba(10, 12, 16, .36) var(--s, 0px), transparent calc(var(--s, 0px) + 30px)); }
+.re-a { transform-origin: 0 0; background: linear-gradient(-52deg, #cfcab4 calc(var(--s, 0px) - 1px), #fffef6 calc(var(--s, 0px) - 15px), #ece8d6 calc(var(--s, 0px) - 46px), #f7f4e6); }
+.foglio-a button[aria-pressed=true] { pointer-events: auto; }
+.sotto-a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; } .sotto-a p { font-size: clamp(19px, 1.7vw, 25px); font-weight: 650; min-height: 1.5em; }
+.sotto-a .btn:disabled { opacity: .32; cursor: default; background: var(--ink); color: var(--fondo); }
+
+/* Il secchio */
+.secchio { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 90px); align-items: center; padding: clamp(60px, 7vw, 110px) var(--lato); background: #17191f; color: #f6f4e6; --acc: #ffe85e; }
+.secchio canvas { width: 100%; height: min(78vh, 720px); }
+.secchio h2 { font-size: clamp(42px, 5.6vw, 96px); font-weight: 900; max-width: 8ch; letter-spacing: -.02em; line-height: .98; }
+.rubinetti { display: grid; gap: 24px; } .rubinetti > p { max-width: 46ch; font-size: 18.5px; }
+.linee { display: flex; flex-wrap: wrap; gap: 8px; } .linee button { min-height: 52px; padding: 0 20px; border-radius: 17px; font-weight: 700; background: #2d313b; transition: background-color .2s, color .2s, transform .16s var(--esci); } .linee button:active { transform: scale(.97); } .linee small { margin-left: 5px; font-size: 14px; opacity: .8; }
+.linee button[aria-pressed=true] { background: #35d0ca; color: #07211f; }
+.somma b { display: block; font: 900 clamp(54px, 7vw, 124px)/1 var(--voce); color: #35d0ca; letter-spacing: -.02em; }
+.rubinetti .piccolo { font-size: 16px; color: #b9bcc6; }
+
+.resto { padding: clamp(80px, 9vw, 150px) var(--lato) 0; } .resto h2 { font-size: clamp(40px, 5.6vw, 96px); font-weight: 900; }
+.resto dl { margin: clamp(26px, 3.4vw, 54px) 0 0; } .resto dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 30px; align-items: center; padding: 22px 0; border-top: 3px solid var(--ink); }
+.resto dt { font: 900 clamp(34px, 4.6vw, 78px)/1 var(--voce); } .resto dd { max-width: 56ch; font-size: 18.5px; }
+
+@media (max-width: 960px) { .foglio-a { grid-template-columns: 1fr 1fr; } .secchio { grid-template-columns: 1fr; } .secchio canvas { height: 420px; } .targa { flex-direction: column; align-items: stretch; padding: 18px; gap: 14px; } .esito { justify-content: space-between; gap: 12px; white-space: normal; } }
+@media (max-width: 620px) { .resto dl div { grid-template-columns: 1fr; } .foglio-a li { aspect-ratio: 1.02; } .foglio-a li > p { padding: 12px; font-size: 14.5px; line-height: 1.34; } .fr-a { font-size: 22px; padding: 12px; border-width: 5px; } }

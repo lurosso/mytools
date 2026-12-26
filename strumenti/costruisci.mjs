@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { app, sistemi } from '../src/dati/app.mjs';
+import { app, sistemi, quante } from '../src/dati/app.mjs';
 import { icona, segni } from '../src/dati/icone.mjs';
 import { qrSvg } from '../src/dati/qr.mjs';
 
@@ -104,13 +104,13 @@ await scrivi('img/icone/mytools.svg', '<svg xmlns="http://www.w3.org/2000/svg" v
 // home
 {
   const n = s => app.filter(a => a.sis.includes(s)).length;
-  const conta = { conteggi: `${n('android')} per Android, ${n('win')} per Windows, ${n('tv')} per la TV, ${n('web')} anche nel browser.`, base: './',
+  const conta = { conteggi: `${n('android')} per Android, ${n('win')} per Windows, ${n('tv')} per la TV, ${n('web')} anche nel browser.`, base: './', quante,
     filtri: ['win', 'android', 'tv', 'web'].map(s => `<button type="button" data-f="${s}" aria-pressed="false">${sistemi[s]}</button>`).join(''),
-    righe: app.map(a => `<li data-sis="${a.sis.join(' ')}"><a class="riga" data-app="${a.slug}" href="./${a.slug}/" style="--c:${a.col[0]};--ci:${a.col[1]};--cf:'${a.slug}'"><b>${a.nome}</b><span class="fr">${e(a.frase)}</span><span class="pi"><span class="icone">${a.sis.map(s => segni[s].replace('aria-hidden="true"', `role="img" aria-label="${sistemi[s]}"`)).join('')}</span><span>${Number.isFinite(a.leggero) ? peso(a.leggero) : ''}</span></span></a></li>`).join('\n'),
+    righe: app.map(a => `<li data-sis="${a.sis.join(' ')}"><a class="riga" data-app="${a.slug}" href="./${a.slug}/" style="--c:${a.col[0]};--ci:${a.col[1]};--cf:'${a.slug}'"><b>${a.nome}</b><span class="fr">${e(a.frase)}</span><span class="pi"><span class="icone">${a.sis.map(s => segni[s].replace('aria-hidden="true"', `role="img" aria-label="${sistemi[s]}"`)).join('')}</span><span>${Number.isFinite(a.leggero) ? peso(a.leggero) : a.file.length && a.file.every(f => !f.url) ? 'in arrivo' : ''}</span></span></a></li>`).join('\n'),
     gettoni: app.flatMap(a => a.file.filter(f => f.peso && !f.pagina && f.peso < 1440 * 1024).map(f => ({ nome: a.file.filter(x => x.peso && !x.pagina).length > 1 ? `${a.nome} ${f.sis === 'win' ? 'PC' : 'Android'}` : a.nome, peso: f.peso }))).sort((x, y) => x.peso - y.peso).map(t => `<button type="button" data-nome="${e(t.nome)}" data-peso="${t.peso}" aria-pressed="false">${e(t.nome)} <small>${Math.round(t.peso / 1024)} KB</small></button>`).join('') };
   const corpo = (await leggi('pagine/home/pagina.html')).replace(/\{\{(\w+)\}\}/g, (_, k) => conta[k] ?? '');
   const dati = `<script type="application/json" id="dati">${JSON.stringify(app.map(({ slug, nome, frase, col }) => ({ slug, nome, frase, col }))).replace(/</g, '\\u003c')}</script>`;
-  await scrivi('index.html', pagina({ cartella: 'home', titolo: 'MyTools: ventuno app fatte in casa', descr: 'Ventuno app per Android, Windows, TV e browser. Gratis, senza pubblicità, spesso più leggere di una foto.', corpo, base: './', tema: '#e7eae8', og: 'img/og/mytools.jpg', dati }));
+  await scrivi('index.html', pagina({ cartella: 'home', titolo: `MyTools: ${quante.toLowerCase()} app fatte in casa`, descr: `${quante} app per Android, Windows, TV e browser. Gratis, senza pubblicità, spesso più leggere di una foto.`, corpo, base: './', tema: '#e7eae8', og: 'img/og/mytools.jpg', dati }));
   await cp(join(src, 'pagine/home/stile.css'), join(docs, 'home/stile.css')); await cp(join(src, 'pagine/home/pagina.js'), join(docs, 'home/pagina.js'));
 }
 

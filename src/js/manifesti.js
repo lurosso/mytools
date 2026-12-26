@@ -1,4 +1,4 @@
-// I 21 manifesti, disegnati su canvas 800x1000. Li usa strumenti/manifesti.html per creare le immagini del sito.
+// I manifesti delle app, disegnati su canvas 800x1000. Li usa strumenti/manifesti.html per creare le immagini del sito.
 export const L = 800, A = 1000;
 
 const font = (s, peso, f) => `${peso} ${s}px "${f}"`;
@@ -203,6 +203,24 @@ export const manifesti = {
     for (let k = 3; k < 6; k++) for (let i = -2; i <= 0; i++) for (let j = -2; j <= 0; j++) if (k < 5 || (i === -1 && j === -1)) cubo(i, j, k, F);
     scrivi(x, 'Cubaria', 'cubaria', 100, 44, 938, adatta(x, 'Cubaria', 'cubaria', 100, 712), '#1d2b16');
   },
+  lume(x) {
+    x.fillStyle = '#0d1d21'; x.fillRect(0, 0, L, A); const O = 612, alba = [[0, '#ffe9c2'], [.13, '#ffc777'], [.32, '#f08a3e'], [.56, 'rgba(176,82,52,.72)'], [.8, 'rgba(70,58,62,.34)'], [1, 'rgba(13,29,33,0)']];
+    x.save(); x.beginPath(); x.rect(0, 0, L, O); x.clip(); x.fillStyle = rad(x, 400, O, 640, alba); x.fillRect(0, 0, L, O); x.restore();
+    x.save(); x.globalAlpha = .26; x.translate(0, O); x.scale(1, .42); x.translate(0, -O); x.beginPath(); x.rect(0, O, L, 1000); x.clip(); x.fillStyle = rad(x, 400, O, 640, alba); x.fillRect(0, O, L, 1000); x.restore();
+    const r = caso(11); for (let i = 0; i < 2600; i++) { const a = r() * L, b = r() * A, d = Math.hypot(a - 400, b - O); x.fillStyle = `rgba(${r() > .5 ? '255,232,196' : '0,10,14'},${r() * .16 * Math.max(.15, 1 - d / 700)})`; x.fillRect(a, b, 1.5 + r() * 7, 1 + r() * 1.6); }
+    x.save(); x.shadowColor = '#ffb45c'; x.shadowBlur = 90; tondo(x, 96, O - 27, 608, 54, 27, '#fff6e4'); x.shadowBlur = 34; tondo(x, 96, O - 27, 608, 54, 27, '#fffaf0'); x.restore();
+    x.save(); x.shadowColor = '#ff9a45'; x.shadowBlur = 44; scrivi(x, 'Lume', 'lume', 520, 56, 916, adatta(x, 'Lume', 'lume', 520, 690), '#fff1d6'); x.restore();
+  },
+  mscleaner(x) {
+    x.fillStyle = '#2b3038'; x.fillRect(0, 0, L, A); const r = caso(29), P = [58, 742], R = 690, F = -.43;
+    for (let i = 0; i < 46; i++) { const g = rad(x, r() * L, r() * 800, 60 + r() * 200, [[0, `rgba(${r() > .5 ? '96,101,110' : '14,16,20'},${.12 + r() * .22})`], [1, 'rgba(40,44,52,0)']]); x.fillStyle = g; x.fillRect(0, 0, L, A); }
+    for (let i = 0; i < 1500; i++) { x.fillStyle = `rgba(${r() > .55 ? '190,194,202' : '8,9,12'},${r() * .22})`; const s = r() ** 5 * 6 + .8; x.fillRect(r() * L, r() * A, s, s); }
+    x.beginPath(); x.moveTo(...P); x.arc(...P, R, -Math.PI / 2, F); x.closePath(); x.fillStyle = '#ffe85e'; x.fill();
+    x.save(); x.clip(); for (let i = 0; i < 7; i++) { x.beginPath(); x.arc(...P, 120 + i * 88 + r() * 30, -Math.PI / 2, F); x.lineWidth = 2 + r() * 5; x.strokeStyle = `rgba(255,255,255,${.25 + r() * .4})`; x.stroke(); } x.restore();
+    const B = [P[0] + Math.cos(F) * R, P[1] + Math.sin(F) * R]; linea(x, [P, B], 58, '#0f1115'); linea(x, [P, B], 22, '#f2f4f7'); cerchio(x, ...P, 46, '#0f1115'); cerchio(x, ...P, 17, '#ffe85e');
+    [[742, 536, 25], [664, 592, 17], [752, 622, 12], [596, 660, 11], [702, 672, 20], [520, 706, 8]].forEach(([a, b, k]) => { cerchio(x, a, b, k, '#dfe3ea'); cerchio(x, a - k * .3, b - k * .34, k * .3, '#fff'); });
+    scrivi(x, 'MsCleaner', 'mscleaner', 900, 44, 934, adatta(x, 'MsCleaner', 'mscleaner', 900, 712), '#ffe85e');
+  },
   autobuy(x) {
     x.fillStyle = '#c8975a'; x.fillRect(0, 0, L, A); const r = caso(3); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() > .5 ? '90,55,20' : '255,235,200'},${r() * .13})`; x.fillRect(r() * L, r() * A, 10 + r() * 60, 1.4); }
     x.fillStyle = 'rgba(70,40,12,.35)'; x.fillRect(0, 344, L, 5); x.fillStyle = '#ffd400'; x.fillRect(0, 296, L, 100); for (let i = -1; i < 12; i++) poli(x, [[i * 90, 296], [i * 90 + 45, 296], [i * 90 + 5, 396], [i * 90 - 40, 396]], '#1c130a');
@@ -221,8 +239,8 @@ export function anteprima(x, a, poster) {
 }
 
 /** Anteprima della home: i manifesti disposti a tunnel, come nella galleria. */
-export function anteprimaHome(x, poster) {
+export function anteprimaHome(x, poster, t) {
   x.fillStyle = '#e7eae8'; x.fillRect(0, 0, 1200, 630); const n = 10; let px = 0; const larg = [150, 134, 112, 88, 70, 62, 70, 88, 112, 134, 150], h = k => 170 + Math.pow(Math.abs(k), 1.55) * 330, tot = larg.reduce((a, b) => a + b, 0) + n * 8; px = (1200 - tot) / 2;
   larg.forEach((w, i) => { const im = poster[(i * 2 + 1) % poster.length]; for (let s = 0; s < w; s++) { const k = (px + s - 600) / 600, H = h(k); x.drawImage(im, s / w * 800, 0, 800 / w + 1, 1000, px + s, 392 - H / 2, 1.6, H); } px += w + 8; });
-  const t = 'Ventuno app fatte in casa.'; scrivi(x, t, 'mytools', 900, 600, 118, adatta(x, t, 'mytools', 900, 900), '#101214', 'center');
+  scrivi(x, t, 'mytools', 900, 600, 118, adatta(x, t, 'mytools', 900, 900), '#101214', 'center');
 }

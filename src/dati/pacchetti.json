@@ -223,7 +223,7 @@
   "req": "Android 8 o successivo, compatibile con ARCore",
   "tag": "calco-1.0",
   "peso": 562158,
-  "sha256": "b2800feadfe10d4210a1c123aa6f668ef71a71703898aa579888a1589f7fb596"
+  "sha256": "af73496ff2cc6b829c220d3c8b35acf5ebe9135c8da0e5260e36a3033534dfad"
  },
  "livella-apk": {
   "app": "livella",
@@ -254,5 +254,19 @@
   "tag": "stipetto-1.3.1",
   "peso": 3266979,
   "sha256": "99c848b56f5d0199686e63bee34083ea72c736b51ed871441f7f60358e6771f4"
+ },
+ "mscleaner-win": {
+  "app": "mscleaner",
+  "sis": "win",
+  "nome": "MsCleaner.exe",
+  "v": "1.0.0",
+  "req": "Windows 11 o 10 a 64 bit"
+ },
+ "lume-apk": {
+  "app": "lume",
+  "sis": "android",
+  "nome": "Lume.apk",
+  "v": "1.0",
+  "req": "Android 8 o successivo"
  }
 }

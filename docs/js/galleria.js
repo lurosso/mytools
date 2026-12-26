@@ -45,7 +45,7 @@ P disponi(int m,float i,vec2 c){           // c: -0.5..0.5 dentro la card (x des
   return o;
 }
 void main(){
-  float i=float(gl_InstanceID); vI=int(mod(i,21.)); vec2 c=q-.5;
+  float i=float(gl_InstanceID); vI=gl_InstanceID; vec2 c=q-.5;
   int a=int(floor(uModo)); int b=min(a+1,5); float f=fract(uModo);
   float rit=fract(i*.618)*.35; f=smoothstep(rit,rit+.65,f); f=f*f*(3.-2.*f);
   P u=disponi(a,i,c); vec3 p=u.p; float ab=u.a,l=u.l,bl=u.b;
@@ -80,7 +80,7 @@ precision highp float; flat in int vI; in vec2 vT; in float vA; in float vL; in 
 export async function galleria(c, immagini, fondo) {
   const g = c.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
   if (!g) return null;
-  const N = 21, disegno = programma(g, VS, FS), scelta = programma(g, VS, FP);
+  const N = immagini.length, disegno = programma(g, VS, FS), scelta = programma(g, VS, FP);
   const nx = 28, ny = 14, v = [], ind = [];
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v.push(i / nx, j / ny);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; ind.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it" data-app="lume" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lume · MyTools</title>
+<meta name="description" content="Trova strisce LED, lampadine, prese e sensori smart via Bluetooth e Wi-Fi e li comanda direttamente dal telefono. Per le prese mostra i consumi e quanto ti costano.">
+<meta name="theme-color" content="#0d1d21">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="MyTools">
+<meta property="og:title" content="Lume · MyTools"><meta property="og:description" content="Trova strisce LED, lampadine, prese e sensori smart via Bluetooth e Wi-Fi e li comanda direttamente dal telefono. Per le prese mostra i consumi e quanto ti costano.">
+<meta property="og:url" content="https://lurosso.github.io/mytools/lume/"><meta property="og:image" content="https://lurosso.github.io/mytools/img/og/lume.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icone/lume.svg" type="image/svg+xml">
+<link rel="preload" href="../font/lume.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../css/caratteri.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/segnala.css"><link rel="stylesheet" href="../lume/stile.css">
+<script type="module" src="../js/comune.js"></script><script type="module" src="../js/segnala.js"></script><script type="module" src="../lume/pagina.js"></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata"><nav class="isola" aria-label="Sito"><a class="marchio" href="../">MyTools</a></nav><nav class="isola" aria-label="Azioni"><button type="button" data-elenco>Tutte le app</button><button type="button" class="largo" data-segnala="lume">Segnala un problema</button><a class="giu" href="#scarica">Scarica</a></nav></header>
+<main id="contenuto">
+<section class="apertura muro" id="muro">
+  <canvas id="neon" aria-hidden="true"></canvas>
+  <h1 class="solo-lettori">Lume</h1>
+  <div class="motto">
+    <p>Tutte le luci e le prese smart di casa in una sola app. Le comanda direttamente, senza passare dal cloud.</p>
+    <p id="dritta">Clicca una lettera per spegnerla. Trascinala: di lato cambia colore, in alto fa più luce.</p>
+  </div>
+  <form class="quadretto" id="quadretto" onsubmit="return false" aria-label="Quattro luci da provare">
+    <div class="stanze" role="group" aria-label="Quale luce">
+      <button type="button" aria-pressed="true">Salotto</button><button type="button" aria-pressed="false">Cucina</button><button type="button" aria-pressed="false">Scrivania</button><button type="button" aria-pressed="false">Camera</button>
+    </div>
+    <button type="button" class="bilanciere" id="tasto" role="switch" aria-checked="true" aria-label="Luce accesa"><i></i></button>
+    <div class="corsoi">
+      <label><span>Colore</span><input type="range" id="tinta" min="0" max="100" value="24"></label>
+      <label><span>Luminosità</span><input type="range" id="forza" min="4" max="100" value="90"></label>
+    </div>
+    <button type="button" class="tutte" id="tutte">Spegni tutto</button>
+  </form>
+</section>
+
+<section class="conto" id="conto">
+  <div class="contatore"><canvas id="disco" aria-hidden="true"></canvas></div>
+  <div class="spina">
+    <h2>Se resta così, quanto ti costa?</h2>
+    <div class="carichi" role="group" aria-label="Cosa c’è attaccato alla presa">
+      <button type="button" data-w="9" aria-pressed="false">Lampadina LED <small>9 W</small></button>
+      <button type="button" data-w="90" aria-pressed="true">Televisore <small>90 W</small></button>
+      <button type="button" data-w="350" aria-pressed="false">PC da gioco <small>350 W</small></button>
+      <button type="button" data-w="2000" aria-pressed="false">Stufetta <small>2.000 W</small></button>
+    </div>
+    <p class="stima" aria-live="polite"><span><b id="giorno" class="cifre">0,54 €</b> al giorno</span><span><b id="mese" class="cifre">16,20 €</b> al mese</span></p>
+    <label class="prezzo"><span>Prezzo dell’energia <output id="pz">0,25 €/kWh</output></span><input type="range" id="prezzo" min="10" max="60" value="25"></label>
+    <p class="piccolo">Sul telefono i watt li misura la presa smart, il prezzo lo scrivi tu. Qui sono esempi, e un secondo vale un’ora.</p>
+  </div>
+</section>
+
+<section class="quadro" id="quadro">
+  <div class="testa-q"><h2>Parla con quello che hai già.</h2><p>Circa cento tipi di luci, prese, tende e sensori. Alza un interruttore per sapere come si collega.</p></div>
+  <div class="barra-din" id="barra">
+    <button type="button" class="mt" data-k="tuya"><b>Smart Life</b><i></i></button><button type="button" class="mt" data-k="tapo"><b>Tapo</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Shelly</b><i></i></button><button type="button" class="mt" data-k="tasto"><b>Philips Hue</b><i></i></button><button type="button" class="mt" data-k="ble"><b>Strisce LED</b><i></i></button><button type="button" class="mt" data-k="ble"><b>SwitchBot</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>WiZ</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Yeelight</b><i></i></button><button type="button" class="mt" data-k="token"><b>Xiaomi</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Tasmota</b><i></i></button><button type="button" class="mt" data-k="wifi"><b>Twinkly</b><i></i></button><button type="button" class="mt" data-k="tasto"><b>Nanoleaf</b><i></i></button>
+  </div>
+  <p class="come" id="come" aria-live="polite">Tutto spento. Prova dal primo.</p>
+  <p class="piccolo">Finora Lume ha parlato con 35 dispositivi simulati. Con quelli veri è ancora da provare: per questo il download non c’è ancora.</p>
+</section>
+
+<section class="scarica" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">Scarica Lume</h2>
+  <ul class="file"><li><div class="file-b attesa" aria-disabled="true"><svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><defs><radialGradient id="i-lu-s0" gradientUnits="userSpaceOnUse" cx="54" cy="71" r="46"><stop stop-color="#ffb45c" stop-opacity=".95"/><stop offset=".35" stop-color="#e88a3c" stop-opacity=".55"/><stop offset=".7" stop-color="#a8683a" stop-opacity=".18"/><stop offset="1" stop-color="#0d1d21" stop-opacity="0"/></radialGradient><clipPath id="i-cc-s0"><rect width="72" height="72" rx="17"/></clipPath></defs><rect width="72" height="72" rx="17" fill="#0d1d21"/><g transform="translate(-18 -18)"><path d="M0,0h108v71h-108z" fill="url(#i-lu-s0)"/><path d="M33.500,67.500h41a3.500,3.500 0 0 1 0,7h-41a3.500,3.500 0 0 1 0,-7z" fill="#fff1d6"/></g></svg><span><b>Android</b><small>In arrivo</small></span></div><p>Android 8 o successivo</p></li></ul>
+  <div class="note"><div class="primo"><h3>La prima volta</h3><div data-primo="android"><ol><li>Apri il file scaricato. Se Android lo chiede, consenti l’installazione da quell’app e torna indietro.</li><li>Avvia la ricerca: Lume cerca i dispositivi vicini, in Bluetooth e sulla rete di casa.</li><li>Smart Life e Tapo ubbidiscono solo a chi ha la loro chiave o il loro account: l’app spiega come fare, una volta sola.</li></ol></div></div>
+  <div class="limiti"><h3>Da sapere prima</h3><ul><li>È in arrivo perché finora ha comandato solo dispositivi simulati: con luci e prese vere, e in Bluetooth, è ancora da provare.</li><li>Telefono e dispositivi Wi-Fi devono stare sulla stessa rete di casa.</li><li>La stima della spesa usa il prezzo dell’energia che imposti tu.</li><li>Il programma per Windows, sincronizzato con il telefono, è ancora da scrivere.</li></ul></div></div></section>
+<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in Lume? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="lume">Segnala un problema</button></section>
+</main>
+<a class="prossima" data-app="calco" href="../calco/" style="--pc:#d5dce3;--pi:#0a1a33;--pf:'calco'"><img src="../img/manifesti/calco.webp" alt="" width="800" height="1000" loading="lazy" data-manifesto><span><b>Calco</b><span>Giri intorno a un oggetto, ottieni il modello 3D.</span></span></a>
+<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
+<nav aria-label="Piede"><a href="../">Galleria</a><a href="../#catalogo">Catalogo</a><a href="../segnala/">Segnala un problema</a><a href="https://github.com/lurosso/mytools">Codice del sito</a></nav></div></footer>
+<dialog class="elenco" id="elenco" aria-label="Tutte le app"><button type="button" class="btn chiudi" data-chiudi>Chiudi</button><ul><li><a href="../biscord/" style="font-family:'biscord';--c:#f6dfb4">Biscord<small>Windows, Android, Linux, Browser</small></a></li><li><a href="../prendilo/" style="font-family:'prendilo';--c:#ffffff">Prendilo<small>Windows, Android</small></a></li><li><a href="../easytransfer/" style="font-family:'easytransfer';--c:#e23a3a">EasyTransfer<small>Windows, Android</small></a></li><li><a href="../easyconnect/" style="font-family:'easyconnect';--c:#ff8a1f">EasyConnect<small>Windows, Android, Browser</small></a></li><li><a href="../seccam/" style="font-family:'seccam';--c:#6fb1ff">SecCam<small>Windows, Android</small></a></li><li><a href="../specchio/" style="font-family:'specchio';--c:#9fb4c8">Specchio<small>Windows, Browser</small></a></li><li><a href="../mscleaner/" style="font-family:'mscleaner';--c:#ffe85e">MsCleaner<small>Windows</small></a></li><li><a href="../screencare/" style="font-family:'screencare';--c:#39d0ff">ScreenCare<small>Android, TV</small></a></li><li><a href="../remoteio/" style="font-family:'remoteio';--c:#ff5a1f">RemoteIO<small>Android, Windows</small></a></li><li><a href="../pockettv/" style="font-family:'pockettv';--c:#ff8d7a">PocketTV<small>Windows, Android, TV</small></a></li><li><a href="../rectask/" style="font-family:'rectask';--c:#e5484d">RecTask<small>Windows, Android</small></a></li><li><a href="../sint/" style="font-family:'sint';--c:#ff9d2e">Sint<small>Windows</small></a></li><li><a href="../voicerust/" style="font-family:'voicerust';--c:#2ee6c5">VoiceRust<small>Windows</small></a></li><li><a href="../seccamera/" style="font-family:'seccamera';--c:#ff4b3e">SecCamera<small>Windows, Browser</small></a></li><li><a href="../foglio/" style="font-family:'foglio';--c:#b9d6ff">Foglio<small>Android</small></a></li><li><a href="../lume/" style="font-family:'lume';--c:#ffb45c">Lume<small>Android</small></a></li><li><a href="../calco/" style="font-family:'calco';--c:#6fb1ff">Calco<small>Android</small></a></li><li><a href="../livella/" style="font-family:'livella';--c:#c8f04a">Livella<small>Android</small></a></li><li><a href="../penombra/" style="font-family:'penombra';--c:#c59b4f">Penombra<small>Android</small></a></li><li><a href="../taskmanager/" style="font-family:'taskmanager';--c:#ff7a3d">Task Manager<small>Android</small></a></li><li><a href="../stipetto/" style="font-family:'stipetto';--c:#ff4fa3">Stipetto<small>Android</small></a></li><li><a href="../cubaria/" style="font-family:'cubaria';--c:#8fd16a">Cubaria<small>Browser</small></a></li><li><a href="../autobuy/" style="font-family:'autobuy';--c:#ffd400">AutoBuy EU<small>Windows</small></a></li></ul></dialog>
+<dialog class="segnala" id="segnala" aria-labelledby="sg-t"><button type="button" class="chiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><form onsubmit="return false"><div class="modulo">
+  <div class="teca" aria-hidden="true"><canvas></canvas><div class="cartellino"><b class="c-nome">App</b><span class="c-tipo"></span><span class="c-testo"></span><span class="c-dove"></span></div></div>
+  <div class="campi"><h2 id="sg-t">Segnala un problema</h2>
+    <div class="due"><label><span>App</span><select name="app"><option value="biscord" data-v="">Biscord</option><option value="prendilo" data-v="1.0.0">Prendilo</option><option value="easytransfer" data-v="1.1.0">EasyTransfer</option><option value="easyconnect" data-v="1.0.0">EasyConnect</option><option value="seccam" data-v="1.0">SecCam</option><option value="specchio" data-v="0.1.1">Specchio</option><option value="mscleaner" data-v="1.0.0">MsCleaner</option><option value="screencare" data-v="1.0">ScreenCare</option><option value="remoteio" data-v="1.0">RemoteIO</option><option value="pockettv" data-v="3.1">PocketTV</option><option value="rectask" data-v="1.0">RecTask</option><option value="sint" data-v="1.3.4">Sint</option><option value="voicerust" data-v="0.1">VoiceRust</option><option value="seccamera" data-v="1.0.0">SecCamera</option><option value="foglio" data-v="1.0">Foglio</option><option value="lume" data-v="1.0">Lume</option><option value="calco" data-v="1.0">Calco</option><option value="livella" data-v="1.0">Livella</option><option value="penombra" data-v="1.6">Penombra</option><option value="taskmanager" data-v="1.2">Task Manager</option><option value="stipetto" data-v="1.3.1">Stipetto</option><option value="cubaria" data-v="">Cubaria</option><option value="autobuy" data-v="">AutoBuy EU</option><option value="sito">Questo sito</option></select></label>
+      <label><span>Versione</span><input name="versione" autocomplete="off" maxlength="20"></label></div>
+    <fieldset><legend>Che tipo di problema è?</legend><div class="tipi"><label><input type="radio" name="tipo" value="Si blocca o si chiude"><span>Si blocca o si chiude</span></label><label><input type="radio" name="tipo" value="Non fa quello che dovrebbe" checked><span>Non fa quello che dovrebbe</span></label><label><input type="radio" name="tipo" value="Si vede male"><span>Si vede male</span></label><label><input type="radio" name="tipo" value="Non si scarica o non si installa"><span>Non si scarica o non si installa</span></label><label><input type="radio" name="tipo" value="Ho un’idea"><span>Ho un’idea</span></label></div></fieldset>
+    <label><span>Cosa è successo?</span><textarea name="cosa" maxlength="3500" required placeholder="Per esempio: premo Esporta e la schermata resta bianca."></textarea></label>
+    <label><span>Come si fa a rifarlo? (facoltativo)</span><textarea name="passi" class="corta" maxlength="1500" placeholder="Apro un documento, tocco Condividi, scelgo PDF."></textarea></label>
+    <label><span>Dispositivo</span><input name="ambiente" autocomplete="off" maxlength="160"></label>
+    <p class="dopo">Il dispositivo lo compila il browser: se il problema è su un altro, correggilo. Su GitHub la segnalazione è pubblica, quindi non scrivere password o dati personali.</p>
+    <div class="azioni"><button type="button" class="btn manda">Continua su GitHub</button><button type="button" class="btn chiaro copia">Copia il testo</button></div>
+    <p class="avviso" role="status"></p>
+    <p class="dopo">GitHub chiede un account gratuito. Se non ce l’hai, copia il testo e mandalo a chi ti ha passato l’app.</p></div></div></form></dialog>
+
+</body>
+</html>
