@@ -114,7 +114,7 @@ img { max-width: 100%; }
 .note .acceso ol li { animation: accendi .8s var(--esci) backwards; }
 .note .acceso ol li:nth-child(2) { animation-delay: .12s; } .note .acceso ol li:nth-child(3) { animation-delay: .24s; }
 @keyframes accendi { from { background: color-mix(in oklab, var(--acc) 50%, transparent); box-shadow: 0 0 0 10px color-mix(in oklab, var(--acc) 50%, transparent); border-radius: 6px; } }
-.sistemi { display: flex; gap: 6px; margin-bottom: 16px; }
+.sistemi { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .sistemi button { min-height: 40px; padding: 0 16px; border-radius: 99px; font-weight: 650; background: var(--velo); }
 .sistemi button[aria-pressed=true] { background: var(--ink); color: var(--fondo); }
 @media (max-width: 860px) { .scarica, .attenzione { grid-template-columns: 1fr; } .con-novita.con-attenzione { grid-template-rows: none; } .con-novita.con-attenzione .note { grid-row: auto; } .con-novita .note { grid-column: 1; grid-row: auto; } }

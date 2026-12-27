@@ -14,16 +14,18 @@ export const app = [
     cosa: 'Chat, server, chiamate vocali e video e schermo condiviso che viaggiano direttamente tra i dispositivi, cifrati. La cronologia resta solo su quelli dei membri.',
     sis: ['win', 'android', 'linux', 'web'],
     file: [
-      { sis: 'win', nome: 'Biscord.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.exe', peso: 2356736, req: 'Windows 10 o 11' },
+      { sis: 'win', nome: 'Biscord.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.exe', peso: 2366464, req: 'La versione completa. Windows 10 o 11' },
+      { sis: 'win', guida: 'nativo', etichetta: 'Windows, nativo in Rust', nome: 'Biscord-nativo.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord-nativo.exe', peso: 18759168, req: 'Anteprima più leggera: si apre senza installazione e appena aperta usa 27 MB di memoria invece di circa 210. Windows 10 o 11' },
       { sis: 'android', nome: 'Biscord.apk', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.apk', peso: 1078482, req: 'Android 8 o successivo' },
       { sis: 'linux', nome: 'AppImage per Linux', url: 'https://github.com/lurosso/biscord/releases/latest', peso: 2284024, req: 'Chrome o Chromium installato', pagina: true },
       { sis: 'web', nome: 'Apri su iPhone', url: 'https://lurosso.github.io/biscord/', req: 'Safari, poi Condividi e Aggiungi alla schermata Home', pagina: true },
     ],
     primo: {
       win: [FIRMA_WIN, 'Biscord chiede se installarsi: lo fa solo per il tuo utente, senza permessi di amministratore.', 'Crea l’account: la chiave resta sul tuo PC. Salvala, perché senza non si recupera.'],
+      nativo: [FIRMA_WIN, 'Si apre senza installazione: tienilo in una cartella tua e si aggiorna da solo.', 'Se usi già Biscord, copia la chiave da Impostazioni, Account e incollala qui con «Ho già un account su un altro dispositivo». Se è il primo, crea l’account e salva la chiave: senza non si recupera.'],
       android: [FONTE_APK, 'Crea l’account oppure collegalo a quello del PC da Impostazioni, Dispositivi.'],
     },
-    limiti: ['I messaggi arrivano quando il destinatario è in linea; quelli persi si sincronizzano dagli altri membri al rientro.', 'Se perdi tutti i dispositivi collegati, l’account non si recupera.', 'I relay che fanno incontrare i dispositivi vedono l’indirizzo IP, mai i contenuti.'],
+    limiti: ['I messaggi arrivano quando il destinatario è in linea; quelli persi si sincronizzano dagli altri membri al rientro.', 'Se perdi tutti i dispositivi collegati, l’account non si recupera.', 'I relay che fanno incontrare i dispositivi vedono l’indirizzo IP, mai i contenuti.', 'La versione nativa è un’anteprima: il server relay si installa solo da Biscord.exe, alcuni video si aprono con un altro programma e la videocamera non è ancora stata provata con una webcam vera.'],
   },
   {
     slug: 'prendilo', nome: 'Prendilo', col: ['#3ee0a0', '#04221a', '#ffffff'],
@@ -318,7 +320,7 @@ export const app = [
   },
 ];
 
-export const sistemi = { win: 'Windows', android: 'Android', tv: 'TV', web: 'Browser', linux: 'Linux' };
+export const sistemi = { win: 'Windows', android: 'Android', tv: 'TV', web: 'Browser', linux: 'Linux', nativo: 'Nativo' };
 
 /** Quante app ci sono, in lettere: lo usano la home, le anteprime e il titolo del sito. */
 export const quante = ({ 21: 'Ventuno', 22: 'Ventidue', 23: 'Ventitré', 24: 'Ventiquattro', 25: 'Venticinque', 26: 'Ventisei', 27: 'Ventisette', 28: 'Ventotto', 29: 'Ventinove', 30: 'Trenta' })[app.length] || String(app.length);
