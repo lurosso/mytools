@@ -274,8 +274,7 @@ export const app = [
     frase: 'Lo schermo più buio del minimo.',
     cosa: 'Abbassa la luminosità di Android sotto il minimo di sistema, con programmi serali e un riquadro rapido. Quando è spenta non resta niente in esecuzione.',
     sis: ['android'],
-    file: [{ sis: 'android', nome: 'Penombra-1.6.apk', url: 'https://github.com/lurosso/penombra/releases/download/v1.6/Penombra-1.6.apk', peso: 58115, v: '1.6', req: 'Android 12 o successivo' }],
-    codice: 'https://github.com/lurosso/penombra',
+    pacchetti: ['penombra-apk'],
     primo: {
       android: [FONTE_APK, 'L’Eclissi funziona subito: al primo uso Penombra chiede di mostrarsi sopra le altre app.', 'La luce extra ridotta si sblocca una volta sola dal computer: il comando è scritto nell’app.'],
     },

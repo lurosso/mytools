@@ -301,6 +301,16 @@
   "peso": 82657,
   "sha256": "dc30b5f378ad453b99fa20081484ee497df686471b9370e6f51323c0db146b7f"
  },
+ "penombra-apk": {
+  "app": "penombra",
+  "sis": "android",
+  "nome": "Penombra.apk",
+  "v": "1.6",
+  "req": "Android 12 o successivo",
+  "tag": "penombra-1.6",
+  "peso": 58115,
+  "sha256": "19fd6257edc4c3cb5c48b99444c6f5ddfbc9eaefac8a7fa935d82a4be0e90e40"
+ },
  "taskmanager-apk": {
   "app": "taskmanager",
   "sis": "android",
