@@ -163,7 +163,7 @@ body.dragging{cursor:grabbing;user-select:none}body.dragging *{cursor:grabbing!i
 <script>
 'use strict';
 /* 00-util.js */
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 /* Alzato: utilità di base. Tutti i file in src/js condividono lo stesso scope (vedi build.mjs). */
 const { abs, min, max, sin, cos, tan, hypot, atan2, sqrt, PI, exp } = Math;
 const TAU = PI * 2, RAD = PI / 180;
@@ -1524,14 +1524,24 @@ function glProgram(vs, fs) {
 }
 /* aspetta che i programmi siano compilati senza fermare la pagina. Firefox non ha l'estensione che lo dice: un segnale in coda dopo la compilazione fa lo stesso servizio */
 async function glWait(L) {
-  const gl = GL.gl, x = gl.getExtension('KHR_parallel_shader_compile'), todo = L.filter(p => p && !p.ok); if (!todo.length) return;
-  if (x) { for (const p of todo) while (!GL.lost && !gl.getProgramParameter(p.p, x.COMPLETION_STATUS_KHR)) await sleep(25); }
+  const gl = GL.gl, todo = L.filter(p => p && !p.ok); if (!todo.length) return;
+  if (GL.par) { for (const p of todo) while (!GL.lost && !gl.getProgramParameter(p.p, 0x91B1)) await sleep(25); } // COMPLETION_STATUS_KHR
   else { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), t = performance.now(); gl.flush(); while (!GL.lost && gl.clientWaitSync(f, 0, 0) === gl.TIMEOUT_EXPIRED && performance.now() - t < 120000) await sleep(40); gl.deleteSync(f); }
   /* si leggono subito anche i nomi dei parametri: piu' tardi la domanda resterebbe in coda dietro ad altre compilazioni */
   if (!GL.lost) for (const p of todo) { p.use(); p.ok = true; }
 }
+/* Dove la compilazione occupa tutta la scheda grafica (Firefox) si procede un gruppo di programmi alla volta, e intanto non si disegna:
+   una domanda o un fotogramma nuovo resterebbero in fila dietro alla compilazione, e con loro l'intera pagina.
+   Prima di ogni gruppo si lascia comparire l'ultima immagine. Altrove i gruppi partono insieme. GL.q si risolve quando non c'e' piu' niente da compilare */
+function glGroup(make, what) {
+  if (GL.par) return (async () => { if (!GL.lost && GL.gl) await glWait(make()); })();
+  GL.pend++; const tick = () => Promise.race([nextFrame(), sleep(120)]), job = async () => { try { if (GL.lost || !GL.gl) return; if (GL.warm) { await tick(); await tick(); await sleep(60); } GL.comp = true; if (what) UI.wait3(true, what); await glWait(make()); } catch (e) { console.error(e); } finally { GL.comp = false; GL.pend--; if (what) UI.wait3(false); for (const f of new Set(GL.after.splice(0))) f(); } };
+  return GL.q = (GL.q || Promise.resolve()).then(job);
+}
+/* true se adesso si puo' disegnare; altrimenti richiama then appena la scheda grafica si libera */
+function glFree(then) { if (!GL.comp) return true; GL.after.push(then); return false; }
 /* programmi della vista di base: true se sono pronti, altrimenti ne attende la compilazione e richiama then */
-function glWarm(then) { if (GL.warm) return true; if (!GL.wq) { GL.wq = []; const g = GL.main; glWait([GL.main, GL.dep, GL.bg, GL.ao, GL.post]).then(() => { const q = GL.wq || []; GL.wq = null; if (GL.main === g && !GL.lost) GL.warm = true; UI.wait3(false); for (const f of new Set(q)) f(); }); UI.wait3(true); } if (then) GL.wq.push(then); return false; }
+function glWarm(then) { if (GL.warm) return true; if (!GL.wq) { GL.wq = []; const g = GL.main; GL.mq.then(() => { const q = GL.wq || []; GL.wq = null; if (GL.main === g && !GL.lost) GL.warm = true; UI.wait3(false); for (const f of new Set(q)) f(); }); UI.wait3(true); } if (then) GL.wq.push(then); return false; }
 function glTex(w, hh, ifmt, fmt, type, data = null, filt) { const gl = GL.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, hh, 0, fmt, type, data); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, filt || gl.NEAREST); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t; }
 /* il contesto grafico nasce solo quando serve (3D, render, catalogo) */
 function glNeed() { if (GL.gl || GL.failed) return !!GL.gl; GL.failed = !glInit(GL.cv); if (GL.failed) UI.toast('Vista 3D non disponibile: questo browser non supporta WebGL 2. Prova con Edge, Chrome o Firefox aggiornati.', 'err'); return !GL.failed; }
@@ -1543,7 +1553,7 @@ function glInit(cv) {
   glSetup(); return true;
 }
 function glSetup() { // anche dopo una perdita del contesto: le estensioni vanno riattivate
-  const gl = GL.gl; GL.par = !!gl.getExtension('KHR_parallel_shader_compile'); GL.cbf = !!gl.getExtension('EXT_color_buffer_float'); GL.fblend = !!gl.getExtension('EXT_float_blend'); GL.warm = false; GL.wq = null; GL.main = glProgram(VS_MAIN(0), FS_MAIN); GL.real = GL.bgR = null; GL.dep = glProgram(VS_DEP, FS_DEP); GL.bg = glProgram(VS_FS, FS_BG(0)); GL.ao = glProgram(VS_FS, FS_AO(Luce.big ? 18 : 10)); GL.post = glProgram(VS_FS, FS_POST(Luce.big ? 2 : 1)); GL.vao0 = gl.createVertexArray();
+  const gl = GL.gl; GL.par = !!gl.getExtension('KHR_parallel_shader_compile'); GL.ms = min(4, gl.getParameter(gl.MAX_SAMPLES)); GL.q = null; GL.pend = 0; GL.comp = false; GL.after = []; GL.cbf = !!gl.getExtension('EXT_color_buffer_float'); GL.fblend = !!gl.getExtension('EXT_float_blend'); GL.warm = false; GL.wq = null; GL.main = glProgram(VS_MAIN(0), FS_MAIN); GL.real = GL.bgR = null; GL.dep = glProgram(VS_DEP, FS_DEP); GL.bg = glProgram(VS_FS, FS_BG(0)); GL.ao = glProgram(VS_FS, FS_AO(Luce.big ? 18 : 10)); GL.post = glProgram(VS_FS, FS_POST(Luce.big ? 2 : 1)); GL.vao0 = gl.createVertexArray(); GL.mq = glGroup(() => [GL.main, GL.dep, GL.bg, GL.ao, GL.post]);
   GL.matT = glTex(4, 256, gl.RGBA32F, gl.RGBA, gl.FLOAT, new Float32Array(4096)); GL.shN = 2048;
   GL.shT = glTex(GL.shN, GL.shN, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
   GL.shF = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, GL.shF); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, GL.shT, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1573,7 +1583,7 @@ function itemCut(f, it) { if (CAT[it.type].mount !== 'wall') return [0, 0, 0]; l
 function sceneBounds(floors) { let b = null; for (const i of floors) { const c = contentBox(P.floors[i]); b = b ? { x0: min(b.x0, c.x0), y0: min(b.y0, c.y0), x1: max(b.x1, c.x1), y1: max(b.y1, c.y1) } : c; } return b; }
 function target(w, hh) { // framebuffer con MSAA 4x + risoluzione su texture
   const gl = GL.gl; if (GL.fb && GL.fb.w === w && GL.fb.h === hh) return GL.fb; freeTarget(); const o = { w, h: hh, r: [], t: [] };
-  const rb = f => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, min(4, gl.getParameter(gl.MAX_SAMPLES)), f, w, hh); o.r.push(r); return r; };
+  const rb = f => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, GL.ms, f, w, hh); o.r.push(r); return r; };
   o.ms = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, o.ms); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rb(gl.RGBA8)); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb(gl.DEPTH_COMPONENT24));
   o.col = glTex(w, hh, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE); o.dep = glTex(w, hh, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT); o.aw = max(1, w >> 1); o.ah = max(1, hh >> 1); o.ao = glTex(o.aw, o.ah, gl.R8, gl.RED, gl.UNSIGNED_BYTE, null, gl.LINEAR); o.t = [o.col, o.dep, o.ao]; o.af = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, o.af); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.ao, 0);
   o.rs = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, o.rs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.col, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, o.dep, 0); return GL.fb = o;
@@ -1657,7 +1667,7 @@ function groundMesh() { const B = new Mesh(false), L = 300; B.quadI(B.v(-L, 0, -
 const thumbCache = new Map(), thumbQ = []; let thumbFb = null, thumbBusy = false;
 function thumb(kind, key, w, hh, cb, idle) { const k = kind + key + w; if (thumbCache.has(k)) return cb(thumbCache.get(k)); if (!GL.gl && idle) return; if (!glNeed()) return; thumbQ.push([kind, key, w, hh, k, cb]); if (!thumbBusy) { thumbBusy = true; requestAnimationFrame(thumbRun); } }
 function thumbRun() {
-  if (!glWarm(thumbRun)) return;
+  if (!glWarm(thumbRun) || !glFree(thumbRun)) return;
   const t0 = performance.now(); while (thumbQ.length && performance.now() - t0 < 10) { const [kind, key, w, hh, k, cb] = thumbQ.shift(); if (!thumbCache.has(k)) try { thumbCache.set(k, thumbDraw(kind, key, w, hh)); } catch (e) { console.warn(e); thumbCache.set(k, ''); } cb(thumbCache.get(k)); }
   if (thumbQ.length) requestAnimationFrame(thumbRun); else { thumbBusy = false; if (thumbFb) { const gl = GL.gl; gl.deleteFramebuffer(thumbFb.ms); gl.deleteFramebuffer(thumbFb.rs); thumbFb.r.forEach(r => gl.deleteRenderbuffer(r)); thumbFb = null; } Bus.emit('redraw'); }
 }
@@ -1695,8 +1705,9 @@ const Luce = {
   key: () => [P.id, rev, JSON.stringify(P.site)].join(),
   /* compila i programmi senza bloccare l'interfaccia */
   async ready() {
-    if (!GL.real) { GL.real = glProgram(VS_MAIN(1), FS_REAL(!this.big)); GL.bgR = glProgram(VS_FS, FS_BG(1)); GL.lres = glProgram(VS_FS, FS_LRES); GL.lpan = glProgram(VS_FS, FS_LPAN); GL.lbk = glProgram(VS_FS, PT_SRC(2)); this.warm = false; }
-    await glWait([GL.dep, GL.ao, GL.post, GL.real, GL.bgR, GL.lres, GL.lpan, GL.lbk]); if (GL.real?.ok) this.warm = true; return !!GL.real;
+    if (this.warm && GL.real) { if (GL.pend) await GL.q; return !!GL.real; }
+    await glGroup(() => { if (!GL.real) { this.warm = false; GL.real = glProgram(VS_MAIN(1), FS_REAL(!this.big)); GL.bgR = glProgram(VS_FS, FS_BG(1)); GL.lres = glProgram(VS_FS, FS_LRES); GL.lpan = glProgram(VS_FS, FS_LPAN); GL.lbk = glProgram(VS_FS, PT_SRC(2)); } return [GL.dep, GL.ao, GL.post, GL.real, GL.bgR, GL.lres, GL.lpan, GL.lbk]; }, 'Avvio il motore della luce, solo la prima volta…');
+    if (GL.real?.ok) this.warm = true; return !!GL.real;
   },
   /* distribuisce facce e sonde in un unico atlante e scrive posizione e normale di ogni punto da calcolare */
   layout(studio, focus) {
@@ -2031,7 +2042,7 @@ const Render = {
   supported: () => GL.gl && GL.cbf && GL.fblend,
   compile() { if (this.prog) return; this.prog = { pt: glProgram(VS_FS, PT_SRC(0)), pv: glProgram(VS_FS, PT_SRC(1)), dm: glProgram(VS_FS, FS_DEMOD), at: glProgram(VS_FS, FS_ATROUS), tm: glProgram(VS_FS, FS_TEMP), out: glProgram(VS_FS, FS_OUT), me: glProgram(VS_FS, FS_METER) }; },
   /* la compilazione avviene in parallelo nel driver: l'interfaccia resta fluida */
-  async ready() { this.compile(); const g = this.prog; await glWait(Object.values(g)); if (this.prog === g) this.warm = true; },
+  async ready() { if (this.warm && this.prog) { if (GL.pend) await GL.q; return; } await glGroup(() => { this.compile(); return Object.values(this.prog); }); if (this.prog && Object.values(this.prog).every(p => p.ok)) this.warm = true; },
   freeScene() { const gl = GL.gl; if (this.sc) { gl.deleteTexture(this.sc.tri); gl.deleteTexture(this.sc.bvh); this.sc = null; } },
   freeBuf() { const gl = GL.gl, b = this.bf; if (!b) return; b.t.forEach(t => gl.deleteTexture(t)); b.f.forEach(f => gl.deleteFramebuffer(f)); this.bf = null; },
   stop(free) { this.on = false; this.run = (this.run || 0) + 1; if (free && GL.gl) { this.freeBuf(); this.freeScene(); GL.gl.flush(); } },
@@ -2340,7 +2351,7 @@ const View3 = {
     const n = performance.now(), dt = n - (this.ld || 0), mv = dt < 140; this.ld = n; if (mv) { this.ft = lerp(this.ft, dt, .14); if (++this.fc % 8 === 0) { if (this.ft > 27 && this.ql > .5) { this.ql = max(.5, this.ql - .125); this.dn = n; this.ft = 20; } else if (this.ft < 17.6 && this.ql < 1 && n - (this.dn || 0) > 2500) { this.ql = min(1, this.ql + .125); this.dn = n - 1200; } } } this.qs = mv ? this.ql : 1; clearTimeout(this.qt); if (this.qs < 1) this.qt = setTimeout(() => { if (this.active && !Render.view?.busy) { this.ld = 0; this.draw(); } }, 190);
   },
   draw() {
-    if (!glWarm(this.rq ||= () => this.req())) return; this.pace(); this.size(); const c = this.lastCam = this.cam(), walk = this.mode === 'walk', all = this.roof && !walk, bg = UI.bg3 || [[.93, .94, .93], [.8, .83, .81]];
+    this.rq ||= () => this.req(); if (!glWarm(this.rq) || !glFree(this.rq)) return; this.pace(); this.size(); const c = this.lastCam = this.cam(), walk = this.mode === 'walk', all = this.roof && !walk, bg = UI.bg3 || [[.93, .94, .93], [.8, .83, .81]];
     try {
       const o = { ...c, walk, floors: all || walk ? P.floors.map((_, i) => i) : this.floors(), cutY: all ? 99 : this.cutY, auto: this.auto && !walk && !all, roof: all, bg, ghost: Tool.id === 'item' ? Tool.ghost : null };
       if (walk) { if (Luce.use(c)) { Luce.live({ ...o, real: Luce.pack(Luce.A) }, !!roomOf(F(), c.eye[0], c.eye[2])); o.real = Luce.pack(Luce.A); } } else if (!all) { const R = Luce.model(o); if (R) o.real = R; } drawScene(o);
@@ -3300,7 +3311,7 @@ const UI = {
   },
   light() { if (this.lightChip) this.lightChip.textContent = Luce.busy && Luce.want ? Luce.warm ? `Calcolo la luce, ${Math.round(Luce.k * 100)}%` : 'Avvio il motore della luce…' : 'Luce realistica'; },
   /* prima apertura del 3D: la scheda grafica compila i suoi programmi */
-  wait3(on) { const E = this.el.prog; if (this.view === 'render' || this.view === 'video' || !E) return; E.hidden = !on; if (on) E.replaceChildren(h('i'), h('span', {}, 'Preparo la vista 3D…')); },
+  wait3(on, t = 'Preparo la vista 3D…') { const E = this.el.prog; if (!E || this.view === 'render' || this.view === 'video') return; E.hidden = !on; if (on) E.replaceChildren(h('i'), h('span', {}, t)); },
   navs() { const on = (this.view === '3d' || (this.view === 'video' && FilmUI.aim)) && View3.mode === 'walk'; Mini.show(on && (innerWidth > 820 || this.full || !sel.length)); this.el.joy.hidden = !(on && COARSE); },
   setView(v) {
     if (v !== 'plan' && !glNeed()) return this.toast('Questo browser non supporta WebGL 2: la vista 3D non è disponibile. Prova con Edge, Chrome o Firefox aggiornati.', 'err'); clearTimeout(this.restT); if (v === 'plan') this.restT = setTimeout(glRest, 2500); else if (v !== 'render' && v !== 'video' && Render.supported()) this.restT = setTimeout(() => Luce.ready().then(() => { if (GL.par && !Render.warm) return Render.ready(); }).catch(() => { }), 700); // i motori di luce e di render si preparano mentre guardi il 3D; dove la compilazione blocca la coda grafica, il render aspetta il suo turno

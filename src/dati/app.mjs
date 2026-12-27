@@ -253,7 +253,7 @@ export const app = [
     sis: ['web', 'android'], pacchetti: ['alzato-html', 'alzato-apk'],
     file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Edge, Chrome o Firefox aggiornati. Meglio su un PC, con lo schermo grande.', pagina: true }],
     primo: {
-      web: ['Scegli da dove partire: disegno, foto, video, oppure una casa già arredata.', 'Passa da Pianta a 3D e premi Cammina per entrarci. In Render ti fermi su un’inquadratura e l’immagine si definisce da sola.', 'In Video scegli il tipo di ripresa e premi Crea il video. La prima volta il motore può metterci anche mezzo minuto ad accendersi, soprattutto in Firefox.', 'Il progetto resta in questo browser. Per spostarlo: menu del progetto, Salva una copia su file.'],
+      web: ['Scegli da dove partire: disegno, foto, video, oppure una casa già arredata.', 'Passa da Pianta a 3D e premi Cammina per entrarci. In Render ti fermi su un’inquadratura e l’immagine si definisce da sola.', 'In Video scegli il tipo di ripresa e premi Crea il video. La prima volta il motore può metterci anche mezzo minuto ad accendersi: vale per ogni browser, poi parte subito.', 'Il progetto resta in questo browser. Per spostarlo: menu del progetto, Salva una copia su file.'],
       android: [FONTE_APK, 'L’app non ha il permesso di usare Internet: tutto resta sul telefono.'],
     },
     novita: { v: '1.1', voci: ['Cammini nella casa con la luce vera, in tempo reale: tocchi il pavimento e ci vai, scale comprese.', 'Video automatici in dieci stili, con titoli e musica, fino a 4K: orizzontali, quadrati o verticali.', 'Un giro a 360° della casa in una pagina sola, da mandare a chi vuoi.', 'Render più puliti, con molta meno grana.'] },
