@@ -72,16 +72,19 @@ export const resa = (() => {
   if (v?.[0] >= .45 && v[0] <= 1) { bocciate = v[2] || 0; return { q: v[0], ogni: v[1] > 1 ? v[1] : 1 }; }
   return { q: (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2 ? .75 : 1, ogni: 1 };
 })();
-let periodo = 17, cadenza = 1, somma = 0, lente = 0, buone = 0, salita = 0, prova = null, falliti = 0, tregua = 0;
+let periodo = 17, cadenza = 1, veloce = true, somma = 0, lente = 0, buone = 0, salita = 0, prova = null, falliti = 0, tregua = 0;
 /** Sui dispositivi che faticano gli stili tolgono i fondi animati a tutto schermo (html.lento). */
 const segnala = () => document.documentElement.classList.toggle('lento', resa.q < .7); segnala();
 const riduci = (q, ogni = resa.ogni) => { resa.q = q; resa.ogni = ogni; ricorda(); segnala(); dispatchEvent(new Event('resa')); };
 function misuraResa(ms) {
   if (fermo || ms > 900 || performance.now() - avvio < 900) return; campioni.push(ms); somma += ms; const n = campioni.length;
   if (n < (salita ? 8 : 18) && (n < 6 || somma < 650)) return; // diciotto fotogrammi; meno se arrivano col contagocce o se c'è da capire in fretta se una risalita regge
-  campioni.sort((a, b) => a - b); const buoni = campioni.slice(0, Math.ceil(n * .89)), media = buoni.reduce((a, b) => a + b, 0) / buoni.length, terzo = campioni[Math.floor(n * .67)]; periodo = Math.min(periodo, Math.max(4, campioni[Math.floor(n * .12)] / cadenza)); campioni.length = somma = 0;
+  campioni.sort((a, b) => a - b); const buoni = campioni.slice(0, Math.ceil(n * .89)), media = buoni.reduce((a, b) => a + b, 0) / buoni.length, terzo = campioni[Math.floor(n * .67)];
+  // i fotogrammi brevi dicono il passo dello schermo solo se anche la media è breve: quando il PC fatica, a 60 Hz i tempi ballano (8, 25, 17…) ma in media non scendono mai sotto i 16,7
+  if (somma / n / cadenza < 15) periodo = Math.min(periodo, Math.max(4, campioni[Math.floor(n * .12)] / cadenza)); campioni.length = somma = 0;
+  if (cadenza === 2 && media > 28) { cadenza = 1; veloce = false; return; } // non è uno schermo veloce, o la finestra è passata su un altro: si torna al ritmo pieno e non si riprova
   // schermi a 90 o 120 Hz: se il passo pieno non si tiene, meglio 60 regolari che un ritmo zoppo
-  if (cadenza === 1 && periodo < 12.5 && terzo > periodo * 1.4) { cadenza = 2; return; }
+  if (cadenza === 1 && veloce && periodo < 12.5 && terzo > periodo * 1.4) { cadenza = 2; return; }
   if (tregua > 0) { tregua--; return; }
   const giusto = Math.max(16.7, periodo * cadenza);
   if (prova) { const p = prova; prova = null; if (media > p.media * .93) { falliti++; tregua = 4 << falliti; riduci(p.q); return; } }

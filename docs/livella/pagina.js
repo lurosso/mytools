@@ -34,7 +34,7 @@ ciclo(banco, (t, dt) => {
   piano.style.transform = `rotate(${a.toFixed(3)}deg)`; const si = Math.abs(a) < .34;
   const n = Math.round(Math.abs(a) * 10); if (n !== decimi) { decimi = n; gradi.textContent = `${(n / 10).toFixed(1).replace('.', ',')}°`; }
   // il titolo si reimpagina solo quando lo spessore è cambiato abbastanza da vedersi
-  const s = Math.round(mix(900, 100, limita(Math.abs(a) / 5)) / 8) * 8; if (s !== grosso) h1.style.fontWeight = grosso = s;
+  const s = 900 - Math.round(limita(Math.abs(a) / 5) * 50) * 16; if (s !== grosso) h1.style.fontWeight = grosso = s;
   if (si !== inPiano) { inPiano = si; banco.classList.toggle('bolla', si); stato.textContent = si ? 'In bolla. Adesso è dritta.' : dito ? 'Inclina il telefono per metterla in piano.' : 'Porta il puntatore al centro per metterla in piano.'; if (si) { f = 1; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(14); } }
   f *= Math.exp(-dt * 2.4); v?.disegna(t, { uX: bolla.x, uV: limita(pv * .35, -1, 1), uF: f });
 });

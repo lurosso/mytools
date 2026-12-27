@@ -95,7 +95,17 @@ if (dove.get('cerca') || dove.get('argomento') || dove.get('sistema')) { trova.a
 // ------------------------------------------------------------------ dischetto
 /** Un'ombra sfocata pronta: quando l'oggetto si muove si sposta l'immagine, e in Firefox non si rifà la sfocatura a ogni fotogramma. */
 function ombra(classe, w, h, x, y, l, a, r, sfoca, colore) { const c = document.createElement('canvas'), k = .2, g = c.getContext('2d'); c.className = classe; c.width = w * k; c.height = h * k; g.shadowColor = colore; g.shadowBlur = sfoca * k; g.shadowOffsetX = 2000; g.beginPath(); g.roundRect(x * k - 2000, y * k, l * k, a * k, r * k); g.fill(); return c; }
-const PIENO = 1440 * 1024, flo = $('#floppy'), gira = flo.parentElement; gira.prepend(ombra('om-d', 630, 640, 110, 110, 410, 431, 12, 60, 'rgba(60,40,0,.75)')); vol.prepend(ombra('om-v', 330, 382, 78, 88, 174, 226, 5, 50, 'rgba(0,0,0,.7)')); const dentroDisco = new Map(); let mostrato = 0, tot = 0;
+/** Il corpo del dischetto (sfumatura e spigoli) dipinto una volta, uguale allo stile di .floppy: quando gira si muove un'immagine, e in Firefox costa la metà. */
+function corpo(el) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), a = 160 * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a); c.className = 'corpo-d'; el.prepend(c);
+  new ResizeObserver(([{ contentRect: { width: w, height: h } }]) => {
+    if (!w) return; c.width = w * 2; c.height = h * 2; g.scale(2, 2); const forma = y => g.roundRect(0, y, w, h, [12, 34, 12, 12]), l = (w * sx + h * sy) / 2, s = g.createLinearGradient(w / 2 - sx * l, h / 2 - sy * l, w / 2 + sx * l, h / 2 + sy * l); s.addColorStop(0, '#3355ec'); s.addColorStop(.55, '#1c3fd6'); s.addColorStop(1, '#1531ab');
+    g.beginPath(); forma(0); g.clip(); g.fillStyle = s; g.fillRect(0, 0, w, h);
+    for (const [y, col] of [[-3, 'rgba(0,0,0,.25)'], [2, 'rgba(255,255,255,.28)']]) { g.beginPath(); g.rect(-9, -9, w + 18, h + 18); forma(y); g.fillStyle = col; g.fill('evenodd'); }
+    el.classList.add('dipinto');
+  }).observe(el);
+}
+const PIENO = 1440 * 1024, flo = $('#floppy'), gira = flo.parentElement; corpo(flo); gira.prepend(ombra('om-d', 630, 640, 110, 110, 410, 431, 12, 60, 'rgba(60,40,0,.75)')); vol.prepend(ombra('om-v', 330, 382, 78, 88, 174, 226, 5, 50, 'rgba(0,0,0,.7)')); const dentroDisco = new Map(); let mostrato = 0, tot = 0;
 const segna = () => {
   tot = [...dentroDisco.values()].reduce((a, b) => a + b, 0); $('#pieno').style.transform = `scaleX(${tot / PIENO})`;
   const n = dentroDisco.size; $('#esito').textContent = n ? `· ${n === 1 ? 'un file' : n + ' file'}` : '';

@@ -55,6 +55,7 @@ Tutto passa da un ciclo solo, in `src/js/nucleo.js`, e ogni pagina segue le stes
 - gli shader si compilano senza fermare la pagina, e se la scheda grafica non regge le scene si disegnano con meno punti;
 - i lavori pesanti e il primo fotogramma delle sezioni più in basso aspettano un momento libero (`poi()`);
 - lo spessore delle lettere si anima a gradini (`--gradini`): ogni spessore diverso è un carattere da preparare;
+- su quello che si muove, o sotto, niente sfumature grandi e fili fatti con `box-shadow`: in Firefox si rifanno a ogni fotogramma. Al loro posto un'immagine, una tela dipinta una volta o un `outline`;
 - numeri e ore si scrivono con `numero()` e `orario()`: la prima chiamata a `toLocaleString` ferma la pagina.
 
 ## Licenze

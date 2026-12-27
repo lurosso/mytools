@@ -50,14 +50,14 @@
 .ve-arco.viva h2 { font-size: clamp(30px, 3.3vw, 54px); max-width: 13ch; }
 .ve-filo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ve-impulso { position: absolute; left: 0; top: 0; width: 44vh; height: 44vh; margin: -22vh; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform; background: radial-gradient(closest-side, #fff, color-mix(in oklab, var(--v2) 80%, transparent) 14%, color-mix(in oklab, var(--v2) 34%, transparent) 38%, transparent); }
-.ve-arco .ve-q figure { box-shadow: 0 0 0 1px color-mix(in oklab, var(--v2) 42%, transparent); }
+.ve-arco .ve-q figure { outline: 1px solid color-mix(in oklab, var(--v2) 42%, transparent); }
 
 /* 3. Sospeso */
 .ve-petalo { position: absolute; left: 0; top: 0; z-index: 10; will-change: transform; pointer-events: none; }
-:is(.ve-petalo, .ve-strato) > div { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
+:is(.ve-petalo, .ve-strato) > div { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; background: #000; outline: 1px solid rgba(255, 255, 255, .2); }
 .ve-petalo.dietro { z-index: 1; }
 .viva .ve-petalo img, .viva .ve-strato img { position: absolute; max-width: none; height: auto; }
-.ve-sospeso .ve-q figure { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
+.ve-sospeso .ve-q figure { outline: 1px solid rgba(255, 255, 255, .16); } /* il filo intorno è un contorno, non un'ombra: su una schermata che gira, in Firefox costa un terzo in meno */
 .ve-sospeso .ve-palco::before { content: ""; position: absolute; left: 62%; top: 50%; width: min(1000px, 78vw); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, var(--v1), transparent); opacity: .75; pointer-events: none; }
 
 /* 4. Incastro: titolo, testo e comandi stanno in una riga sopra i pannelli */
@@ -68,7 +68,7 @@
 /* 5. Esploso */
 .ve-esploso.viva .ve-palco { cursor: default; }
 .ve-esploso .ve-q li, .ve-strato { transform-origin: 0 0; }
-.ve-esploso .ve-q figure { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.ve-esploso .ve-q figure { outline: 1px solid rgba(255, 255, 255, .14); }
 .ve-strato { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; } .ve-strato > div { border-radius: 12px; }
 .ve-linee { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; overflow: visible; }
 .ve-linee path { fill: none; stroke: var(--vi); stroke-width: 1.4; opacity: .75; } .ve-linee circle { fill: var(--va); stroke: var(--vi); stroke-width: 1.4; }
