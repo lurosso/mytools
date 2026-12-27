@@ -49,7 +49,7 @@ ciclo(cas, (t, dt) => {
 
 // ------------------------------------------------------------------ il ponte levatoio: PON da una parte, TE dall'altra. Ferme le parti ferme, le ante ruotano intere, la tela disegna solo il traffico
 const lev = $('#levatoio'), V = tela($('#traffico'), { max: 1.5 }), piloni = tela($('#piloni'), { max: 1.5 }), ante = $$('.anta', lev), pil = $('#pillola'), ang = new Molla(0, 24, 7.4); let su = false, carico = [], arriva = 0, onde = [], M = null;
-$('#pi-b').addEventListener('click', () => { su = !su; pil.classList.toggle('via', su); $('#pi-t').textContent = su ? 'Nessuno collegato' : 'Il tuo telefono controlla questo PC'; $('#pi-b').textContent = su ? 'Riapri' : 'Chiudi'; });
+$('#pi-b').addEventListener('click', () => { su = !su; pil.classList.toggle('via', su); $('#pi-t').textContent = su ? 'Nessuno collegato' : 'Il tuo telefono controlla questo PC'; $('#pi-b').textContent = su ? 'Ricollega' : 'Interrompi'; });
 function monta() {
   const w = lev.clientWidth, h = lev.clientHeight, s = w < 760, x1 = w * (s ? .055 : .15), x2 = w - x1, L = (x2 - x1) / 2 - 2, yp = h * (s ? .47 : .53), acqua = yp + (s ? 74 : 104), sp = s ? 17 : 27, corpo = L * .56; M = { w, h, s, x1, x2, L, yp, acqua, sp }; lev.style.setProperty('--ya', `${acqua}px`);
   const x = piloni.x; x.clearRect(0, 0, piloni.w, piloni.h); x.fillStyle = '#14180d'; for (const [a, b] of [[-10, x1 - sp * .2], [x2 + sp * .2, w + 10]]) { x.fillRect(a, yp, b - a, sp); x.fillRect(a < 0 ? a : a + 2, yp + sp, b - a - 2, h); } x.fillRect(0, acqua, w, h - acqua);
