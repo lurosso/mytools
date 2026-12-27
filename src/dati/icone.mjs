@@ -42,6 +42,7 @@ const S = (d, v = 24) => `<svg viewBox="0 0 ${v} ${v}" aria-hidden="true" fill="
 export const segni = {
   win: S('<path d="M4 5.800l7-1v6.700H4zM13 4.500l7-1v8h-7zM4 13.500h7v6.700l-7-1zM13 13.500h7v8l-7-1z" fill="currentColor" stroke="none"/>'),
   android: S('<path d="M4.500 17a7.500 7.500 0 0 1 15 0zM7.500 6l1.800 3M16.500 6l-1.800 3"/><path d="M9 13.600h.01M15 13.600h.01" stroke-width="2.600"/>'),
+  ios: S('<rect x="6.500" y="2.500" width="11" height="19" rx="3"/><path d="M10.300 5.300h3.400M10 18.800h4"/>'),
   tv: S('<rect x="3" y="5" width="18" height="12" rx="2.500"/><path d="M9 21h6"/>'),
   web: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
   linux: S('<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M7 9.500l3 2.500-3 2.500M12.500 15H16"/>'),

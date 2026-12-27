@@ -98,6 +98,7 @@ form :disabled { opacity: .5; }
 .row[aria-current] { background: var(--tint); }
 .row[aria-current] small { color: var(--deep); }
 footer { padding: 12px 20px calc(16px + var(--bottom)); font-size: 13px; line-height: 1.4; color: var(--mut); }
+#home { margin-top: 8px; color: var(--fg); }
 footer .link { margin: 8px 16px 0 0; color: var(--fg); }
 
 /* ── Busta: indirizzo, francobollo e timbro ── */
@@ -106,7 +107,7 @@ footer .link { margin: 8px 16px 0 0; color: var(--fg); }
 #env { position: relative; display: flex; justify-content: space-between; gap: 96px; padding: calc(32px + var(--top)) var(--pad) 24px; background: var(--tint); }
 #env::after { content: ""; position: absolute; inset: 100% 0 auto; height: 26px; margin-top: -1px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; } /* linguetta */
 .who { min-width: 0; }
-#addr { font: 400 27px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; letter-spacing: -.015em; overflow-wrap: anywhere; user-select: all; }
+#addr { font: 400 27px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; letter-spacing: -.015em; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 #addr b { font-weight: 700; }
 #note { width: 100%; max-width: 380px; margin: 6px 0 16px -8px; padding: 5px 8px; border: 0; border-radius: 8px; background: none; color: var(--deep); text-overflow: ellipsis; transition: background-color .16s; }
 #note::placeholder { color: var(--deep); }

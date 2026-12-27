@@ -139,7 +139,7 @@ await cp(join(src, 'manifesti'), join(docs, 'img', 'manifesti'), { recursive: tr
 await cp(join(src, 'og'), join(docs, 'img', 'og'), { recursive: true });
 await cp(join(src, 'vetrine'), join(docs, 'img', 'vetrine'), { recursive: true });
 // l'indice della ricerca, caricato solo quando serve
-const nomiSis = { win: 'Windows PC computer portatile', android: 'Android telefono smartphone tablet cellulare', tv: 'TV televisore televisione', web: 'browser sito pagina iPhone Mac', linux: 'Linux' };
+const nomiSis = { win: 'Windows PC computer portatile', android: 'Android telefono smartphone tablet cellulare', ios: 'iPhone iPad iOS Safari Apple', tv: 'TV televisore televisione', web: 'browser sito pagina iPhone Mac', linux: 'Linux' };
 await scrivi('js/indice.js', `// Scritto da strumenti/costruisci.mjs a partire da src/dati: non modificarlo a mano.\nexport const temi = ${JSON.stringify(temi.map(({ id, nome, t, ti, app }) => ({ id, nome, t, ti, app })))};\nexport const voci = ${JSON.stringify(app.map(a => ({ slug: a.slug, nome: a.nome, frase: a.frase, cosa: a.cosa, sis: a.sis, sistemi: a.sis.map(s => nomiSis[s]).join(' '), parole: parole[a.slug] })))};\nexport const esempi = ${JSON.stringify(esempi)};\n`);
 await scrivi('css/caratteri.css', fontCss); await scrivi('.nojekyll', '');
 for (const a of app) await scrivi(`img/icone/${a.slug}.svg`, icona(a.slug, 'f').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'));
@@ -149,7 +149,7 @@ await scrivi('img/icone/mytools.svg', '<svg xmlns="http://www.w3.org/2000/svg" v
 {
   const n = s => app.filter(a => a.sis.includes(s)).length;
   const conta = { conteggi: `${n('android')} per Android, ${n('win')} per Windows, ${n('tv')} per la TV, ${n('web')} anche nel browser.`, base: './', quante,
-    ricerca: `${casella()}${tessere()}<div class="cr-conta"><p role="status" class="cr-n">${quante_(app.length)}</p><div class="cr-sis" role="group" aria-label="Sistema">${['', 'win', 'android', 'tv', 'web'].map(s => `<button type="button" data-f="${s}" aria-pressed="${!s}"${s ? '' : ' aria-label="Tutti i sistemi"'}>${s ? sistemi[s] : 'Tutti'}</button>`).join('')}</div></div>`,
+    ricerca: `${casella()}${tessere()}<div class="cr-conta"><p role="status" class="cr-n">${quante_(app.length)}</p><div class="cr-sis" role="group" aria-label="Sistema">${['', 'win', 'android', 'ios', 'tv', 'web'].map(s => `<button type="button" data-f="${s}" aria-pressed="${!s}"${s ? '' : ' aria-label="Tutti i sistemi"'}>${s ? sistemi[s] : 'Tutti'}</button>`).join('')}</div></div>`,
     righe: gruppi(a => `<li data-app="${a.slug}" data-sis="${a.sis.join(' ')}"><a class="riga" data-app="${a.slug}" href="./${a.slug}/" style="--c:${a.col[0]};--ci:${a.col[1]};--cf:'${a.slug}'"><b>${a.nome}</b><span class="fr">${e(a.frase)}<small class="cr-per"></small></span><span class="pi"><span class="icone">${a.sis.map(s => segni[s].replace('aria-hidden="true"', `role="img" aria-label="${sistemi[s]}"`)).join('')}</span><span>${Number.isFinite(a.leggero) ? peso(a.leggero) : a.file.length && a.file.every(f => !f.url) ? 'in arrivo' : ''}</span></span></a></li>`),
     gettoni: app.flatMap(a => a.file.filter(f => f.peso && !f.pagina && f.peso < 1440 * 1024).map(f => ({ nome: a.file.filter(x => x.peso && !x.pagina).length > 1 ? `${a.nome} ${f.sis === 'win' ? 'PC' : 'Android'}` : a.nome, peso: f.peso }))).sort((x, y) => x.peso - y.peso).map(t => `<button type="button" data-nome="${e(t.nome)}" data-peso="${t.peso}" aria-pressed="false">${e(t.nome)} <small>${Math.round(t.peso / 1024)} KB</small></button>`).join('') };
   const corpo = (await leggi('pagine/home/pagina.html')).replace(/\{\{(\w+)\}\}/g, (_, k) => conta[k] ?? '');
@@ -169,7 +169,8 @@ for (const a of app) {
     testata: (vetrine[a.slug] ? '<a class="largo" href="#vetrina">Anteprime</a>' : '') + (a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : a.file.some(f => f.url) ? 'Scarica' : 'In arrivo'}</a>`), dopo: prossima(a, '../') }));
   for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
   // le app che girano nel browser stanno in src/app/<slug>/, cosi' come le produce il loro progetto
-  const viva = join(src, 'app', a.slug); if (existsSync(viva)) await cp(viva, join(docs, a.slug, 'app'), { recursive: true }); else if (a.file.some(f => f.url === './app/')) mancano.push(`${a.slug}/app`);
+  // dove la versione per iPhone e' diversa da quella di tutti sta in src/app/<slug>-iphone e si apre a <slug>/iphone/
+  const viva = join(src, 'app', a.slug), mela = join(src, 'app', `${a.slug}-iphone`); if (existsSync(mela)) await cp(mela, join(docs, a.slug, 'iphone'), { recursive: true }); if (existsSync(viva)) await cp(viva, join(docs, a.slug, 'app'), { recursive: true }); else if (a.file.some(f => f.url === './app/')) mancano.push(`${a.slug}/app`);
 }
 
 // il giro a 360° esce da Alzato già fatto: anche lì le animazioni valgono per tutti, tranne per chi le ha fermate sul sito

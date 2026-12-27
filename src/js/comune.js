@@ -24,9 +24,9 @@ if (quieto) {
 }
 
 // sistema del visitatore: apre subito le istruzioni giuste
-const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /iPhone|iPad/.test(ua) ? 'web' : '';
+const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /iPhone|iPad/.test(ua) ? 'ios' : '';
 const mostra = s => { if (!$(`[data-primo="${s}"]`)) return null; $$('[data-primo]').forEach(p => { p.hidden = p.dataset.primo !== s; }); $$('[data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === s))); return $(`[data-primo="${s}"]`); };
-if (mio) mostra(mio);
+if (mio) mostra(mio) || (mio === 'ios' && mostra('web'));
 $$('[data-per]').forEach(b => b.addEventListener('click', () => mostra(b.dataset.per)));
 $$('a[data-file]').forEach(a => a.addEventListener('click', () => {
   a.classList.add('presa'); setTimeout(() => a.classList.remove('presa'), 2600);

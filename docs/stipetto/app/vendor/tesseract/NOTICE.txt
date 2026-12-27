@@ -1,0 +1,5 @@
+Lettura delle ricevute (OCR) inclusa in Stipetto:
+- tesseract.js 6.0.1 e tesseract.js-core 6.0.0 — Apache License 2.0 (vedi i file LICENSE qui accanto)
+  https://github.com/naptha/tesseract.js
+- Modello italiano ita.traineddata (4.0.0_best_int) dal pacchetto @tesseract.js-data/ita 1.0.0 — MIT,
+  basato su tessdata di Google (Apache License 2.0)

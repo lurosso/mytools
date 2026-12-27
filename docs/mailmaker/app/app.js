@@ -4,6 +4,7 @@
 
 const $ = id => document.getElementById(id);
 const shell = window.Android; // il guscio dell'app Android (android/Ponte.java); altrove non esiste
+const iphone = !!window.guscio || navigator.standalone !== undefined; // Safari, app sulla schermata Home, oppure .ipa (window.guscio)
 
 /* ───────── Servizi di posta ───────── */
 
@@ -336,8 +337,8 @@ function say(box, text, bad = false) {
 /* ───────── Avvisi ───────── */
 
 // Android: ci pensa il guscio, anche ad app chiusa. PC e sito: funzionano finché MailMaker resta aperta.
-// iPhone ferma le pagine in secondo piano, quindi lì il pulsante non compare.
-const canAlert = !!shell || navigator.standalone === undefined;
+// iPhone ferma le pagine in secondo piano, quindi lì il pulsante non compare e la schermata vuota lo dice.
+const canAlert = !iphone;
 const granted = () => shell ? shell.allowed() : window.Notification?.permission === 'granted';
 const alerts = () => canAlert && localStorage.getItem(KEY + 'alerts') === '1' && (!shell || granted());
 
@@ -490,6 +491,7 @@ function draw(freshKey) {
   const n = unread(), on = alerts(), limited = on && shell?.limited();
   $('bell').hidden = !canAlert;
   $('bell').setAttribute('aria-pressed', on);
+  if (iphone) paintBar();
   document.title = (n ? `(${n}) ` : '') + 'MailMaker';
   navigator.setAppBadge?.(n).catch(() => {});
 
@@ -527,6 +529,7 @@ function draw(freshKey) {
   }));
   if (!mails.length) $('mails').append(el('li', { className: 'none' }, el('b', { textContent: 'Ancora nessuna mail' }),
     'Usa l’indirizzo dove ti serve: quello che arriva compare qui da solo. Può volerci qualche minuto.'
+      + (iphone ? ' Su iPhone gli avvisi non sono possibili: ricontrollo appena riapri MailMaker.' : '')
       + (!on ? '' : !shell ? ' Appena arriva ti avviso, se lasci aperta MailMaker.'
         : limited ? ' Ti avviso per 10 minuti dopo che esci, poi il risparmio energetico ferma i controlli.' : ' Appena arriva ti avviso, anche ad app chiusa.'),
     canAlert && (!on || limited) ? el('button', { className: 'btn soft', onclick: () => on ? shell.unlimit() : setAlerts(true) },
@@ -713,6 +716,31 @@ $('install').onclick = async () => { installer.prompt(); await installer.userCho
 if (location.protocol.startsWith('http') && navigator.serviceWorker) {
   navigator.serviceWorker.register('sw.js');
   navigator.serviceWorker.onmessage = e => openKey(e.data);
+}
+
+/* ───────── Solo iPhone ───────── */
+
+// La barra di stato prende il colore di ciò che ha sotto, così l'ora si legge sempre.
+function paintBar() {
+  const top = $({ inbox: 'env', mail: 'mail' }[document.body.dataset.v]) || document.querySelector(boxes.length ? 'aside' : 'main');
+  const c = el('canvas', { width: 1, height: 1 }).getContext('2d');
+  c.fillStyle = getComputedStyle(document.body).backgroundColor;
+  c.fillRect(0, 0, 1, 1);
+  c.fillStyle = getComputedStyle(top).backgroundColor;
+  c.fillRect(0, 0, 1, 1);
+  const color = '#' + [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => x.toString(16).padStart(2, '0')).join('');
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.removeAttribute('media'); m.content = color; });
+}
+if (iphone) {
+  $('home').hidden = !!window.guscio || navigator.standalone;
+  document.body.style.paddingInline = 'env(safe-area-inset-left) env(safe-area-inset-right)'; // tacca, in orizzontale
+  matchMedia('(prefers-color-scheme:dark)').onchange = paintBar;
+  // In Safari la tastiera copre la pagina invece di accorciarla: il modulo in basso resterebbe nascosto.
+  if (!window.guscio && window.visualViewport) visualViewport.onresize = () => {
+    if (visualViewport.scale > 1) return; // è uno zoom, non la tastiera
+    document.body.style.height = visualViewport.height + 'px';
+    scrollTo(0, 0);
+  };
 }
 
 draw();

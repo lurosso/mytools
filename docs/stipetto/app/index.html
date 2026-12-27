@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="it" data-edizione="iphone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#07060d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Stipendi e spese, tutto sul tuo telefono.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stipetto">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Stipetto</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icona-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // App Android: altezza di barra di stato/fotocamera e barra di navigazione, prima del primo disegno
+    try {
+      var ins = window.StipettoNative && StipettoNative.insets && StipettoNative.insets().split(',');
+      if (ins) { var st = document.documentElement.style; st.setProperty('--sat', ins[0] + 'px'); st.setProperty('--sab', ins[1] + 'px'); }
+    } catch (e) { /* browser normale */ }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-mood="ok">
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="status-shade" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="top">
+      <div class="brand"><span class="brand-mark"></span><h1>Stipetto</h1></div>
+      <button class="sync-pill" id="sync-pill" type="button" aria-label="Stato sincronizzazione"></button>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section class="view" id="view-home">
+        <div class="home-grid">
+          <div class="home-left">
+            <div class="pnav">
+              <button class="icon-btn" id="p-prev" type="button" aria-label="Mese precedente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div class="pnav-label">
+                <b id="p-title">Stipetto</b>
+                <span id="p-range">&nbsp;</span>
+              </div>
+              <button class="icon-btn" id="p-next" type="button" aria-label="Mese successivo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <article class="hero glass" id="hero">
+              <div class="sheen" id="sheen"></div>
+              <div class="hero-swap" id="hero-swap">
+                <div class="hero-top">
+                  <span class="eyebrow" id="h-eyebrow">Ti rimangono</span>
+                  <span class="badge" id="h-badge"></span>
+                </div>
+                <div class="big" id="h-left"><span class="int">0</span><span class="dec">,00&nbsp;€</span></div>
+                <div class="hero-sub" id="h-sub">&nbsp;</div>
+                <div class="meter"><div class="meter-fill" id="h-meter"></div></div>
+                <div class="legend" id="h-legend"></div>
+                <div class="hero-stats">
+                  <div class="stat"><span id="s1-l">Speso</span><b id="s1">—</b></div>
+                  <div class="stat"><span id="s2-l">Al giorno</span><b id="s2">—</b></div>
+                  <div class="stat"><span id="s3-l">Stipetto tra</span><b id="s3">—</b></div>
+                </div>
+              </div>
+            </article>
+            <button class="chip-mini" id="p-today" type="button" hidden>Torna al mese in corso</button>
+
+            <div class="banner card" id="install-banner" hidden>
+              <div class="t"><b>Installa Stipetto</b><span>Aprila come un'app, anche offline.</span></div>
+              <button class="btn btn-small" type="button" data-act="install">Installa</button>
+              <button class="icon-btn small" type="button" data-act="dismiss-install" aria-label="Chiudi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-right">
+            <div class="section-head"><h2>Movimenti</h2><span id="list-count"></span></div>
+            <div class="list-card card"><ul class="list" id="list"></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORICO -->
+      <section class="view" id="view-history" hidden>
+        <div class="page-head"><h2>Storico</h2><p>Tutti i tuoi stipetti, mese per mese.</p></div>
+        <div class="totals" id="totals"></div>
+        <div class="charts">
+          <div>
+            <div class="section-head"><h2>Giorno per giorno</h2><span>tocca una barra</span></div>
+            <div class="card chart-card" id="dchart"></div>
+          </div>
+          <div>
+            <div class="section-head"><h2>Il tuo anno</h2><span>tocca un giorno</span></div>
+            <div class="card chart-card" id="ychart"></div>
+          </div>
+        </div>
+        <div class="section-head"><h2>Mesi</h2><span id="periods-count"></span></div>
+        <div class="periods" id="periods"></div>
+      </section>
+
+      <!-- IMPOSTAZIONI -->
+      <section class="view" id="view-settings" hidden>
+        <div class="page-head"><h2>Impostazioni</h2><p>Dati ed effetti.</p></div>
+        <div id="settings"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="dock" aria-label="Navigazione">
+    <div class="tabbar lg" id="tabbar">
+      <span class="tab-pill" id="tab-pill"><i></i></span>
+      <button class="tab is-active" type="button" data-view="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="tab" type="button" data-view="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/></svg>
+        <span>Storico</span>
+      </button>
+      <button class="tab" type="button" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        <span>Altro</span>
+      </button>
+    </div>
+    <button class="fab lg" id="fab" type="button" aria-label="Aggiungi movimento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="sheet-wrap" id="sheet-wrap" hidden>
+    <div class="scrim" id="scrim"></div>
+    <form class="sheet" id="sheet" novalidate autocomplete="off" data-type="expense">
+      <div class="sheet-head" id="sheet-head"><div class="grab"></div></div>
+      <div class="seg" id="seg" data-type="expense">
+        <span class="seg-pill"></span>
+        <button type="button" data-type="expense" class="on">Spesa</button>
+        <button type="button" data-type="income">Entrata</button>
+      </div>
+
+      <div class="receipt" id="f-receipt">
+        <button type="button" class="receipt-add" id="f-receipt-add">
+          <span class="receipt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <span class="t"><b>Carica una ricevuta</b><span>Foto, PDF o screenshot: la leggo e compilo io</span></span>
+        </button>
+        <div class="receipt-busy" id="f-receipt-busy" hidden>
+          <div class="rb-top"><span id="f-receipt-step">Leggo la ricevuta…</span><b id="f-receipt-pct">0%</b></div>
+          <div class="rbar"><i id="f-receipt-bar"></i></div>
+        </div>
+        <div class="receipt-card" id="f-receipt-card" hidden>
+          <button type="button" class="receipt-thumb" id="f-receipt-thumb" aria-label="Vedi la ricevuta"></button>
+          <div class="t"><b id="f-receipt-name">Ricevuta</b><span id="f-receipt-meta"></span></div>
+          <button type="button" class="icon-btn mini" id="f-receipt-save" aria-label="Salva una copia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          </button>
+          <button type="button" class="icon-btn mini" id="f-receipt-del" aria-label="Togli la ricevuta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="amount">
+        <span class="sign" id="f-sign">−</span>
+        <input id="f-amount" inputmode="decimal" enterkeyhint="done" placeholder="0,00" aria-label="Importo">
+        <span class="cur">€</span>
+      </label>
+      <div class="hint-row">
+        <p class="hint" id="f-hint">&nbsp;</p>
+        <button type="button" class="plus-key" id="f-plus" aria-label="Somma un altro importo">+</button>
+      </div>
+
+      <div class="chips" id="f-cats"></div>
+      <div class="chips" id="f-kinds" hidden>
+        <button type="button" class="chip" data-kind="salary" style="--cc:#5ef2b5"><i></i>Stipetto · inizia un mese</button>
+        <button type="button" class="chip" data-kind="extra" style="--cc:#ffd36b"><i></i>Entrata extra</button>
+      </div>
+
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v9l-5 5H5z"/><path d="M14 19v-5h5"/></svg>
+        <input id="f-note" placeholder="Commento (facoltativo)" maxlength="140" enterkeyhint="done">
+      </div>
+
+      <div class="date-row">
+        <button type="button" class="chip" data-d="0">Oggi</button>
+        <button type="button" class="chip" data-d="-1">Ieri</button>
+        <label class="field date">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+          <input type="date" id="f-date" aria-label="Data">
+        </label>
+      </div>
+
+      <div class="period-row" id="f-period-row" hidden>
+        <div class="period-head"><span>Mese</span><em id="f-period-hint"></em></div>
+        <div class="chips" id="f-periods"></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost btn-danger" id="f-del" hidden>Elimina</button>
+        <button type="submit" class="btn btn-primary" id="f-save">Aggiungi spesa</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Elenco ricevute -->
+  <div class="panel" id="rlist" hidden>
+    <div class="panel-inner">
+      <div class="panel-head">
+        <div><h2>Ricevute</h2><p id="rlist-sub"></p></div>
+        <button class="icon-btn" type="button" id="rlist-close" aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="rgrid" id="rlist-body"></div>
+    </div>
+  </div>
+
+  <!-- Visualizzatore ricevuta -->
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer-body" id="viewer-body"></div>
+    <div class="viewer-info" id="viewer-info"></div>
+    <div class="viewer-bar">
+      <button type="button" class="btn btn-ghost" id="viewer-close">Chiudi</button>
+      <button type="button" class="btn btn-primary" id="viewer-save">Salva in Galleria</button>
+    </div>
+  </div>
+
+  <input type="file" id="file-in" accept="application/json,.json,text/csv,.csv" hidden>
+  <input type="file" id="receipt-in" accept="image/*,application/pdf" hidden>
+</body>
+</html>

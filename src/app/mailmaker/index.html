@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Il browser può parlare solo con i quattro servizi di posta. Vale anche per le mail aperte, che ereditano queste regole. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.guerrillamail.com https://api.maildrop.cc https://grabmail.io https://inboxkitten.com; img-src 'self' data: https: http:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.guerrillamail.com https://api.maildrop.cc https://grabmail.io https://inboxkitten.com; img-src 'self' data: https: http:; frame-src about:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Indirizzi email usa e getta che puoi salvare e riutilizzare.">
 <meta name="theme-color" content="#f3f3f4" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme:dark)">
 <title>MailMaker</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-maskable.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MailMaker">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
@@ -49,6 +52,7 @@
 
   <footer>
     <p>Caselle pubbliche: chi conosce l'indirizzo può leggerne la posta. Non usarle per account importanti.</p>
+    <p id="home" hidden>Su iPhone tocca Condividi e poi Aggiungi alla schermata Home, prima di creare indirizzi: in Safari si cancellano dopo 7 giorni senza visite.</p>
     <button id="export" class="link">Copia l'elenco</button>
     <button id="install" class="link" hidden>Installa l'app</button>
   </footer>

@@ -6,19 +6,22 @@
 
 const FIRMA_WIN = 'Se Windows mostra "Windows ha protetto il PC", scegli Ulteriori informazioni, poi Esegui comunque: il programma non ha la firma a pagamento. Se in Windows 11 è attivo il Controllo intelligente delle app, può restare bloccato.';
 const FONTE_APK = 'Apri il file scaricato. Se Android lo chiede, consenti l’installazione da quell’app e torna indietro.';
+/** Le versioni per iPhone si aprono con Safari e si aggiungono alla schermata Home. */
+const CASA = 'Apri questa pagina con Safari dall’iPhone e tocca il pulsante per iPhone. Poi Condividi, Aggiungi alla schermata Home: da lì si apre come un’app.';
+const IPHONE_FINTO = 'La versione per iPhone è provata solo su un telefono simulato, non ancora su uno vero.';
 
 export const app = [
   {
     slug: 'biscord', nome: 'Biscord', col: ['#2b3fe0', '#ffffff', '#f6dfb4'],
     frase: 'Chat e chiamate senza un server in mezzo.',
     cosa: 'Chat, server, chiamate vocali e video e schermo condiviso che viaggiano direttamente tra i dispositivi, cifrati. La cronologia resta solo su quelli dei membri.',
-    sis: ['win', 'android', 'linux', 'web'],
+    sis: ['win', 'android', 'ios', 'linux'],
     file: [
       { sis: 'win', nome: 'Biscord.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.exe', peso: 2366464, req: 'La versione completa. Windows 10 o 11' },
       { sis: 'win', guida: 'nativo', etichetta: 'Windows, nativo in Rust', nome: 'Biscord-nativo.exe', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord-nativo.exe', peso: 18848768, req: 'Anteprima più leggera: si apre senza installazione e appena aperta usa 27 MB di memoria invece di circa 210. Windows 10 o 11' },
       { sis: 'android', nome: 'Biscord.apk', url: 'https://github.com/lurosso/biscord/releases/latest/download/Biscord.apk', peso: 1078482, req: 'Android 8 o successivo' },
       { sis: 'linux', nome: 'AppImage per Linux', url: 'https://github.com/lurosso/biscord/releases/latest', peso: 2284024, req: 'Chrome o Chromium installato', pagina: true },
-      { sis: 'web', nome: 'Apri su iPhone', url: 'https://lurosso.github.io/biscord/', req: 'Safari, poi Condividi e Aggiungi alla schermata Home', pagina: true },
+      { sis: 'ios', nome: 'Apri su iPhone', url: 'https://lurosso.github.io/biscord/', req: 'Safari, poi Condividi e Aggiungi alla schermata Home', pagina: true },
     ],
     primo: {
       win: [FIRMA_WIN, 'Biscord chiede se installarsi: lo fa solo per il tuo utente, senza permessi di amministratore.', 'Crea l’account: la chiave resta sul tuo PC. Salvala, perché senza non si recupera.'],
@@ -68,13 +71,14 @@ export const app = [
     slug: 'mailmaker', nome: 'MailMaker', col: ['#f7b3c6', '#3a0b20', '#d12f1f'],
     frase: 'Un indirizzo email da usare e buttare.',
     cosa: 'Crea indirizzi email usa e getta, ogni volta con un dominio diverso, raccoglie la posta che arriva e mette in evidenza il codice di verifica. Su Android ti avvisa quando arriva posta. Gli indirizzi restano sul tuo dispositivo finché non li butti.',
-    sis: ['web', 'android'], pacchetti: ['mailmaker-apk'],
-    file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Un browser recente: provata in Edge e Firefox, non ancora su iPhone. Non si installa niente.', pagina: true }],
+    sis: ['web', 'android', 'ios'], pacchetti: ['mailmaker-apk'],
+    file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Un browser recente: provata in Edge e Firefox. Non si installa niente.', pagina: true }, { sis: 'ios', nome: 'Apri su iPhone', url: './app/', req: 'Con Safari, da iOS 16.4. Poi si aggiunge alla schermata Home', pagina: true }],
     primo: {
-      web: ['Tocca Nuovo indirizzo: è già copiato, incollalo dove serve. Se il sito lo rifiuta, creane un altro.', 'La posta compare da sola. Se c’è un codice, toccalo: è copiato.', 'Su iPhone aggiungi la pagina alla schermata Home: Safari cancella i dati dei siti che non apri da una settimana.'],
+      web: ['Tocca Nuovo indirizzo: è già copiato, incollalo dove serve. Se il sito lo rifiuta, creane un altro.', 'La posta compare da sola. Se c’è un codice, toccalo: è copiato.'],
+      ios: [CASA, 'Falla aprire dalla Home: Safari cancella i dati dei siti che non apri da una settimana.', 'Tocca Nuovo indirizzo: è già copiato, incollalo dove serve. Gli avvisi di posta su iPhone non ci sono.'],
       android: [FONTE_APK, 'Tocca Nuovo indirizzo: è già copiato, incollalo dove serve.', 'Tocca la campanella per avere gli avvisi: il codice si copia direttamente dalla notifica. Se usi il risparmio energetico, scegli anche Avvisami sempre.', 'Per passare gli indirizzi a un altro dispositivo: Copia l’elenco, poi incollalo in Personalizza o recupera.'],
     },
-    limiti: ['Le caselle sono pubbliche: non c’è password, e chi conosce l’indirizzo può leggerne la posta. Non usarle per account importanti.', 'La posta non aspetta per sempre: un’ora con Guerrilla Mail, 24 ore con Maildrop, tre giorni con InboxKitten, trenta con GrabMail. Quella già arrivata nell’app resta sul tuo dispositivo.', 'A volte una mail ci mette qualche minuto. Gli avvisi su Android sono fitti per dieci minuti dopo che crei un indirizzo, poi uno ogni quarto d’ora circa. Con il risparmio energetico acceso dopo i dieci minuti si fermano, se non scegli Avvisami sempre.', 'Gli avvisi sono provati su un telefono con Android 16. Su iPhone non ci sono: il sistema ferma le pagine in secondo piano.', 'Alcuni siti rifiutano gli indirizzi usa e getta: ci sono 16 domini, prova con il successivo. Gli allegati non si scaricano dall’app.', 'Dipende da quattro servizi gratuiti di altri: se uno chiude, i suoi indirizzi smettono di ricevere. Con GrabMail e InboxKitten una mail vera non è ancora stata provata.'],
+    limiti: [IPHONE_FINTO, 'Le caselle sono pubbliche: non c’è password, e chi conosce l’indirizzo può leggerne la posta. Non usarle per account importanti.', 'La posta non aspetta per sempre: un’ora con Guerrilla Mail, 24 ore con Maildrop, tre giorni con InboxKitten, trenta con GrabMail. Quella già arrivata nell’app resta sul tuo dispositivo.', 'A volte una mail ci mette qualche minuto. Gli avvisi su Android sono fitti per dieci minuti dopo che crei un indirizzo, poi uno ogni quarto d’ora circa. Con il risparmio energetico acceso dopo i dieci minuti si fermano, se non scegli Avvisami sempre.', 'Gli avvisi sono provati su un telefono con Android 16. Su iPhone non ci sono: il sistema ferma le pagine in secondo piano.', 'Alcuni siti rifiutano gli indirizzi usa e getta: ci sono 16 domini, prova con il successivo. Gli allegati non si scaricano dall’app.', 'Dipende da quattro servizi gratuiti di altri: se uno chiude, i suoi indirizzi smettono di ricevere. Con GrabMail e InboxKitten una mail vera non è ancora stata provata.'],
   },
   {
     slug: 'iride', nome: 'Iride', col: ['#10142a', '#eef3ff', '#30d1bc'],
@@ -296,20 +300,25 @@ export const app = [
     slug: 'stipetto', nome: 'Stipetto', col: ['#1a1240', '#f5f3ff', '#ff4fa3'],
     frase: 'Stipendio e spese, un cassetto al mese.',
     cosa: 'Tieni il conto di stipendi e spese: ogni stipendio apre un mese, ogni spesa ci finisce dentro. Legge le ricevute sul telefono, senza Internet.',
-    sis: ['android'], pacchetti: ['stipetto-apk'],
+    sis: ['android', 'ios'], pacchetti: ['stipetto-apk'],
+    file: [{ sis: 'ios', nome: 'Apri su iPhone', url: './app/', req: 'Con Safari, da iOS 16.4. Poi si aggiunge alla schermata Home', pagina: true }],
     primo: {
       android: [FONTE_APK, 'Inserisci il primo stipendio: apre il primo mese.', 'I dati stanno solo sul telefono: ogni tanto fai Altro, Esporta backup.'],
+      ios: [CASA, 'Fallo prima di segnare le spese: l’app nella Home ha un archivio suo, separato da Safari.', 'I dati stanno solo sull’iPhone: ogni tanto fai Altro, Esporta backup.'],
     },
-    limiti: ['Se disinstalli l’app senza backup, i dati si perdono.', 'Le ricevute non sono nel backup: salvale in Galleria se ti servono.'],
+    limiti: [IPHONE_FINTO, 'Se disinstalli l’app senza backup, i dati si perdono.', 'Le ricevute non sono nel backup: salvale in Galleria se ti servono.'],
   },
   {
     slug: 'cubaria', nome: 'Cubaria', col: ['#7cc4f2', '#1d2b16', '#8fd16a'],
     frase: 'Un mondo a cubi dentro una pagina sola.',
     cosa: 'Un gioco di costruzione ed esplorazione a blocchi che gira nel browser: animali, meteo, notte, amici e chat vocale di prossimità.',
-    sis: ['web'],
-    file: [{ sis: 'web', nome: 'Gioca adesso', url: 'gioca/', req: 'Browser recente su PC o telefono', pagina: true, gioca: true }],
-    primo: { web: ['Crea un mondo e scegli un nome.', 'Tieni premuto C per zoomare, V per parlare agli amici vicini.'] },
-    limiti: ['Il mondo resta nel browser che usi: se cancelli i dati del sito, si perde.', 'Se una rete blocca i collegamenti diretti, il gioco va avanti ma la voce no.'],
+    sis: ['web', 'ios'],
+    file: [{ sis: 'web', nome: 'Gioca adesso', url: 'gioca/', req: 'Browser recente su PC o telefono', pagina: true, gioca: true }, { sis: 'ios', nome: 'Gioca su iPhone', url: './iphone/', req: 'Con Safari. Dalla schermata Home va a schermo intero, anche senza rete', pagina: true }],
+    primo: {
+      web: ['Crea un mondo e scegli un nome.', 'Tieni premuto C per zoomare, V per parlare agli amici vicini.'],
+      ios: [CASA, 'Tieni il telefono in orizzontale: joystick a sinistra per muoverti, trascina a destra per guardare.', 'Da solo giochi anche senza rete. Per entrare nel mondo di un amico serve Internet.'],
+    },
+    limiti: [IPHONE_FINTO, 'Il mondo resta nel browser che usi: se cancelli i dati del sito, si perde.', 'Se una rete blocca i collegamenti diretti, il gioco va avanti ma la voce no.'],
   },
   {
     slug: 'autobuy', nome: 'AutoBuy EU', col: ['#c8975a', '#1c130a', '#ffd400'],
@@ -320,7 +329,7 @@ export const app = [
   },
 ];
 
-export const sistemi = { win: 'Windows', android: 'Android', tv: 'TV', web: 'Browser', linux: 'Linux', nativo: 'Nativo' };
+export const sistemi = { win: 'Windows', android: 'Android', ios: 'iPhone', tv: 'TV', web: 'Browser', linux: 'Linux', nativo: 'Nativo' };
 
 /** Quante app ci sono, in lettere: lo usano la home, le anteprime e il titolo del sito. */
 export const quante = ({ 21: 'Ventuno', 22: 'Ventidue', 23: 'Ventitré', 24: 'Ventiquattro', 25: 'Venticinque', 26: 'Ventisei', 27: 'Ventisette', 28: 'Ventotto', 29: 'Ventinove', 30: 'Trenta' })[app.length] || String(app.length);
