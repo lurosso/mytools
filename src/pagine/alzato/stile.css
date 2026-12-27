@@ -4,7 +4,8 @@
 
 /* Alza i muri */
 .sale { height: 100svh; min-height: 640px; overflow: hidden; } .sale canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .sale.presa canvas { cursor: grabbing; }
-.sale .senza-gl { background: url(render.webp) 78% 50% / 56% auto no-repeat; }
+.sale .senza-gl { background: url(render-casa.webp) 74% 52% / 50% auto no-repeat; }
+@media (max-width: 860px) { .sale .senza-gl { background-position: 14% 86%; background-size: 62% auto; } }
 .sa-t { position: absolute; left: var(--lato); top: clamp(96px, 15vh, 170px); pointer-events: none; } .sa-t h1 { font-size: clamp(76px, 12.400vw, 236px); font-weight: 900; line-height: .84; letter-spacing: -.015em; max-width: 4.200ch; } .sa-t p { margin-top: clamp(18px, 3vh, 34px); max-width: 27ch; font-size: clamp(17px, 1.450vw, 22px); font-weight: 550; }
 .quota { position: absolute; right: calc(var(--lato) + 6px); top: 17%; height: 62%; width: 128px; touch-action: none; cursor: ns-resize; outline-offset: 8px; }
 .asta { position: absolute; right: 20px; top: 0; bottom: 0; width: 2px; background: var(--ink); } .asta::before, .asta::after { content: ""; position: absolute; left: -9px; width: 20px; height: 2px; background: var(--ink); } .asta::after { bottom: 0; }
@@ -42,9 +43,10 @@
 @media (max-width: 900px) { .confronto { grid-template-columns: 1fr; } }
 
 /* Le ore */
-.ore { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #10201a; color: #fff; --ink: #fff; --fondo: #10201a; } .cielo, .cielo img { position: absolute; inset: 0; width: 100%; height: 100%; } .cielo img { object-fit: cover; object-position: 62% 50%; opacity: 0; } .cielo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 20, 16, .74), rgba(8, 20, 16, .3) 34%, rgba(8, 20, 16, 0) 62%, rgba(8, 20, 16, .22)); }
+.ore { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #10201a; color: #fff; --ink: #fff; --fondo: #10201a; } .cielo, .cielo img { position: absolute; inset: 0; width: 100%; height: 100%; } .cielo img { object-fit: cover; object-position: 62% 50%; opacity: 0; } .cielo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(64% 50% at 12% 62%, rgba(8, 20, 16, .42) 34%, rgba(8, 20, 16, .28) 56%, rgba(8, 20, 16, .09) 80%, rgba(8, 20, 16, 0)), linear-gradient(0deg, rgba(8, 20, 16, .74), rgba(8, 20, 16, .3) 34%, rgba(8, 20, 16, 0) 62%, rgba(8, 20, 16, .22)); }
+@media (max-width: 860px) { .cielo::after { background: linear-gradient(0deg, rgba(8, 20, 16, .8), rgba(8, 20, 16, .54) 34%, rgba(8, 20, 16, .32) 46%, rgba(8, 20, 16, 0) 67%, rgba(8, 20, 16, .22)); } }
 .or-t { position: absolute; left: var(--lato); right: var(--lato); bottom: clamp(190px, 27vh, 270px); } .or-t h2 { font-size: clamp(44px, 7vw, 128px); font-weight: 900; line-height: .9; max-width: 12ch; } .or-t p { margin-top: 14px; font-size: clamp(18px, 1.600vw, 24px); font-weight: 600; }
-.arco { position: absolute; left: var(--lato); right: var(--lato); bottom: 26px; height: clamp(120px, 18vh, 170px); touch-action: none; cursor: ew-resize; } .arco svg { width: 100%; height: 100%; overflow: visible; } .arco path { vector-effect: non-scaling-stroke; } .arco i { position: absolute; width: 13px; height: 13px; margin: -6.500px; border-radius: 50%; background: #fff; }
+.arco { position: absolute; left: max(var(--lato), 38px); right: max(var(--lato), 38px); bottom: 26px; height: clamp(120px, 18vh, 170px); touch-action: none; cursor: ew-resize; } .arco svg { width: 100%; height: 100%; overflow: visible; } .arco path { vector-effect: non-scaling-stroke; } .arco i { position: absolute; width: 13px; height: 13px; margin: -6.500px; border-radius: 50%; background: #fff; }
 .sole { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px; border-radius: 50%; background: #f5b400; will-change: transform; } .sole::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #dfe8f5; opacity: var(--luna, 0); clip-path: path("M36 4a26 26 0 1 0 18 34A24 24 0 0 1 36 4z"); } .sole.notte { background: #27406b; } .sole span { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); font: 700 24px/1 var(--voce); }
 
 /* Da fuori: la stessa villetta con tre tetti, di giorno e di sera */
