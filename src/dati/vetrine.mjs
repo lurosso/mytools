@@ -34,6 +34,10 @@ export const vetrine = {
     stile: 'arco', vf: '#070a16', vi: '#e3dcc8', va: '#c59b4f', v1: '#3b4a86', v2: '#ffe2a6', v3: '#7a5cff', titolo: 'Le fasi, una per una.', dice: 'Schermate vere. Le ultime sono buie perché lo è lo schermo.',
     q: [['piena', 'Luna piena', 'Lo schermo alla luminosità normale: Penombra è spenta.'], ['quarto', 'Ultimo quarto', 'Un po’ sotto il minimo di Android, per la sera sul divano.'], ['falce', 'Falce', 'Per leggere a letto senza illuminare la stanza.'], ['nuova', 'Buio pesto', 'Luce ridotta al massimo, più un velo nero sopra tutto.'], ['programma', 'Da sola, ogni notte', 'Scegli da che ora a che ora, e non ci pensi più.']],
   },
+  ponte: {
+    stile: 'arco', vf: '#0b0e09', vi: '#eef5da', va: '#c6f44c', v1: '#93e23c', v2: '#e9ffb0', v3: '#c6f44c', titolo: 'Di qua il telefono, di là il PC.', dice: 'Schermate vere di telefono e PC. Nomi, desktop e contenuti sono inventati.',
+    q: [['sessione', 'Il PC sul telefono', 'Lo schermo di casa, a tutto schermo. La P in alto apre i comandi.'], ['comandi', 'I comandi', 'Tastiera, trackpad, audio, appunti e rotazione. Chiudi con un tocco.'], ['telefono', 'I tuoi dispositivi', 'Un punto verde dice chi è pronto.'], ['accessi', 'Chi può entrare', 'Solo i dispositivi abbinati. Per mandarne via uno basta Interrompi.'], ['controlla', 'Dal PC comandi tu', 'Telefoni, tablet e altri PC in una finestra sola.'], ['computer', 'Un PC dentro l’altro', 'In cima leggi ritardo, fotogrammi e banda, in diretta.'], ['qualita', 'La qualità', 'Risoluzione, priorità e banda si cambiano anche mentre sei collegato.'], ['chiaro', 'Tema chiaro', 'La stessa finestra, con il verde più scuro.']],
+  },
   pockettv: {
     stile: 'arco', vf: '#120706', vi: '#fff4e2', va: '#f0503f', v1: '#ff5a3c', v2: '#ffd9a0', v3: '#ff2f6d', titolo: 'La TV, vista da vicino.', dice: 'L’interfaccia è quella vera della versione per PC. Canali, programmi e immagini sono inventati.',
     q: [['diretta', 'Canali e diretta', 'L’elenco a sinistra, il programma in onda e quello dopo.'], ['guida', 'Guida TV', 'La giornata di un canale, con il programma di adesso in evidenza.'], ['impostazioni', 'Da dove arriva', 'Regione, fonti dei canali e della guida: le scegli tu.']],
@@ -52,6 +56,11 @@ export const vetrine = {
   },
 
   // ------------------------------------------------------------ sospeso
+  risacca: {
+    stile: 'sospeso', vf: '#06222b', vi: '#fff3e2', va: '#ff8a6b', v1: '#b8455a', titolo: 'Tutto a tempo di musica.', dice: 'Schermate vere della versione web. Canzoni, artisti, copertine e testi sono inventati.',
+    q: [['player', 'In ascolto', 'Le linee attorno alla copertina seguono il tempo della canzone.'], ['testo', 'Il testo', 'Parola per parola, con sette animazioni diverse.'], ['immersivo', 'Immersivo', 'Copertina e parole si prendono tutto lo schermo e ballano.'], ['scopri', 'Scopri', 'Si riparte da quello che stavi ascoltando.'], ['special', 'Special', 'Rallenti, aggiungi riverbero, vai sott’acqua: la stessa canzone in un’altra stanza.'], ['computer', 'Sul computer', 'Copertina e testo insieme, con tutti i comandi in basso.']],
+    petali: [[0, .035, .735, .93, .088, -.175, .22, 1.12, 1.2, -6], [0, .2, .822, .6, .098, .17, -.31, .74, .8, 6], [1, .04, .212, .9, .058, -.18, -.12, 1.12, 1.3, -6], [1, .04, .43, .9, .05, .175, .3, .98, .9, 5], [2, .683, .01, .31, .15, -.175, .2, .5, 1.3, -9], [2, .02, .832, .26, .12, .17, -.3, .46, .9, 8], [3, .508, .664, .435, .076, -.175, .2, .92, 1.2, -6], [3, .025, .915, .95, .072, .17, .31, 1.04, .9, 5], [4, .045, .588, .91, .07, -.18, .18, 1.1, 1.2, -6], [4, .25, .1, .5, .236, .17, -.24, .56, .9, 8], [5, .553, .283, .37, .078, -.215, .345, 1.06, 1.3, -5]],
+  },
   stipetto: {
     stile: 'sospeso', vf: '#160d38', vi: '#f5f3ff', va: '#ff4fa3', v1: '#6b3df0', titolo: 'Dentro i cassetti.', dice: 'Schermate vere dell’app, con spese e stipendi inventati.',
     q: [['home', 'Quanto ti rimane', 'Il numero grande è quello che conta, fino al prossimo stipendio.'], ['movimenti', 'Movimenti', 'Ogni spesa con la sua categoria, giorno per giorno.'], ['spesa', 'Una spesa in due tocchi', 'Fa anche le somme: scrivi 7,50 + 4,20 e pensa lui al totale.'], ['storico', 'Giorno per giorno', 'Si vede subito qual è stato il giorno più caro.'], ['mesi', 'Mese per mese', 'Entrate, uscite e quanto è avanzato, da confrontare.'], ['altro', 'Solo su questo telefono', 'Niente account. Esporti una copia quando vuoi.']],
@@ -85,8 +94,8 @@ export const vetrine = {
 
   // ------------------------------------------------------------ incastro
   alzato: {
-    stile: 'incastro', vf: '#0f2a22', vi: '#eef5f0', va: '#f5b400', tinte: ['#1b3d33', '#f5b400', '#24483d', '#1b3d33'], titolo: 'Una casa, dalla matita alla foto.', dice: 'Schermate vere, con il trilocale già arredato che trovi dentro l’app.',
-    q: [['video', 'Il video', 'Scegli lo stile e l’app monta le riprese. Ogni inquadratura si può spostare o cambiare.'], ['cammina', 'Cammina', 'Tocchi il pavimento e ci vai, con la luce che entra davvero dalle finestre.'], ['render', 'Il render', 'Ti fermi su un’inquadratura e l’immagine si definisce da sola, in pochi secondi.'], ['tre', 'In 3D', 'La giri, togli il tetto, abbassi i muri per guardare dentro.'], ['pianta', 'La pianta', 'Muri, porte e quote. I metri quadri si aggiornano mentre disegni.']],
+    stile: 'incastro', vf: '#0f2a22', vi: '#eef5f0', va: '#f5b400', tinte: ['#1b3d33', '#f5b400', '#24483d', '#1b3d33'], titolo: 'Una casa, dalla matita alla foto.', dice: 'Schermate vere, con il trilocale e la villetta già arredati che trovi dentro l’app.',
+    q: [['fuori', 'Da fuori', 'Tetto, facciate e giardino con la luce vera. La giri, poi ci cammini intorno.'], ['video', 'Il video', 'Scegli lo stile e l’app monta le riprese. Ogni inquadratura si può spostare o cambiare.'], ['cammina', 'Cammina', 'Tocchi il pavimento e ci vai, con la luce che entra davvero dalle finestre.'], ['render', 'Il render', 'Ti fermi su un’inquadratura e l’immagine si definisce da sola, in pochi secondi.'], ['tre', 'In 3D', 'La giri e scegli tu: muri aperti, interi o bassi per guardare dentro.'], ['pianta', 'La pianta', 'Muri, porte e quote. I metri quadri si aggiornano mentre disegni.']],
   },
   easyconnect: {
     stile: 'incastro', vf: '#ff8a4c', vi: '#2a1206', va: '#ffffff', tinte: ['#ffe6d3', '#3a1a0c', '#b9efd9'], titolo: 'Ogni app, la sua finestra.', dice: 'Schermate vere, con un PC e un telefono d’esempio. Nomi, messaggi e importi sono inventati. Quelle blu sono della versione precedente: le nuove arrivano presto.',

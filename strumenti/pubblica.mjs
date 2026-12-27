@@ -25,7 +25,7 @@ for (const p of Object.values(pacchetti)) {
 }
 
 function note(a, file) {
-  const v = file[0].v, r = [`**${a.frase}**`, '', a.cosa, '', ...(a.attenzione ? ['> [!WARNING]', `> **${a.attenzione[0]}** ${a.attenzione[1]}`, ''] : []), `[La pagina di ${a.nome}](${SITO}${a.slug}/) · [Segnala un problema](${SITO}segnala/?app=${a.slug}&v=${v})`, '', '| File | Per | Versione | Peso | Serve |', '|---|---|---|---|---|'];
+  const v = file[0].v, r = [`**${a.frase}**`, '', a.cosa, '', ...(a.attenzione ? ['> [!WARNING]', `> **${a.attenzione[0].replace(/([^.!?])$/, '$1.')}** ${a.attenzione[1]}`, ''] : []), `[La pagina di ${a.nome}](${SITO}${a.slug}/) · [Segnala un problema](${SITO}segnala/?app=${a.slug}&v=${v})`, '', '| File | Per | Versione | Peso | Serve |', '|---|---|---|---|---|'];
   for (const f of file) r.push(`| ${f.nome} | ${f.etichetta || sistemi[f.sis]} | ${f.v} | ${peso(f.peso)} | ${f.req} |`);
   if (a.novita) r.push('', `### Novità della ${a.novita.v}`, '', ...a.novita.voci.map(l => `- ${l}`));
   for (const [s, passi] of Object.entries(a.primo || {})) if (file.some(f => f.sis === s)) r.push('', `### La prima volta su ${sistemi[s]}`, '', ...passi.map((p, i) => `${i + 1}. ${p}`));

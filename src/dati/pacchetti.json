@@ -84,22 +84,22 @@
   "app": "alzato",
   "sis": "win",
   "nome": "Alzato.html",
-  "v": "1.1.2",
+  "v": "1.2.0",
   "req": "Si apre con un doppio clic in Edge, Chrome o Firefox, anche senza rete",
   "etichetta": "Per PC, un file solo",
-  "tag": "alzato-1.1.2",
-  "peso": 694101,
-  "sha256": "4ec67beb837fd774beb6fe9043e1facdd21087722f17dfd6cb3f15351c37dedb"
+  "tag": "alzato-1.2.0",
+  "peso": 740273,
+  "sha256": "968fe2dc948a7272a92b732befd66e4ab110e6871c341362a54a170bc7c5f95e"
  },
  "alzato-apk": {
   "app": "alzato",
   "sis": "android",
   "nome": "Alzato.apk",
-  "v": "1.1.2",
+  "v": "1.2.0",
   "req": "Android 10 o successivo",
-  "tag": "alzato-1.1.2",
-  "peso": 258739,
-  "sha256": "b9ce41d70996b2125187d0efd1b2fe8d17b93bd04a02762878a4a817ca8a8ee6"
+  "tag": "alzato-1.2.0",
+  "peso": 275120,
+  "sha256": "137855d9af1793a3398d2b95424d20ab99d266da2c72d4c57fc2222dbe9f3bc3"
  },
  "obdmaster-apk": {
   "app": "obdmaster",
@@ -110,20 +110,6 @@
   "tag": "obdmaster-1.0.2",
   "peso": 135788,
   "sha256": "ec2841e041f27604a6dbd6f02a47d8b40ec8780d4b9a534bc0d62e3387f5cd79"
- },
- "risacca-win": {
-  "app": "risacca",
-  "sis": "win",
-  "nome": "Risacca.exe",
-  "v": "1.0",
-  "req": "Windows 10 o 11"
- },
- "risacca-apk": {
-  "app": "risacca",
-  "sis": "android",
-  "nome": "Risacca.apk",
-  "v": "1.0",
-  "req": "Android 8 o successivo"
  },
  "seccam-win": {
   "app": "seccam",
@@ -189,15 +175,21 @@
   "app": "ponte",
   "sis": "win",
   "nome": "Ponte.exe",
-  "v": "1.0.0",
-  "req": "Windows 11, o Windows 10 dalla versione 2004, a 64 bit"
+  "v": "1.0.1",
+  "req": "Windows 11, o Windows 10 dalla versione 2004, a 64 bit. Niente da installare",
+  "tag": "ponte-1.0.1",
+  "peso": 2607616,
+  "sha256": "2b0e684eaa5bc64fc5a44fd564d4a19f150b87cfe8273a3a9e29a0cd763ae772"
  },
  "ponte-apk": {
   "app": "ponte",
   "sis": "android",
   "nome": "Ponte.apk",
-  "v": "1.0.0",
-  "req": "Android 10 o successivo"
+  "v": "1.0.1",
+  "req": "Android 10 o successivo",
+  "tag": "ponte-1.0.1",
+  "peso": 385826,
+  "sha256": "ff18e07c81cab2bc3a6ef50c859aa4d2decd45b946d6b8a5ba45ee086597e7ec"
  },
  "pockettv-win": {
   "app": "pockettv",

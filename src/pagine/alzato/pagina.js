@@ -1,4 +1,4 @@
-import { $, $$, ciclo, punta, finestra, limita, mix, tratto, dolce, fermo, Molla, appena } from '../js/nucleo.js';
+import { $, $$, ciclo, punta, finestra, limita, mix, tratto, dolce, fermo, Molla, appena, poi } from '../js/nucleo.js';
 import { creaCasa, norma, ALT, CARTA } from './casa.js';
 import './regia.js';
 
@@ -45,3 +45,23 @@ ciclo(ore, (t, dt) => {
   sole.style.transform = `translate(${p.x * r[0]}px,${p.y * r[1]}px)`; const n = tratto(4.1, 4.9, f); sole.style.setProperty('--luna', n.toFixed(2)); sole.classList.toggle('notte', n > .5); const h = mix(ORE[i][0], ORE[i + 1][0], k), m = Math.round(h * 4) * 15, s = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; if (sole.dataset.h !== s) { sole.dataset.h = s; sole.firstChild.textContent = s; arco.setAttribute('aria-valuetext', s); arco.setAttribute('aria-valuenow', Math.round(O.x * 100)); }
   const c = Math.round(f); if (c !== quale) { quale = c; $('#or-h').textContent = ORE[c][1]; $('#or-p').textContent = ORE[c][2]; }
 });
+
+// ------------------------------------------------------------------ da fuori: la villetta con tre tetti, di giorno e di sera. Immagini vere, sempre dallo stesso punto
+{
+const casaF = $('#fuori'), quadro = $('#facciata'), tetti = $$('#tetti button'), faiSera = $('#fai-sera'), lastre = new Map([[quadro.firstElementChild.dataset.k, quadro.firstElementChild]]), riga = document.createElement('i'), CALA = { duration: 950, easing: 'cubic-bezier(.65,0,.35,1)' };
+riga.className = 'riga'; quadro.append(riga); let tetto = 'padiglione', buio = false, sopra = lastre.get('padiglione-giorno'), quota = 2, richiesta = 0;
+const lastra = k => { let l = lastre.get(k); if (!l) { l = document.createElement('div'); l.className = 'lastra'; l.style.visibility = 'hidden'; const im = new Image(1440, 983); im.alt = ''; im.decoding = 'async'; im.src = `fuori/${k}.webp`; l.append(im); quadro.append(l); lastre.set(k, l); } return l; };
+/** Il tetto nuovo cala dall'alto dietro una riga gialla; la sera invece arriva in dissolvenza. Si muovono solo livelli già pronti: niente da ridipingere. */
+async function mostraFuori(t, b) {
+  const io = ++richiesta, cambia = t !== tetto; tetto = t; buio = b; tetti.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === t))); faiSera.setAttribute('aria-pressed', String(b)); faiSera.textContent = b ? 'Fai giorno' : 'Fai sera'; quadro.setAttribute('aria-label', `La villetta di esempio con il tetto ${t === 'piano' ? 'piano' : 'a ' + t}, di ${b ? 'sera' : 'giorno'}`);
+  const l = lastra(`${t}-${b ? 'sera' : 'giorno'}`), im = l.firstElementChild; try { await im.decode(); } catch { /* si vedrà appena arriva */ } if (io !== richiesta || l === sopra) return;
+  sopra = l; l.style.zIndex = quota; riga.style.zIndex = ++quota; l.style.visibility = 'visible'; let a = null;
+  if (!fermo) { if (cambia) { a = l.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], CALA); im.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], CALA); riga.style.visibility = 'visible'; riga.animate([{ transform: 'none' }, { transform: `translateY(${quadro.clientHeight + 6}px)` }], CALA); } else a = l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, easing: 'ease-in-out' }); }
+  await a?.finished.catch(() => {}); if (sopra === l) { riga.style.visibility = 'hidden'; for (const x of lastre.values()) if (x !== l) x.style.visibility = 'hidden'; }
+}
+// finché nessuno tocca niente fa vedere da sola tetti e luci, ma solo mentre è sullo schermo
+const PASSI = [['capanna', false], ['capanna', true], ['piano', true], ['piano', false], ['padiglione', false], ['padiglione', true], ['padiglione', false]]; let passo = 0, orologio = 0, vista = false, mano = fermo;
+const avanti = () => { clearTimeout(orologio); if (mano || !vista) return; orologio = setTimeout(async () => { await mostraFuori(...PASSI[passo++ % PASSI.length]); avanti(); }, 2600); }, comanda = (t, b) => { mano = true; clearTimeout(orologio); mostraFuori(t, b); }; // dal primo tocco in poi decide chi guarda
+new IntersectionObserver(v => { vista = v[0].isIntersecting; avanti(); }, { threshold: .45 }).observe(quadro); appena(casaF, () => poi(() => { for (const t of ['padiglione', 'capanna', 'piano']) for (const o of ['giorno', 'sera']) lastra(`${t}-${o}`); }), '60%');
+tetti.forEach(x => x.addEventListener('click', () => comanda(x.dataset.t, buio))); faiSera.addEventListener('click', () => comanda(tetto, !buio));
+}
