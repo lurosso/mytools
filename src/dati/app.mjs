@@ -136,7 +136,7 @@ export const app = [
       win: [FIRMA_WIN, 'Ponte resta vicino all’orologio e risponde solo ai dispositivi che abbini tu.', 'Scegli Aggiungi dispositivo: compaiono un codice QR e sei cifre.'],
       android: [FONTE_APK, 'Tocca + e inquadra il codice che vedi sul PC, oppure scrivi le sei cifre.', 'Se vuoi far usare il telefono dal PC serve un permesso di Android: Ponte ti porta nel punto giusto.'],
     },
-    limiti: ['È in arrivo: ci stiamo lavorando proprio in questi giorni.', 'Un PC spento o in sospensione non si raggiunge.', 'Quando Windows è bloccato o chiede un’autorizzazione, quella schermata non si può mostrare.', 'Per trovarsi da fuori casa i due dispositivi usano servizi pubblici gratuiti, che vedono messaggi cifrati e mai lo schermo.'],
+    limiti: ['È in arrivo: ci stiamo lavorando proprio in questi giorni.', 'Un PC spento o in sospensione non si raggiunge.', 'Quando Windows è bloccato o chiede un’autorizzazione, quella schermata non si può mostrare.', 'Per trovarsi da fuori casa i due dispositivi usano servizi pubblici gratuiti: vedono l’indirizzo Internet e messaggi cifrati, mai lo schermo.', 'Con alcune reti molto chiuse, da fuori casa il collegamento diretto può non riuscire.', 'La cifratura usa librerie conosciute, ma nessuno di esterno ha ancora controllato il progetto.'],
   },
   {
     slug: 'pockettv', nome: 'PocketTV', col: ['#f0503f', '#fff4e2', '#1a0d0b'],
