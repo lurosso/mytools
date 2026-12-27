@@ -51,7 +51,7 @@ export const app = [
     limiti: ['Di norma i due dispositivi stanno sulla stessa rete: va bene anche l’hotspot di un telefono.', 'Da lontano serve un PC acceso con l’app aperta, dietro un router con UPnP e un indirizzo IP pubblico. Due telefoni in rete mobile non si collegano tra loro.', 'Con un FRITZ!Box va dato un permesso al PC: Internet, Abilitazioni, Abilitazioni porte.', 'L’invio da lontano è sperimentale: ha funzionato in simulazione, ma non è ancora riuscito attraverso un router vero.', 'Sulla rete di casa è provata tra PC e telefono con file da 315 MB nei due sensi. La parte degli amici è provata solo su emulatore; Windows 10 e altre marche di telefono sono da provare.'],
   },
   {
-    slug: 'easyconnect', nome: 'EasyConnect', col: ['#0a5cff', '#ffffff', '#ff8a1f'],
+    slug: 'easyconnect', nome: 'EasyConnect', col: ['#ff8a4c', '#2a1206', '#ffffff'],
     frase: 'Le app del telefono, in finestra sul PC.',
     cosa: 'Apre le app del telefono Android in finestre vere sul PC, mentre il telefono resta nero. Da lì leggi notifiche e messaggi e rispondi, e passi appunti, foto e file.',
     sis: ['win', 'android', 'web'], pacchetti: ['easyconnect-win', 'easyconnect-apk'],

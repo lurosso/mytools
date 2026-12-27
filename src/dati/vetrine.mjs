@@ -89,7 +89,7 @@ export const vetrine = {
     q: [['video', 'Il video', 'Scegli lo stile e l’app monta le riprese. Ogni inquadratura si può spostare o cambiare.'], ['cammina', 'Cammina', 'Tocchi il pavimento e ci vai, con la luce che entra davvero dalle finestre.'], ['render', 'Il render', 'Ti fermi su un’inquadratura e l’immagine si definisce da sola, in pochi secondi.'], ['tre', 'In 3D', 'La giri, togli il tetto, abbassi i muri per guardare dentro.'], ['pianta', 'La pianta', 'Muri, porte e quote. I metri quadri si aggiornano mentre disegni.']],
   },
   easyconnect: {
-    stile: 'incastro', vf: '#0a5cff', vi: '#ffffff', va: '#ffd23f', tinte: ['#ff8a1f', '#7df0c0', '#c9b8ff'], titolo: 'Ogni app, la sua finestra.', dice: 'Schermate vere, con un PC e un telefono d’esempio. Nomi, messaggi e importi sono inventati.',
+    stile: 'incastro', vf: '#ff8a4c', vi: '#2a1206', va: '#ffffff', tinte: ['#ffe6d3', '#3a1a0c', '#b9efd9'], titolo: 'Ogni app, la sua finestra.', dice: 'Schermate vere, con un PC e un telefono d’esempio. Nomi, messaggi e importi sono inventati. Quelle blu sono della versione precedente: le nuove arrivano presto.',
     q: [['finestre', 'Le app del telefono, sul PC', 'Ognuna nella sua finestra, da spostare e ridimensionare come un programma.'], ['app', 'Si aprono da qui', 'Un clic, e l’app si apre in una finestra. Il telefono intanto resta nero.'], ['messaggi', 'SMS e notifiche', 'Leggi e rispondi dalla tastiera del PC. Gli avvisi compaiono in alto a destra.'], ['collegato', 'Con l’app Android', 'Scegli cosa vede il PC: notifiche, foto, file, fotocamera.'], ['browser', 'Dal browser, anche su iPhone', 'File e testo nei due sensi, senza installare niente.'], ['trackpad', 'Trackpad', 'Muovi il cursore del PC e comandi la musica.']],
   },
   cubaria: {

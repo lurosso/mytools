@@ -1,4 +1,30 @@
-import { $, $$, ciclo, limita, Molla, fermo } from '../js/nucleo.js';
+import { $, $$, ciclo, dito, finestra, limita, misure, mix, Molla, fermo } from '../js/nucleo.js';
+
+// ------------------------------------------------------------------ il telefono scivola sul PC: dove si sovrappongono si vede l'app, poi l'app resta lì e il telefono diventa nero
+const due = $('#due'), piano = $('#piano'), comp = $('.computer', piano), tel = $('#telefono'), app = $('#app'), stato = $('#stato'), chiudi = $('#chiudi'), mp = misure(piano);
+// posizioni in unità, le stesse del disegno dell'icona: PC 262x190, telefono 150x214. "a" è l'icona, "b" l'app aperta sul PC
+const LARGO = { u: [440, 276], a: [65, 0, 225, 56], b: [0, 10, 290, 40] }, STRETTO = { u: [310, 330], a: [0, 0, 160, 56], b: [24, 0, 80, 204] }, FIN = [77, 11, .715];
+const S = [0, 0, 0, 0].map(() => new Molla(0, 95, 17)), m = new Molla(0, 95, 18), scritto = []; let fase = 'a', presa = null, toccato = false, trascinato = false, pronto = false;
+const frasi = { a: [dito ? 'Tocca il telefono.' : 'Trascina il telefono sul PC, oppure toccalo.', 'Apri l’app sul PC'], b: ['Sul PC c’è solo l’app. Prova a toccare il telefono nero.', 'Tocca il telefono nero'], c: ['Bloccato: chi lo tocca trova la schermata di blocco. Toccalo ancora per sbloccarlo.', 'Sblocca il telefono'] };
+const vai = f => { fase = f; due.classList.toggle('aperta', f !== 'a'); due.classList.toggle('bloccata', f === 'c'); stato.textContent = frasi[f][0]; $('#t-nome').textContent = frasi[f][1]; chiudi.tabIndex = f === 'a' ? -1 : 0; m.a = f === 'a' ? 0 : 1; };
+const scala = () => { const l = finestra.w <= 860 ? STRETTO : LARGO; return [l, Math.min(mp.w / l.u[0], mp.h / l.u[1])]; };
+tel.addEventListener('pointerdown', e => { if (e.button) return; toccato = true; trascinato = false; if (fase !== 'a') return; presa = { x: e.clientX, y: e.clientY, ox: S[2].x, oy: S[3].x, l: 0 }; tel.setPointerCapture(e.pointerId); });
+tel.addEventListener('pointermove', e => { if (!presa) return; const [, u] = scala(); presa.l += Math.abs(e.movementX) + Math.abs(e.movementY); S[2].a = presa.ox + (e.clientX - presa.x) / u; S[3].a = presa.oy + (e.clientY - presa.y) / u; });
+tel.addEventListener('pointerup', () => { if (!presa) return; const { l } = presa, x = S[2].a + 75 - S[0].x, y = S[3].a + 107 - S[1].x; presa = null; trascinato = l > 7; if (trascinato && x > 0 && x < 250 && y > 0 && y < 200) vai('b'); });
+tel.addEventListener('pointercancel', () => { presa = null; });
+tel.addEventListener('click', () => { if (trascinato) { trascinato = false; return; } toccato = true; vai({ a: 'b', b: 'c', c: 'b' }[fase]); });
+chiudi.addEventListener('click', () => { toccato = true; vai('a'); tel.focus({ preventScroll: true }); });
+const scrivi = (i, el, v) => { if (scritto[i] !== v) el.style.transform = scritto[i] = v; };
+ciclo(piano, (_, dt) => {
+  const [l, u] = scala(), q = fase === 'a' ? l.a : l.b; if (!u) return;
+  S.forEach((s, i) => { const mano = presa && i > 1; if (!mano) s.a = q[i]; s.k = mano ? 420 : 95; s.c = mano ? 34 : 17; if (!pronto) s.x = s.a + (i === 2 ? 190 : 0); s.passo(dt); }); pronto = true;
+  const [px, py, tx, ty] = S.map(s => s.x), k = m.passo(dt), z = mix(1, FIN[2], k);
+  scrivi(0, comp, `translate(${(px * u).toFixed(1)}px,${(py * u).toFixed(1)}px)`); scrivi(1, tel, `translate(${(tx * u).toFixed(1)}px,${(ty * u).toFixed(1)}px)`);
+  scrivi(2, app, `translate(${(mix(tx - px, FIN[0], k) * u).toFixed(1)}px,${(mix(ty - py, FIN[1], k) * u).toFixed(1)}px) scale(${z.toFixed(4)})`);
+});
+vai(fermo ? 'b' : 'a'); if (!fermo) setTimeout(() => { if (!toccato) vai('b'); }, 2300);
+
+// ------------------------------------------------------------------ i pezzi
 
 const tav = $('#tavolo'), pc = $('#pc'), P = $$('.pezzo').map((el, i) => ({ el, n: el.dataset.p, dx: el.dataset.lato === 'dx', i, on: false, x: new Molla(0, 150, 15), y: new Molla(0, 150, 15), r: new Molla(0, 90, 10), pronto: false }));
 let preso = null, geo = null;

@@ -52,15 +52,12 @@ export const manifesti = {
     scrivi(x, 'Easy', 'easytransfer', 900, 84, 790, 128, '#0b2a5b'); scrivi(x, 'Transfer', 'easytransfer', 900, 84, 900, adatta(x, 'Transfer', 'easytransfer', 900, 620), '#e23a3a');
   },
   easyconnect(x) {
-    x.fillStyle = '#0a5cff'; x.fillRect(0, 0, L, A);
-    const pezzo = (a, b, w, h, c, denti) => { x.beginPath(); x.roundRect(a, b, w, h, 64); x.fillStyle = c; x.fill(); denti.forEach(([dx, dy, r, k]) => cerchio(x, a + dx, b + dy, r, k)); };
-    pezzo(420, 300, 460, 380, '#ff8a1f', []);
-    pezzo(-80, 300, 460, 380, '#fff', [[460, 190, 78, '#fff']]);
-    cerchio(x, 420, 490, 92, '#0a5cff'); cerchio(x, 380, 490, 78, '#fff');
-    pezzo(190, 60, 500, 200, '#0b0f1c', [[250, 200, 62, '#0b0f1c']]); cerchio(x, 440, 300, 74, '#0a5cff'); cerchio(x, 440, 262, 62, '#0b0f1c');
-    x.fillStyle = '#0a5cff'; x.fillRect(516, 300, 10, 8);
-    tondo(x, 60, 372, 210, 236, 30, '#0a5cff'); tondo(x, 560, 420, 210, 26, 13, '#fff'); tondo(x, 560, 470, 150, 26, 13, '#fff');
-    scrivi(x, 'Easy', 'easyconnect', 900, 50, 830, 136, '#fff'); scrivi(x, 'Connect', 'easyconnect', 900, 50, 940, adatta(x, 'Connect', 'easyconnect', 900, 620), '#fff');
+    x.fillStyle = '#ff8a4c'; x.fillRect(0, 0, L, A);
+    const k = 2.46, X = 34, Y = 60, pc = [X, Y, 262 * k, 190 * k, 50 * k], tx = X + 160 * k, ty = Y + 56 * k, tel = [tx, ty, 150 * k, 214 * k, 48 * k], b = (a, c, w, h, t) => tondo(x, tx + a * k, ty + c * k, w * k, h * k, h * k / 2.2, t);
+    tondo(x, ...pc, 'rgba(255,255,255,.44)'); tondo(x, ...tel, 'rgba(255,255,255,.44)');
+    x.save(); x.beginPath(); x.roundRect(...pc); x.clip(); x.beginPath(); x.roundRect(...tel); x.clip(); x.fillStyle = '#fff'; x.fillRect(0, 0, L, A);
+    cerchio(x, tx + 30 * k, ty + 35 * k, 13 * k, '#ff8a4c'); b(50, 30, 44, 10, '#2a1206'); b(17, 57, 76, 20, '#ececf1'); b(48, 83, 86, 20, '#ff8a4c'); b(17, 109, 92, 20, '#ececf1'); x.restore();
+    scrivi(x, 'Easy', 'easyconnect', 900, 50, 814, 136, '#2a1206'); scrivi(x, 'Connect', 'easyconnect', 900, 50, 948, adatta(x, 'Connect', 'easyconnect', 900, 620), '#2a1206');
   },
   seccam(x) {
     x.fillStyle = '#e4e9ee'; x.fillRect(0, 0, L, A);
@@ -302,8 +299,10 @@ export const manifesti = {
 export function anteprima(x, a, poster) {
   x.fillStyle = a.col[0]; x.fillRect(0, 0, 1200, 630); x.save(); x.beginPath(); x.rect(696, 0, 504, 630); x.clip(); x.drawImage(poster, 696, 0, 504, 630); x.restore();
   const s = Math.min(120, adatta(x, a.nome, a.slug, 900, 580)); scrivi(x, a.nome, a.slug, 900, 58, 300, s, a.col[1]);
-  x.font = '600 34px Manrope'; x.fillStyle = a.col[1]; x.textAlign = 'left'; let r = '', y = 372;
-  for (const w of a.frase.split(' ')) { if (x.measureText(r + w).width > 580) { x.fillText(r, 60, y); r = ''; y += 46; } r += w + ' '; } x.fillText(r, 60, y); scrivi(x, 'MyTools', 'mytools', 900, 60, 570, 30, a.col[1]);
+  x.font = '600 34px Manrope'; x.fillStyle = a.col[1]; x.textAlign = 'left'; 
+  // righe della stessa lunghezza circa: mai una parola sola in fondo
+  const righe = m => a.frase.split(' ').reduce((r, w) => { const t = r.length ? `${r.at(-1)} ${w}` : w; if (r.length && x.measureText(t).width <= m) r[r.length - 1] = t; else r.push(w); return r; }, []); let m = 580, y = 372; const n = righe(m).length; while (m > 300 && righe(m - 10).length === n) m -= 10;
+  for (const r of righe(m)) { x.fillText(r, 60, y); y += 46; } scrivi(x, 'MyTools', 'mytools', 900, 60, 570, 30, a.col[1]);
 }
 
 /** Anteprima della home: i manifesti disposti a tunnel, come nella galleria. */

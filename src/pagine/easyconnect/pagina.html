@@ -1,5 +1,19 @@
-<section class="apertura incastro" id="incastro">
-  <div class="testo"><h1>Tutto s’incastra.</h1><p>Il telefono dentro il PC, un pezzo alla volta. Trascina un pezzo nel suo posto, oppure toccalo.</p></div>
+<section class="apertura due" id="due">
+  <div class="testo"><h1>Il telefono dorme. L’app no.</h1><p>Apri le app del telefono in finestre vere, sul PC. Si vede solo l’app: il telefono intanto resta nero, come spento.</p><p class="stato" id="stato" role="status">Tocca il telefono.</p></div>
+  <div class="piano" id="piano">
+    <button type="button" class="telefono" id="telefono"><span class="solo-lettori" id="t-nome">Apri l’app sul PC</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.500V8a4.500 4.500 0 0 1 9 0v2.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/><rect x="5" y="10.500" width="14" height="10" rx="3" fill="currentColor"/></svg></button>
+    <div class="computer">
+      <div class="barra"><i></i><i></i><i></i><i class="mia"></i></div>
+      <div class="app" id="app">
+        <div class="chat" aria-hidden="true"><div class="chi"><i>M</i><b>Marta</b></div><p>Arrivo tra dieci minuti</p><p class="io">Ti aspetto al bar</p><p>Mi ordini un caffè?</p><p class="io">Già fatto</p><div class="scrivi">Messaggio</div></div>
+        <div class="titolo"><b aria-hidden="true">Messaggi</b><button type="button" id="chiudi" tabindex="-1"><span class="solo-lettori">Chiudi la finestra</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/></svg></button></div>
+        <div class="velo" aria-hidden="true"><b>Sblocca il telefono per continuare</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="incastro" id="incastro">
+  <div class="testo"><h2>Tutto s’incastra.</h2><p>Notifiche, foto, appunti: il telefono dentro il PC, un pezzo alla volta. Trascina un pezzo nel suo posto, oppure toccalo.</p></div>
   <div class="tavolo" id="tavolo">
     <div class="pc" id="pc"><div class="schermo" id="schermo">
       <div class="cella c-schermo" data-c="schermo"><i class="tel"><b></b><b></b><b></b><b></b></i></div>
@@ -9,9 +23,9 @@
       <div class="cella c-camera" data-c="camera"><i></i></div>
       <div class="cella c-trackpad" data-c="trackpad"><svg viewBox="0 0 30 44"><path d="M2 2v32l8-7 6 14 7-3-6-13h11z" fill="#fff"/></svg></div>
     </div></div>
-    <button type="button" class="pezzo" data-p="schermo" data-lato="sx" style="--c:#ff8a1f;--t:#1c0d00"><span>Schermo</span></button>
+    <button type="button" class="pezzo" data-p="schermo" data-lato="sx" style="--c:#ff7d3f;--t:#2a1206"><span>Schermo</span></button>
     <button type="button" class="pezzo" data-p="notifiche" data-lato="sx" style="--c:#ffd84a;--t:#241c00"><span>Notifiche</span></button>
-    <button type="button" class="pezzo" data-p="appunti" data-lato="sx" style="--c:#0b0f1c;--t:#ffffff"><span>Appunti</span></button>
+    <button type="button" class="pezzo" data-p="appunti" data-lato="sx" style="--c:#f5f5f7;--t:#1c1c1e"><span>Appunti</span></button>
     <button type="button" class="pezzo" data-p="file" data-lato="dx" style="--c:#7df0c1;--t:#002418"><span>Foto e file</span></button>
     <button type="button" class="pezzo" data-p="camera" data-lato="dx" style="--c:#ff9ad0;--t:#33001d"><span>Fotocamera</span></button>
     <button type="button" class="pezzo" data-p="trackpad" data-lato="dx" style="--c:#cbbcff;--t:#130046"><span>Trackpad</span></button>
@@ -22,7 +36,7 @@
   <div class="dt"><h2>Senza app va bene lo stesso.</h2><p>Su un iPhone o un tablet basta il browser: file, testo e trackpad funzionano senza installare niente. Prova qui sotto: un dito muove, un tocco apre e chiude le finestre.</p></div>
   <div class="prova">
     <div class="pad" id="pad"><span>Muovi qui</span></div>
-    <div class="mini" id="mini"><div class="fin f1"><b>Posta</b><i></i><i></i><i></i></div><div class="fin f2"><b>Musica</b><i></i><i></i></div><svg class="cur" viewBox="0 0 30 44"><path d="M2 2v32l8-7 6 14 7-3-6-13h11z" fill="#fff" stroke="#0b0f1c" stroke-width="2.500"/></svg><div class="blocco"><b>PC bloccato</b></div></div>
+    <div class="mini" id="mini"><div class="fin f1"><b>Posta</b><i></i><i></i><i></i></div><div class="fin f2"><b>Musica</b><i></i><i></i></div><svg class="cur" viewBox="0 0 30 44"><path d="M2 2v32l8-7 6 14 7-3-6-13h11z" fill="#fff" stroke="#1c1c1e" stroke-width="2.500"/></svg><div class="blocco"><b>PC bloccato</b></div></div>
     <button type="button" class="btn" id="blocca">Blocca il PC</button>
   </div>
 </section>
