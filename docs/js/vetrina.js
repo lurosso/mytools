@@ -234,7 +234,8 @@ const esploso = {
       });
     });
     if (this.misuraEt || this.W !== W) { this.misuraEt = false; this.W = W; const r = palco.getBoundingClientRect(); this.pos = [...this.et.children].map(e => { const q = e.getBoundingClientRect(); return [q.left - r.left - 12, q.top - r.top + 15]; }); }
-    this.viva = moto; const vis = limita((ap - .55) * 3) * (1 - tratto(.06, .3, Math.abs(p - i))); this.et.style.opacity = vis.toFixed(2); this.linee.style.opacity = vis.toFixed(2);
+    this.viva = moto; const vis = veri[i].spenta ? 0 : limita((ap - .55) * 3) * (1 - tratto(.06, .3, Math.abs(p - i))); // finché la schermata non è arrivata non c'è un bordo da cui far partire le linee
+    this.et.style.opacity = vis.toFixed(2); this.linee.style.opacity = vis.toFixed(2);
     if (!m && vis > .01) veri[i].strati.forEach((t, k) => { const [ex, ey] = this.pos[k] || [0, 0], g = this.linee.children; g[k * 2]?.setAttribute('d', `M${t.px.toFixed(1)} ${t.py.toFixed(1)}L${(ex - 46).toFixed(1)} ${ey.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`); g[k * 2 + 1]?.setAttribute('cx', t.px.toFixed(1)); g[k * 2 + 1]?.setAttribute('cy', t.py.toFixed(1)); });
   },
 };
