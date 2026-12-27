@@ -58,6 +58,12 @@ Tutto passa da un ciclo solo, in `src/js/nucleo.js`, e ogni pagina segue le stes
 - su quello che si muove, o sotto, niente sfumature grandi e fili fatti con `box-shadow`: in Firefox si rifanno a ogni fotogramma. Al loro posto un'immagine, una tela dipinta una volta o un `outline`;
 - numeri e ore si scrivono con `numero()` e `orario()`: la prima chiamata a `toLocaleString` ferma la pagina.
 
+### Le animazioni sono uguali per tutti
+
+Il sito non segue `prefers-reduced-motion`: in Windows gli effetti di animazione si spengono spesso solo per avere un PC più scattante, e le pagine ferme sembravano rotte. Quindi niente regole legate a quella preferenza. Chi vuole davvero fermare tutto usa il pulsante nel piede: la scelta resta nel browser, `html` prende la classe `quieto` e in `nucleo.js` la costante `fermo` diventa vera, quindi ogni scena deve restare leggibile anche così.
+
+Con quell’impostazione il browser scorre a scatti, cento punti per tacca di rotella: le scene legate allo scorrimento usano `corsa()`, che diluisce il salto, e mai la posizione della pagina presa a mano.
+
 ## Licenze
 
 Il testo usa [Manrope](src/font/OFL-Manrope.txt), con licenza SIL Open Font License 1.1. I caratteri dei titoli sono originali. Prendilo è distribuito con licenza GPL-3.0: i sorgenti sono nella sua release.
