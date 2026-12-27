@@ -1,4 +1,4 @@
-import { $, $$, vetro, tela, ciclo, corsa, punta, limita, mix, Molla, fermo, dito, appena } from '../js/nucleo.js';
+import { $, $$, vetro, tela, ciclo, corsa, punta, finestra, limita, mix, Molla, fermo, dito, appena, numero } from '../js/nucleo.js';
 
 // ------------------------------------------------------------------ la pagina storta
 const banco = $('#banco'), piano = $('#piano'), gradi = $('#gradi'), stato = $('#stato'), h1 = $('h1');
@@ -27,13 +27,14 @@ void main(){
   c+=vec3(1.)*smoothstep(.05,.0,abs(ny-.72))*.55*smoothstep(l+.2,l-.3,abs(p.x)); c*=.62+.38*pow(giro,.5);
   c+=vec3(.78,.94,.29)*uF*.35; c=mix(c,vec3(.95),smoothstep(-.024,-.006,d)*.55); o=vec4(c*al,al);
 }`, { alfa: true, max: 1.5 });
-let f = 0;
+let f = 0, decimi = -1, grosso = 0;
 ciclo(banco, (t, dt) => {
-  ang.a = sens ?? (mosso && !dito ? limita((punta.x / innerWidth - .5) * 2, -1, 1) * 7 : -4.2 + Math.sin(t * .7) * (fermo ? 0 : 1.3));
+  ang.a = sens ?? (mosso && !dito ? limita((punta.x / finestra.w - .5) * 2, -1, 1) * 7 : -4.2 + Math.sin(t * .7) * (fermo ? 0 : 1.3));
   const a = ang.passo(dt); bolla.a = limita(-a / 7.5, -1, 1); const pv = bolla.v; bolla.passo(dt);
-  piano.style.setProperty('--a', `${a.toFixed(3)}deg`); const si = Math.abs(a) < .34;
-  gradi.textContent = `${Math.abs(a).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}°`;
-  h1.style.setProperty('--fw', Math.round(mix(900, 100, limita(Math.abs(a) / 5))));
+  piano.style.transform = `rotate(${a.toFixed(3)}deg)`; const si = Math.abs(a) < .34;
+  const n = Math.round(Math.abs(a) * 10); if (n !== decimi) { decimi = n; gradi.textContent = `${(n / 10).toFixed(1).replace('.', ',')}°`; }
+  // il titolo si reimpagina solo quando lo spessore è cambiato abbastanza da vedersi
+  const s = Math.round(mix(900, 100, limita(Math.abs(a) / 5)) / 8) * 8; if (s !== grosso) h1.style.fontWeight = grosso = s;
   if (si !== inPiano) { inPiano = si; banco.classList.toggle('bolla', si); stato.textContent = si ? 'In bolla. Adesso è dritta.' : dito ? 'Inclina il telefono per metterla in piano.' : 'Porta il puntatore al centro per metterla in piano.'; if (si) { f = 1; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(14); } }
   f *= Math.exp(-dt * 2.4); v?.disegna(t, { uX: bolla.x, uV: limita(pv * .35, -1, 1), uF: f });
 });
@@ -46,7 +47,7 @@ const riga = (x, a, b, c, d, w, k) => { x.beginPath(); x.moveTo(a, b); x.lineTo(
 const testo = (x, t, y, s, c = W) => { x.font = `700 ${s}px livella`; x.fillStyle = c; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 0, y); };
 const lancetta = (min, max, unita, val) => (x, R, t, k) => {
   const a0 = Math.PI * .78, a1 = Math.PI * 2.22, z = val(t), n = (z - min) / (max - min); for (let i = 0; i <= 40; i++) { const a = mix(a0, a1, i / 40), g = i % 5 ? .84 : .78; riga(x, Math.cos(a) * R * g, Math.sin(a) * R * g, Math.cos(a) * R * .9, Math.sin(a) * R * .9, i % 5 ? 2 : 4, i / 40 < n * k ? G : D); }
-  const a = mix(a0, a1, n * k); riga(x, -Math.cos(a) * R * .1, -Math.sin(a) * R * .1, Math.cos(a) * R * .7, Math.sin(a) * R * .7, R * .025, W); x.beginPath(); x.arc(0, 0, R * .05, 0, 7); x.fillStyle = G; x.fill(); testo(x, z.toLocaleString('it-IT', { maximumFractionDigits: z < 100 ? 1 : 0 }), R * .42, R * .2); testo(x, unita, R * .6, R * .095, G);
+  const a = mix(a0, a1, n * k); riga(x, -Math.cos(a) * R * .1, -Math.sin(a) * R * .1, Math.cos(a) * R * .7, Math.sin(a) * R * .7, R * .025, W); x.beginPath(); x.arc(0, 0, R * .05, 0, 7); x.fillStyle = G; x.fill(); testo(x, numero(z, { max: z < 100 ? 1 : 0 }), R * .42, R * .2); testo(x, unita, R * .6, R * .095, G);
 };
 const onda = (f1, f2) => (x, R, t, k) => { x.beginPath(); for (let i = -60; i <= 60; i++) { const u = i / 60, y = (Math.sin(u * f1 + t * 5) + Math.sin(u * f2 - t * 7.3) * .5) * R * .28 * k * (1 - u * u); x.lineTo(u * R * .86, y); } x.lineWidth = R * .022; x.strokeStyle = G; x.lineJoin = 'round'; x.stroke(); };
 const anello = (secondi, testoF) => (x, R, t, k) => { arco(x, R * .78, 0, 6.283, R * .03, D); arco(x, R * .78, -1.571, -1.571 + (t % secondi) / secondi * 6.283 * k, R * .05, G); testo(x, testoF(t), 0, R * .27); };
@@ -61,16 +62,16 @@ const S = [
   (x, R, t, k) => { const a = Math.sin(t * Math.PI * 1.6) * .55 * k; x.beginPath(); x.moveTo(-R * .42, R * .72); x.lineTo(-R * .2, -R * .7); x.lineTo(R * .2, -R * .7); x.lineTo(R * .42, R * .72); x.closePath(); x.lineWidth = 4; x.strokeStyle = D; x.stroke(); x.save(); x.translate(0, R * .52); x.rotate(a); riga(x, 0, 0, 0, -R * 1.18, 6, W); x.beginPath(); x.roundRect(-R * .1, -R * .86, R * .2, R * .17, 8); x.fillStyle = G; x.fill(); x.restore(); testo(x, '96', R * .64, R * .12, W); },
   (x, R, t, k) => { const g = x.createRadialGradient(0, R * .3, 0, 0, R * .3, R * 1.1); g.addColorStop(0, `rgba(244,255,200,${(.75 + Math.sin(t * 9) * .05) * k})`); g.addColorStop(1, 'rgba(200,240,74,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-R * .12, R * .42); x.lineTo(-R * .72, -R * .7); x.lineTo(R * .72, -R * .7); x.lineTo(R * .12, R * .42); x.fill(); x.beginPath(); x.roundRect(-R * .15, R * .4, R * .3, R * .42, 12); x.fillStyle = W; x.fill(); },
   lancetta(0, 1200, 'lux', t => 420 + Math.sin(t * .9) * 260), anello(60, t => `${due(t / 60 % 60)}:${due(t % 60)}`), anello(20, t => `0:${due(20 - t % 20)}`),
-  (x, R, t) => { testo(x, String(128 + Math.floor(t)), 0, R * .62, W); testo(x, 'tocca ovunque', R * .52, R * .1, G); }, (x, R, t) => { testo(x, (6240 + Math.floor(t * 1.9)).toLocaleString('it-IT'), 0, R * .38, W); testo(x, 'passi', R * .36, R * .12, G); for (let i = 0; i < 2; i++) { const s = Math.sin(t * 6 + i * Math.PI); x.beginPath(); x.ellipse((i - .5) * R * .26, -R * .5 - Math.max(0, s) * R * .1, R * .07, R * .13, 0, 0, 7); x.fillStyle = s > 0 ? G : D; x.fill(); } },
+  (x, R, t) => { testo(x, String(128 + Math.floor(t)), 0, R * .62, W); testo(x, 'tocca ovunque', R * .52, R * .1, G); }, (x, R, t) => { testo(x, numero(6240 + Math.floor(t * 1.9)), 0, R * .38, W); testo(x, 'passi', R * .36, R * .12, G); for (let i = 0; i < 2; i++) { const s = Math.sin(t * 6 + i * Math.PI); x.beginPath(); x.ellipse((i - .5) * R * .26, -R * .5 - Math.max(0, s) * R * .1, R * .07, R * .13, 0, 0, 7); x.fillStyle = s > 0 ? G : D; x.fill(); } },
   (x, R, t, k) => { for (let i = 0; i < 9; i++) { const h = (.3 + .6 * Math.abs(Math.sin(t * (.5 + i * .13) + i * 2))) * k; x.beginPath(); x.roundRect((i - 4.36) * R * .16, R * .5 - h * R, R * .11, h * R, 6); x.fillStyle = i === 8 ? G : W; x.fill(); } },
 ];
 ciclo(cas, t => {
-  const p = corsa(cas) * 19, i = Math.round(p); ul.style.setProperty('--g', `${p * 18}deg`); if (i !== cor) { voci[cor]?.classList.remove('si'); voci[i].classList.add('si'); cor = i; da = t; }
+  const p = corsa(cas) * 19, i = Math.round(p), g = `translateZ(-460px) rotateX(${(p * 18).toFixed(2)}deg)`; if (ul._t !== g) ul.style.transform = ul._t = g; if (i !== cor) { voci[cor]?.classList.remove('si'); voci[i].classList.add('si'); cor = i; da = t; }
   const { x, w, h } = q, R = Math.min(w, h) / 2, k = fermo ? 1 : 1 - Math.pow(1 - limita((t - da) / .5), 3); x.clearRect(0, 0, w, h); x.save(); x.translate(w / 2, h / 2); x.scale(.86 + .14 * k, .86 + .14 * k); x.globalAlpha = k; S[i](x, R * .96, fermo ? 2 : t, k); x.restore();
 });
 
 // ------------------------------------------------------------------ il peso della pagina, misurato davvero
 appena($('#peso'), () => {
   const n = performance.getEntriesByType('navigation')[0], tot = performance.getEntriesByType('resource').reduce((s, e) => s + (e.encodedBodySize || 0), n?.encodedBodySize || 0) / 1024;
-  if (tot > 90) { $('#pagina-kb').textContent = `${Math.round(tot).toLocaleString('it-IT')} KB`; $('#b-app').style.setProperty('--s', 81 / tot); $('#b-pag').style.setProperty('--s', 1); } else $('.barre').hidden = true;
+  if (tot > 90) { $('#pagina-kb').textContent = `${numero(Math.round(tot))} KB`; $('#b-app').style.setProperty('--s', 81 / tot); $('#b-pag').style.setProperty('--s', 1); } else $('.barre').hidden = true;
 }, '-25%');

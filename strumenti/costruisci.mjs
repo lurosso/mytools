@@ -1,7 +1,7 @@
 // Costruisce il sito in docs/, la cartella che GitHub Pages pubblica. Nessuna dipendenza.
 //   node strumenti/costruisci.mjs
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, sistemi, quante } from '../src/dati/app.mjs';
@@ -30,7 +30,7 @@ for (const a of app) { const t = temi.filter(x => x.prime.includes(a.slug)); if 
 const disegno = d => `<svg viewBox="0 0 64 48" aria-hidden="true">${d}</svg>`, quante_ = n => `${n} app`;
 const casella = () => `<div class="cr-campo">${segni.cerca}<button type="button" class="cr-gett" hidden aria-label="Togli l’argomento"><span></span>${segni.chiudi}</button><div class="cr-scritta"><input type="search" aria-label="Cerca un’app" placeholder="Cerca un’app" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><p class="cr-giro" aria-hidden="true">Cerca <span>${esempi[0]}</span></p></div><button type="button" class="cr-vuota" hidden aria-label="Cancella la ricerca">${segni.chiudi}</button></div>`;
 const tessere = () => `<div class="cr-temi" role="group" aria-label="Argomenti">${temi.map(t => `<button type="button" class="cr-tema" data-t="${t.id}" aria-pressed="false" style="--t:${t.t};--ti:${t.ti}">${disegno(t.disegno)}<b>${t.nome}</b><small>${t.app.length}</small></button>`).join('')}</div>`;
-const gruppi = riga => temi.map(t => `<section class="cr-gruppo" data-tema="${t.id}" style="--t:${t.t};--ti:${t.ti}"><div class="cr-capo"><div class="cr-carta">${disegno(t.disegno)}<h3>${t.nome}</h3><p>${quante_(t.prime.length)}</p></div></div><ul>${t.prime.map(s => riga(app.find(a => a.slug === s))).join('')}</ul></section>`).join('\n')
+const gruppi = riga => temi.map(t => `<section class="cr-gruppo" data-tema="${t.id}" style="--t:${t.t};--ti:${t.ti};--n:${t.prime.length}"><div class="cr-capo"><div class="cr-carta">${disegno(t.disegno)}<h3>${t.nome}</h3><p>${quante_(t.prime.length)}</p></div></div><ul>${t.prime.map(s => riga(app.find(a => a.slug === s))).join('')}</ul></section>`).join('\n')
   + `\n<section class="cr-gruppo cr-esiti" hidden><div class="cr-capo"><div class="cr-carta">${disegno(lente)}<h3>Risultati</h3><p></p><button type="button" data-azzera>Torna a tutte</button></div></div><ul></ul></section>
 <div class="cr-nulla" hidden><b></b><p>Prova con una parola sola, oppure scegli un argomento qui sopra.</p><button type="button" class="btn" data-azzera>Mostra tutte le app</button></div>`;
 
@@ -89,6 +89,12 @@ const prossima = (a, base) => { const n = app[(app.indexOf(a) + 1) % app.length]
 const piede = base => `<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
 <nav aria-label="Piede"><a href="${base}">Galleria</a><a href="${base}#catalogo">Catalogo</a><a href="${base}segnala/">Segnala un problema</a><a href="https://github.com/lurosso/mytools">Codice del sito</a></nav></div></footer>`;
 
+/** I moduli che servono a una pagina, anche quelli importati da altri: dichiarati subito, il browser li scarica insieme e non uno dopo l'altro. */
+function moduli(...partenze) {
+  const visti = new Set(), guarda = f => { if (visti.has(f) || !existsSync(join(src, f))) return; visti.add(f); for (const [, a, b] of readFileSync(join(src, f), 'utf8').matchAll(/^import (?:[^'\n]*? from )?(?:'([^']+)'|"([^"]+)")/gm)) guarda(join(dirname(f), a || b).replace(/\\/g, '/').replace(/^pagine\/js\//, 'js/')); };
+  partenze.forEach(guarda); return [...visti].filter(f => !partenze.includes(f)).map(f => f.replace(/^pagine\//, ''));
+}
+
 function pagina({ slug = '', cartella, titolo, descr, corpo, base, tema, og, testata = '', dati = '', dopo = '' }) {
   return `<!doctype html>
 <html lang="it" data-app="${slug}" data-base="${base}">
@@ -97,13 +103,14 @@ function pagina({ slug = '', cartella, titolo, descr, corpo, base, tema, og, tes
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${e(titolo)}</title>
 <meta name="description" content="${e(descr)}">
-<meta name="theme-color" content="${tema}"><script>document.documentElement.classList.add('js')</script>
+<meta name="theme-color" content="${tema}"><script>document.documentElement.classList.add('js');/* se il browser salta la transizione tra pagine non è un errore: si passa e basta. Qui e non in un modulo, che arriverebbe tardi */for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p?.catch(()=>{})})</script>
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="MyTools">
 <meta property="og:title" content="${e(titolo)}"><meta property="og:description" content="${e(descr)}">
 <meta property="og:url" content="${SITO}${slug ? slug + '/' : ''}"><meta property="og:image" content="${SITO}${og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}img/icone/${existsSync(join(src, 'og', slug + '.jpg')) && slug !== 'mytools' ? slug : 'mytools'}.svg" type="image/svg+xml">
-<link rel="preload" href="${base}font/${slug && caratteri.includes(slug) ? slug : 'mytools'}.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="${base}font/${slug && caratteri.includes(slug) ? slug : 'mytools'}.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="${base}font/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}css/caratteri.css"><link rel="stylesheet" href="${base}css/base.css"><link rel="stylesheet" href="${base}css/cerca.css"><link rel="stylesheet" href="${base}css/segnala.css"><link rel="stylesheet" href="${base}${cartella}/stile.css">${vetrine[slug] ? `<link rel="stylesheet" href="${base}css/vetrina.css">` : ''}
+${moduli('js/comune.js', 'js/segnala.js', `pagine/${cartella}/pagina.js`).map(f => `<link rel="modulepreload" href="${base}${f}">`).join('')}
 <script type="module" src="${base}js/comune.js"></script><script type="module" src="${base}js/segnala.js"></script>${existsSync(join(src, 'pagine', cartella, 'pagina.js')) ? `<script type="module" src="${base}${cartella}/pagina.js"></script>` : ''}
 </head>
 <body>

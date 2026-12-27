@@ -8,6 +8,9 @@
   --tenue: color-mix(in oklab, var(--ink) 72%, var(--fondo));
   --rag: 20px; --lato: clamp(18px, 4.2vw, 68px);
   --esci: cubic-bezier(.23, 1, .32, 1); --vai: cubic-bezier(.77, 0, .175, 1);
+  /* La stessa curva di --esci, ma a sedici gradini: serve allo spessore delle lettere. Ogni spessore è un carattere da preparare: se tutti passano
+     per gli stessi, il browser li prepara una volta sola invece che a ogni fotogramma. */
+  --gradini: linear(0 0.0% 0.7%, 0.0625 0.7% 2.2%, 0.125 2.2% 3.7%, 0.1875 3.7% 5.2%, 0.25 5.2% 6.8%, 0.3125 6.8% 8.5%, 0.375 8.5% 10.2%, 0.4375 10.2% 12.1%, 0.5 12.1% 14.1%, 0.5625 14.1% 16.3%, 0.625 16.3% 18.9%, 0.6875 18.9% 21.8%, 0.75 21.8% 25.4%, 0.8125 25.4% 30.1%, 0.875 30.1% 37.0%, 0.9375 37.0% 51.0%, 1 51.0% 100.0%);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--fondo); -webkit-text-size-adjust: 100%; scrollbar-color: var(--riga) transparent; }
@@ -31,8 +34,13 @@ img { max-width: 100%; }
 .salta { position: fixed; left: 12px; top: -80px; z-index: 99; padding: 12px 18px; background: var(--ink); color: var(--fondo); border-radius: 10px; }
 .salta:focus { top: 12px; }
 .parola { display: inline-block; white-space: nowrap; }
-.lettera { display: inline-block; will-change: transform; }
+.lettera { display: inline-block; }
 .cifre { font-variant-numeric: tabular-nums; }
+
+/* Quello che sta in fondo si impagina dopo: comune.js lo accende a pezzi nei momenti liberi, prima che qualcuno ci arrivi */
+.js .scarica { content-visibility: auto; contain-intrinsic-size: 0 auto 1000px; } .js .scarica > * { content-visibility: auto; contain-intrinsic-size: 0 auto 420px; } .js .scarica > h2 { contain-intrinsic-size: 0 auto 90px; }
+.js .prossima { content-visibility: auto; contain-intrinsic-size: 0 auto 260px; }
+.js .piede { content-visibility: auto; contain-intrinsic-size: 0 auto 430px; }
 
 /* Pulsanti */
 .btn {
@@ -119,7 +127,7 @@ img { max-width: 100%; }
 /* Prossima app: il manifesto si apre nella sua pagina */
 .prossima { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(18px, 4vw, 60px); padding: clamp(24px, 4vw, 54px) var(--lato); background: var(--pc); color: var(--pi); text-decoration: none; overflow: hidden; }
 .prossima img { width: clamp(104px, 17vw, 250px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; transition: transform .7s var(--esci); }
-.prossima b { display: block; font: 100 clamp(40px, 9vw, 150px)/.95 var(--pf); transition: font-weight .6s var(--esci); }
+.prossima b { display: block; font: 100 clamp(40px, 9vw, 150px)/.95 var(--pf); transition: font-weight .6s var(--gradini); }
 .prossima span span { display: block; margin-top: 12px; max-width: 34ch; }
 @media (hover: hover) and (pointer: fine) { .prossima:hover b { font-weight: 900; } .prossima:hover img { transform: rotate(-3deg) scale(1.05); } }
 .prossima:focus-visible { outline-offset: -6px; }

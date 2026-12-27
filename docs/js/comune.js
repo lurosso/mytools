@@ -1,6 +1,11 @@
 // Parti presenti in ogni pagina: elenco delle app, primo avvio dopo lo scaricamento, passaggio alla pagina successiva.
-import { $, $$, tela, ciclo, fermo, dito, appena } from './nucleo.js';
+import { $, $$, tela, ciclo, fermo, dito, appena, poi } from './nucleo.js';
 import { Coleottero } from './coleottero.js';
+
+// il catalogo e il fondo della pagina si impaginano uno alla volta, quando il browser è libero
+const accendi = e => poi(() => { e.style.contentVisibility = 'visible'; });
+for (const g of $$('.catalogo .cr-gruppo')) { accendi(g); $$('li', g).forEach(accendi); }
+$$('.scarica, .scarica > *, .prossima, .piede').forEach(accendi);
 
 // ricerca: si apre dalla testata o con il tasto /; il motore si carica la prima volta che serve
 const el = $('#elenco'); let ricerca = null;
@@ -25,20 +30,18 @@ $$('a[data-file]').forEach(a => a.addEventListener('click', () => {
 
 // il manifesto cliccato diventa l'apertura della pagina successiva
 document.addEventListener('click', e => { const m = e.target.closest('a[data-app]')?.querySelector('[data-manifesto]'); if (m && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const h = $('.apertura'); if (h) h.style.viewTransitionName = 'none'; m.style.viewTransitionName = 'manifesto'; } });
-// se il browser salta la transizione tra pagine non è un errore: si passa e basta
-for (const n of ['pageswap', 'pagereveal']) addEventListener(n, e => { const v = e.viewTransition; if (v) { v.ready.catch(() => {}); v.finished.catch(() => {}); } });
 addEventListener('pageshow', e => { if (e.persisted) $$('[data-manifesto]').forEach(m => { m.style.viewTransitionName = ''; }); });
 
 // la vetrina con le schermate si prepara poco prima di arrivarci; fuori dalla vista le sue luci si fermano
 const ve = $('#vetrina');
-if (ve) { appena(ve, () => import('./vetrina.js').then(m => m.vetrina(ve)), '60%'); new IntersectionObserver(v => ve.classList.toggle('gira', v[0].isIntersecting)).observe(ve); }
+if (ve) { poi(() => import('./vetrina.js')); appena(ve, () => import('./vetrina.js').then(m => m.vetrina(ve)), '140%'); new IntersectionObserver(v => ve.classList.toggle('gira', v[0].isIntersecting)).observe(ve); }
 
 // un coleottero passeggia sul bordo del riquadro "Qualcosa non funziona?"
 const c = $('.aiuto .insetto');
 if (c) {
-  const q = c.parentElement, t = tela(c), b = new Coleottero({ s: .82, a: 0 }); let x = 30, v = 1, sosta = 1;
+  const q = c.parentElement, t = tela(c), b = new Coleottero({ s: .82, a: 0 }); let x = 30, v = 1, sosta = 1, w = 300; new ResizeObserver(() => { w = q.clientWidth - 60; }).observe(q);
   ciclo(q, (_, dt) => {
-    const w = q.clientWidth - 60; if (!fermo) { if (sosta > 0) sosta -= dt; else { x += v * 46 * dt; if (x > w || x < 0) { v *= -1; sosta = .8; } else if (Math.random() < dt * .25) sosta = .6 + Math.random() * 1.6; } }
+    if (!fermo) { if (sosta > 0) sosta -= dt; else { x += v * 46 * dt; if (x > w || x < 0) { v *= -1; sosta = .8; } else if (Math.random() < dt * .25) sosta = .6 + Math.random() * 1.6; } }
     b.a += (((v > 0 ? 0 : Math.PI) - b.a + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 6);
     c.style.transform = `translateX(${x}px)`; t.x.clearRect(0, 0, t.w, t.h); t.x.save(); t.x.translate(30 - x, 0); b.x = x; b.y = 31; b.vel = sosta > 0 ? 0 : 46; b.t += dt; b.muoviZampe(fermo ? 0 : dt, false); b.disegna(t.x); t.x.restore();
   });

@@ -1,10 +1,11 @@
 :root { --fondo: #e9f2fb; --ink: #0b2a5b; --acc: #e23a3a; --voce: "easytransfer"; --rag: 10px; --strisce: repeating-linear-gradient(-52deg, #e23a3a 0 16px, #fff 16px 32px, #1f56d8 32px 48px, #fff 48px 64px); }
 .volo { height: 100svh; min-height: 620px; overflow: hidden; background: linear-gradient(160deg, #cfe4f9, #f3f8fd 60%, #dfecf9); }
-.volo::after { content: ""; position: absolute; inset: auto 0 0; height: 14px; background: var(--strisce); animation: scorre 2.600s linear infinite; }
-@keyframes scorre { to { background-position: 81.200px 0; } }
+.volo::after { content: ""; position: absolute; inset: auto 0 0 -81.2px; height: 14px; background: var(--strisce); animation: scorre 2.600s linear infinite; } /* scorre tutta la striscia, non il suo disegno: così non si ridipinge niente */
+@keyframes scorre { to { transform: translateX(81.2px); } }
 .rotta { position: absolute; inset: 0; }
-.busta { position: absolute; left: 0; top: 0; width: 250px; height: 164px; padding: 11px; border-radius: 7px; background: var(--strisce); will-change: transform; box-shadow: 0 26px 40px -20px rgba(11, 42, 91, .5); }
-.busta canvas { position: absolute; left: -10%; top: -15.8%; width: 120%; height: 131.6%; opacity: var(--f, 0); pointer-events: none; } .busta.via { background: none; box-shadow: none; } .busta.via > div { visibility: hidden; }
+.busta { position: absolute; left: 0; top: 0; width: 250px; height: 164px; padding: 11px; will-change: transform; }
+.busta::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: var(--strisce); } .busta .om { z-index: -2; left: -25.6%; top: -23.2%; width: 152%; height: 178%; }
+.busta canvas { position: absolute; pointer-events: none; } .busta canvas:not(.om) { left: -10%; top: -15.8%; width: 120%; height: 131.6%; opacity: 0; } .busta.via::before, .busta.via .om, .busta.via > div { visibility: hidden; }
 .busta > div { position: relative; height: 100%; background: #fdfefe; padding: 16px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; border-radius: 2px; }
 .busta b { font: 900 21px/1.1 var(--voce); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .busta small { font-weight: 650; color: #3d5a86; }
 .busta .fr { position: absolute; right: 10px; top: 10px; width: 46px; height: 54px; display: grid; place-items: center; font: 900 15px/1 var(--voce); color: #fff; background: var(--c); outline: 3px dotted #fdfefe; outline-offset: -2px; }

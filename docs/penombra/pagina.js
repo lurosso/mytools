@@ -1,6 +1,6 @@
-import { $, $$, vetro, tela, ciclo, corsa, punta, limita, mix, tratto, dolce, Molla, fermo } from '../js/nucleo.js';
+import { $, $$, vetro, tela, ciclo, corsa, punta, finestra, limita, mix, tratto, dolce, Molla, fermo } from '../js/nucleo.js';
 
-const r = document.documentElement, velo = $('.velo'), cursore = $('#buio'), fase = $('#fase'), h1 = $('h1'), cielo = $('#cielo');
+const velo = $('.velo'), cursore = $('#buio'), fase = $('#fase'), h1 = $('h1'), cielo = $('#cielo');
 const v = vetro($('#luna'), `
 uniform float uB; uniform vec2 uM;
 void main(){
@@ -35,17 +35,22 @@ addEventListener('pointermove', e => { if (da) metti(Math.round(limita(da.b + (e
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { da = null; });
 
 // il velo vale per tutta la pagina, testata compresa: il massimo è 80%, come nell'app
-const applica = dt => { const x = limita(b.passo(dt)); velo.style.opacity = (x * x * .8).toFixed(3); const n = nomi.find(([m]) => x * 100 < m)[1]; if (n !== ultimo) fase.textContent = ultimo = n; r.style.setProperty('--sx', `${mix(100, 0, x)}%`); h1.style.setProperty('--fw', Math.round(mix(900, 100, x))); return x; };
+let scritto = -1;
+const applica = dt => {
+  const x = Math.round(limita(b.passo(dt)) * 1000) / 1000; if (x === scritto) return; scritto = x; velo.style.opacity = (x * x * .8).toFixed(3); velo.style.visibility = x < .012 ? 'hidden' : 'visible';
+  const n = nomi.find(([m]) => x * 100 < m)[1]; if (n !== ultimo) fase.textContent = ultimo = n; cursore.style.setProperty('--sx', `${mix(100, 0, x).toFixed(1)}%`); h1.style.fontWeight = Math.round(mix(900, 100, x) / 8) * 8;
+};
 ciclo(document.body, (_, dt) => applica(dt));
-ciclo(cielo, t => v?.disegna(t, { uB: limita(b.x), uM: [punta.sx / innerWidth * 2 - 1, 0] }));
+ciclo(cielo, t => { if (!v) return; v.calma = Math.abs(b.v) < .004 && Math.abs(punta.vx) < 4; v.disegna(t, { uB: limita(b.x), uM: [punta.sx / finestra.w * 2 - 1, 0] }); });
 
 // strati
-const st = $('#strati'), pila = $('.pila'), art = $$('.didas article');
+const st = $('#strati'), pila = $('.pila'), art = $$('.didas article'), s1 = $('.s1', pila), s2 = $('.s2', pila);
+const scrivi = (e, t, o) => { if (e._t !== t) e.style.transform = e._t = t; if (o !== undefined && e._o !== o) { e._o = o; e.style.opacity = o; } };
 ciclo(st, () => {
-  const p = corsa(st), a = dolce(tratto(.24, .46, p)), c = dolce(tratto(.56, .78, p)), f = dolce(tratto(.86, 1, p)), S = pila.style;
-  S.setProperty('--rx', `${mix(54, 0, f)}deg`); S.setProperty('--rz', `${mix(-36, 0, f) + (fermo ? 0 : (punta.sx / innerWidth - .5) * 8 * (1 - f))}deg`);
-  S.setProperty('--z1', `${mix(mix(420, 90, a), 1, f)}px`); S.setProperty('--o1', a); S.setProperty('--z2', `${mix(mix(560, 180, c), 2, f)}px`); S.setProperty('--o2', c);
-  art.forEach((x, i) => { const o = tratto(i ? .3 * i - .06 : -1, i ? .3 * i + .06 : 0, p) * (i === 2 ? 1 : 1 - tratto(.3 * i + .2, .3 * i + .27, p)); x.style.setProperty('--o', o); x.style.setProperty('--y', `${(1 - o) * 26}px`); });
+  const p = corsa(st), a = dolce(tratto(.24, .46, p)), c = dolce(tratto(.56, .78, p)), f = dolce(tratto(.86, 1, p));
+  scrivi(pila, `rotateX(${mix(54, 0, f).toFixed(2)}deg) rotateZ(${(mix(-36, 0, f) + (fermo ? 0 : (punta.sx / finestra.w - .5) * 8 * (1 - f))).toFixed(2)}deg)`);
+  scrivi(s1, `translateZ(${mix(mix(420, 90, a), 1, f).toFixed(1)}px)`, a.toFixed(3)); scrivi(s2, `translateZ(${mix(mix(560, 180, c), 2, f).toFixed(1)}px)`, c.toFixed(3));
+  art.forEach((x, i) => { const o = tratto(i ? .3 * i - .06 : -1, i ? .3 * i + .06 : 0, p) * (i === 2 ? 1 : 1 - tratto(.3 * i + .2, .3 * i + .27, p)); scrivi(x, `translateY(${((1 - o) * 26).toFixed(1)}px)`, o.toFixed(3)); });
 });
 
 // le quattro lune

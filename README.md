@@ -14,7 +14,7 @@ src/dati/argomenti.mjs   gli argomenti e le parole con cui si trova ogni app
 src/dati/vetrine.mjs     le vetrine: scena, colori, schermate e didascalie di ogni app
 src/vetrine/             le schermate, una cartella per app
 src/pagine/<app>/        la pagina di ogni app (html, css, js)
-src/js/nucleo.js         ciclo di animazione, puntatore, tele 2D e WebGL
+src/js/nucleo.js         ciclo di animazione, puntatore, tele 2D e WebGL, qualità adattiva
 src/js/galleria.js       la galleria della home e le sue sei disposizioni
 src/js/manifesti.js      i manifesti, disegnati da codice
 strumenti/carattere.py   genera i caratteri (serve fontTools)
@@ -45,6 +45,17 @@ Ogni pagina ha una vetrina prima della sezione da scaricare. `src/js/vetrina.js`
 2. In `vetrine.mjs` aggiungi `['bolla', 'Titolo', 'Una frase.']` alla lista `q` dell'app.
 
 Usa solo dati inventati: niente nomi, indirizzi o messaggi veri. Gli effetti vanno provati anche in Firefox, dove costano caro le ombre sfocate, le sfumature e le maschere su elementi che si muovono.
+
+### Restare fluidi anche sui dispositivi vecchi
+
+Tutto passa da un ciclo solo, in `src/js/nucleo.js`, e ogni pagina segue le stesse regole:
+
+- le misure si leggono con `rett()`, `finestra` e `misure()`, mai dopo aver scritto uno stile nello stesso fotogramma;
+- quello che non cambia si dipinge una volta (figurine, ombre, sfondi) e poi si sposta; quando è tutto fermo non si ridisegna niente;
+- gli shader si compilano senza fermare la pagina, e se la scheda grafica non regge le scene si disegnano con meno punti;
+- i lavori pesanti e il primo fotogramma delle sezioni più in basso aspettano un momento libero (`poi()`);
+- lo spessore delle lettere si anima a gradini (`--gradini`): ogni spessore diverso è un carattere da preparare;
+- numeri e ore si scrivono con `numero()` e `orario()`: la prima chiamata a `toLocaleString` ferma la pagina.
 
 ## Licenze
 

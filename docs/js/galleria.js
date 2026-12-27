@@ -80,7 +80,7 @@ precision highp float; flat in int vI; in vec2 vT; in float vA; in float vL; in 
 export async function galleria(c, immagini, fondo) {
   const g = c.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
   if (!g) return null;
-  const N = immagini.length, disegno = programma(g, VS, FS), scelta = programma(g, VS, FP);
+  const N = immagini.length, disegno = programma(g, VS, FS); let scelta = null;
   const nx = 28, ny = 14, v = [], ind = [];
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v.push(i / nx, j / ny);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; ind.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
@@ -95,17 +95,17 @@ export async function galleria(c, immagini, fondo) {
   g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR);
   g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
   const an = g.getExtension('EXT_texture_filter_anisotropic'); if (an) g.texParameterf(g.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
-  const appoggio = document.createElement('canvas'); appoggio.width = TW; appoggio.height = TH; const ax = appoggio.getContext('2d');
+  // i manifesti si decodificano e si riducono fuori dal filo principale; alla scheda grafica ne passano due per fotogramma, così niente si ferma
+  let coda = Promise.resolve(), giro = 0; const metti = (i, src) => { g.bindTexture(g.TEXTURE_2D_ARRAY, tx); g.texSubImage3D(g.TEXTURE_2D_ARRAY, 0, 0, 0, i, TW, TH, 1, g.RGBA, g.UNSIGNED_BYTE, src); };
+  const aMano = async (src, colore) => { // per i browser che non sanno ridurre le immagini da soli
+    const a = document.createElement('canvas'), x = a.getContext('2d'); a.width = TW; a.height = TH; x.fillStyle = colore; x.fillRect(0, 0, TW, TH);
+    try { const im = new Image(); im.src = src; await im.decode(); x.drawImage(im, 0, 0, TW, TH); } catch { /* resta il colore dell'app */ } return a;
+  };
   await Promise.all(immagini.map(async ({ src, colore }, i) => {
-    ax.fillStyle = colore; ax.fillRect(0, 0, TW, TH);
-    g.bindTexture(g.TEXTURE_2D_ARRAY, tx); g.texSubImage3D(g.TEXTURE_2D_ARRAY, 0, 0, 0, i, TW, TH, 1, g.RGBA, g.UNSIGNED_BYTE, appoggio);
-    try {
-      const im = new Image(); im.src = src; await im.decode();
-      ax.drawImage(im, 0, 0, TW, TH); g.bindTexture(g.TEXTURE_2D_ARRAY, tx);
-      g.texSubImage3D(g.TEXTURE_2D_ARRAY, 0, 0, 0, i, TW, TH, 1, g.RGBA, g.UNSIGNED_BYTE, appoggio);
-    } catch { /* resta il colore dell'app */ }
+    let b = null; try { b = await createImageBitmap(await (await fetch(src)).blob(), { resizeWidth: TW, resizeHeight: TH, resizeQuality: 'high' }); if (b.width !== TW || b.height !== TH) b = null; } catch { /* a mano */ }
+    b ??= await aMano(src, colore); await (coda = coda.then(() => { metti(i, b); b.close?.(); if (++giro % 2 === 0) return new Promise(r => requestAnimationFrame(r)); }));
   }));
-  g.generateMipmap(g.TEXTURE_2D_ARRAY);
+  g.generateMipmap(g.TEXTURE_2D_ARRAY); while (!disegno.prova()) await new Promise(r => requestAnimationFrame(r));
 
   const fb = g.createFramebuffer(), ft = g.createTexture(), fz = g.createRenderbuffer(); let fw = 0, fh = 0;
   const mis = () => {
@@ -124,19 +124,32 @@ export async function galleria(c, immagini, fondo) {
     imposta(g, pr.u, { uTex: 0, uN: N, uAsp: c.width / c.height, uFondo: fondo, ...valori });
     g.enable(g.DEPTH_TEST); g.drawElementsInstanced(g.TRIANGLES, ind.length, g.UNSIGNED_SHORT, 0, N);
   };
+  const pbo = g.createBuffer(); let attesa = null;
+  /** Disegna in piccolo, e solo nel punto che serve, una card per colore: il colore letto lì dice quale card c'è. */
+  const segna = (px, py) => {
+    scelta ??= programma(g, VS, FP); if (!scelta.prova() || !fw) return null;
+    const r = c.getBoundingClientRect(), x = Math.floor((px - r.left) / r.width * fw), y = Math.floor((1 - (py - r.top) / r.height) * fh); if (x < 0 || y < 0 || x >= fw || y >= fh) return null;
+    g.bindFramebuffer(g.FRAMEBUFFER, fb); g.viewport(0, 0, fw, fh); g.enable(g.SCISSOR_TEST); g.scissor(x, y, 1, 1); g.disable(g.BLEND); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); stendi(scelta, ultimi); return [x, y];
+  };
+  const finito = () => { g.disable(g.SCISSOR_TEST); g.bindFramebuffer(g.FRAMEBUFFER, null); };
+  const risposta = () => {
+    if (!attesa) return; const k = g.clientWaitSync(attesa.s, 0, 0); if (k === g.TIMEOUT_EXPIRED) return; const a = attesa, p = new Uint8Array(4); attesa = null; g.deleteSync(a.s);
+    if (k !== g.WAIT_FAILED) { g.bindBuffer(g.PIXEL_PACK_BUFFER, pbo); g.getBufferSubData(g.PIXEL_PACK_BUFFER, 0, p); g.bindBuffer(g.PIXEL_PACK_BUFFER, null); a.fatto(p[0] - 1); }
+  };
+  scelta = programma(g, VS, FP);
   return {
     N,
     disegna(valori) {
-      ultimi = valori; g.viewport(0, 0, c.width, c.height); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+      risposta(); ultimi = valori; g.viewport(0, 0, c.width, c.height); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
       g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); stendi(disegno, valori);
     },
-    /** Indice della card sotto il punto (coordinate della finestra), oppure -1. */
-    sotto(px, py) {
-      const r = c.getBoundingClientRect(), x = Math.floor((px - r.left) / r.width * fw), y = Math.floor((1 - (py - r.top) / r.height) * fh);
-      if (x < 0 || y < 0 || x >= fw || y >= fh) return -1;
-      g.bindFramebuffer(g.FRAMEBUFFER, fb); g.viewport(0, 0, fw, fh); g.disable(g.BLEND); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      stendi(scelta, ultimi); const p = new Uint8Array(4); g.readPixels(x, y, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); g.bindFramebuffer(g.FRAMEBUFFER, null);
-      return p[0] - 1;
+    /** Indice della card sotto il punto (coordinate della finestra), oppure -1. Aspetta la risposta della scheda grafica: solo per i tocchi. */
+    sotto(px, py) { const q = segna(px, py); if (!q) return -1; const p = new Uint8Array(4); g.readPixels(q[0], q[1], 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); finito(); return p[0] - 1; },
+    /** Lo stesso, senza aspettare: la risposta arriva a "fatto" qualche fotogramma dopo. Serve mentre il puntatore si muove. */
+    chiedi(px, py, fatto) {
+      if (attesa) return; const q = segna(px, py); if (!q) { fatto(-1); return; }
+      g.bindBuffer(g.PIXEL_PACK_BUFFER, pbo); g.bufferData(g.PIXEL_PACK_BUFFER, 4, g.STREAM_READ); g.readPixels(q[0], q[1], 1, 1, g.RGBA, g.UNSIGNED_BYTE, 0); g.bindBuffer(g.PIXEL_PACK_BUFFER, null); finito();
+      attesa = { fatto, s: g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0) }; g.flush();
     },
   };
 }

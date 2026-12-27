@@ -56,7 +56,7 @@
 .barra-din::before { content: ""; position: absolute; z-index: -1; inset: calc(50% - 21px) 0; background: linear-gradient(#aebcc0, #edf3f4 24%, #c2ced1 70%, #8d9ca0); }
 .mt { position: relative; height: clamp(240px, 25vw, 330px); display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 12px; padding: 18px 0 22px; background: linear-gradient(90deg, #cdd8db, #fafcfc 14%, #f1f5f6 78%, #c3cfd2); color: var(--ink); border-right: 1px solid #a9b8bc; transition: background-color .2s; }
 .mt:first-child { border-radius: 8px 0 0 8px; } .mt:last-child { border-radius: 0 8px 8px 0; border: 0; }
-.mt b { writing-mode: vertical-rl; rotate: 180deg; font: 300 clamp(18px, 1.7vw, 26px)/1 var(--voce); white-space: nowrap; transition: font-weight .35s var(--esci); align-self: center; }
+.mt b { writing-mode: vertical-rl; rotate: 180deg; font: 300 clamp(18px, 1.7vw, 26px)/1 var(--voce); white-space: nowrap; transition: font-weight .35s var(--gradini); align-self: center; }
 .mt::after { content: ""; position: absolute; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #9fb0b4; transition: background-color .15s, box-shadow .15s; }
 .mt i { position: relative; width: 46%; max-width: 40px; height: 82px; border-radius: 6px; background: #17282c; box-shadow: inset 0 3px 7px #000; }
 .mt i::before { content: ""; position: absolute; inset: auto 3px 4px; height: 38px; border-radius: 5px; background: linear-gradient(#3a4c51, #0c1619 84%); box-shadow: 0 -7px 8px -4px rgba(0, 0, 0, .7), inset 0 2px 0 #62767b; transition: transform .13s cubic-bezier(.3, 1.7, .6, 1); }

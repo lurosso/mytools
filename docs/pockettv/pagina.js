@@ -1,9 +1,9 @@
-import { $, $$, vetro, tela, ciclo, limita, mix, Molla, fermo, punta } from '../js/nucleo.js';
+import { $, $$, vetro, tela, ciclo, limita, mix, Molla, fermo, punta, finestra } from '../js/nucleo.js';
 
 // ------------------------------------------------------------------ il monoscopio, disegnato una volta
-const M = document.createElement('canvas'); M.width = 1024; M.height = 640; const m = M.getContext('2d');
+const M = document.createElement('canvas'); M.width = 1024; M.height = 640; const m = M.getContext('2d', { alpha: false, willReadFrequently: true });
 const mono = () => { const W = 1024, H = 640, N = '#1a0d0b', C = '#fff4e2'; m.fillStyle = '#6f675f'; m.fillRect(0, 0, W, H); m.fillStyle = C; for (let i = 0; i <= 16; i++) m.fillRect(i * 64 - 1.5, 0, 3, H); for (let i = 0; i <= 10; i++) m.fillRect(0, i * 64 - 1.5, W, 3); m.save(); m.beginPath(); m.arc(W / 2, H / 2, 288, 0, 7); m.clip(); m.fillStyle = C; m.fillRect(0, 0, W, H); m.fillStyle = N; m.fillRect(224, 128, 576, 92); ['#fff4e2', '#ffd84a', '#5ad1c8', '#5dbb63', '#d861a8', '#f0503f', '#3f63d6', N].forEach((c, i) => { m.fillStyle = c; m.fillRect(224 + i * 72, 220, 72, 96); }); for (let i = 0; i < 96; i++) { m.fillStyle = i % 2 ? N : C; m.fillRect(224 + 6 * i, 316, 6, 56); } for (let i = 0; i < 8; i++) { const v = Math.round(i / 7 * 255); m.fillStyle = `rgb(${v},${v},${v})`; m.fillRect(224 + i * 72, 372, 72, 60); } m.fillStyle = '#f0503f'; m.fillRect(224, 432, 576, 90); m.fillStyle = N; m.fillRect(510, 200, 4, 180); m.font = '900 74px pockettv'; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillStyle = C; m.fillText('PocketTV', W / 2, 176); m.font = '900 50px pockettv'; m.fillText('prova tecnica', W / 2, 474); m.restore(); m.beginPath(); m.arc(W / 2, H / 2, 288, 0, 7); m.lineWidth = 9; m.strokeStyle = N; m.stroke(); };
-mono(); const v = vetro($('#tamburo'), `
+const v = vetro($('#tamburo'), `
 uniform sampler2D uM; uniform float uC,uV; uniform vec2 uP;
 vec3 canale(float i,vec2 u,float t){ float k=mod(i,8.); vec2 p=(u-.5)*vec2(1.6,1.);
   if(k<.5) return texture(uM,u).rgb;
@@ -19,12 +19,12 @@ void main(){ float A=R.x/R.y; vec2 p=(uv-.5)*vec2(A,1.); p+=uP*.012; float S=A<1
     float cas=smoothstep(.034,.026,sd); vec2 w=(u-.5)*(1.+.10*dot(u-.5,u-.5))*vec2(1.,1.05)+.5; float ch=mod(-id,8.); float ne=clamp(abs(uV)*.55,0.,1.); w.x+=(h1(floor(w.y*90.)+floor(T*30.))-.5)*ne*.12; vec3 c; c.r=canale(ch,w+vec2(.0022+ne*.01,0.),T).r; c.g=canale(ch,w,T).g; c.b=canale(ch,w-vec2(.0022+ne*.01,0.),T).b; float ru=h2(floor(w*vec2(320.,200.))+floor(T*40.)); c=mix(c,vec3(ru),ne*.86); c*=.86+.14*sin(w.y*620.); c*=.60+.40*pow(16.*w.x*(1.-w.x)*w.y*(1.-w.y),.22); c+=vec3(1.)*smoothstep(.10,.0,length((u-vec2(.22,.83))*vec2(1.,2.4))-.05)*.10;
     c*=.16+.84*pow(ce,1.1); f=mix(vec3(.075,.035,.03)*(.35+ce),c,dt); al=cas*smoothstep(0.,.16,ce); }
   o=vec4(f*al,al); }`, { alfa: true, max: 1.35 });
-if (v) { v.immagine('uM', M, { mip: true }); document.fonts.load('900 70px pockettv').then(() => { mono(); v.immagine('uM', M, { mip: true }); }); }
+if (v) { const metti = () => { mono(); v.immagine('uM', M, { mip: true }); }, tardi = setTimeout(metti, 500); document.fonts.load('900 70px pockettv').then(() => { clearTimeout(tardi); metti(); }); }
 const NOMI = ['Monoscopio', 'Cinema', 'Sport', 'Meteo', 'Notizie', 'Bambini', 'Musica', 'Notte'], num = $('#num'), nome = $('#nome'), ant = $('#antenna'), pos = new Molla(-2.2, 70, 9.5); let ch = 0, visto = -1;
 const vai = n => { ch = n; }; const mostra = () => { const k = ((Math.round(pos.a) % 8) + 8) % 8; if (k !== visto) { visto = k; num.textContent = k + 1; nome.textContent = NOMI[k]; } };
 $$('[data-d]').forEach(b => b.addEventListener('click', () => vai(ch + +b.dataset.d))); const salta = n => { if (n < 1 || n > 8) return; const k = ((ch % 8) + 8) % 8; let d = n - 1 - k; if (d > 4) d -= 8; if (d < -4) d += 8; vai(ch + d); }; $$('[data-n]').forEach(b => b.addEventListener('click', () => salta(+b.dataset.n)));
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector('dialog[open]')) return; if (/^[1-8]$/.test(e.key) && ant.getBoundingClientRect().bottom > 100) salta(+e.key); });
-let tocco = 0; ant.addEventListener('click', () => { tocco = 1; }); let auto = 3.4; ciclo(ant, (t, dt) => { if (!fermo && !tocco && (auto -= dt) < 0) { auto = 3.6; vai(ch + 1); } pos.a = ch; pos.passo(dt); mostra(); v?.disegna(t, { uC: pos.x, uV: pos.v, uP: [(punta.sx / innerWidth - .5) * 2, (.5 - punta.sy / innerHeight) * 2] }); });
+let tocco = 0; ant.addEventListener('click', () => { tocco = 1; }); let auto = 3.4; ciclo(ant, (t, dt) => { if (!fermo && !tocco && (auto -= dt) < 0) { auto = 3.6; vai(ch + 1); } pos.a = ch; pos.passo(dt); mostra(); v?.disegna(t, { uC: pos.x, uV: pos.v, uP: [(punta.sx / finestra.w - .5) * 2, (.5 - punta.sy / finestra.h) * 2] }); });
 
 // ------------------------------------------------------------------ la diretta che si riavvolge
 const Q = tela($('#nastro')), rit = $('#ritardo'), bp = $('#pausa'); let live = 40, test = 40, inP = false, vt = 40; const COL = ['#ff9d6b', '#ffd84a', '#5ad1c8', '#f0503f', '#fff4e2', '#d861a8', '#5dbb63', '#7fb0ff'];
@@ -36,4 +36,4 @@ ciclo($('#diretta'), (t, dt) => {
   const d = Math.round(live - test); const s = d < 1 ? 'Sei in diretta.' : `Sei indietro di ${d} secondi${d > 36 ? ', al massimo di questa prova' : ''}.`; if (rit.textContent !== s) rit.textContent = s;
 });
 
-const li = $('.lista'); li.innerHTML = li.textContent.trim().split(/\s+/).map(r => `<span>${r.replace(/-(?=[GAV])/g, ' ').replace('Emilia-Romagna', 'Emilia-Romagna').replace('d’', 'd’')}</span>`).join(' '); const reg = $$('span', li); let r0 = 12; reg[r0].classList.add('si'); if (!fermo) setInterval(() => { if (document.hidden) return; reg[r0].classList.remove('si'); r0 = (r0 + 7) % reg.length; reg[r0].classList.add('si'); }, 1300);
+const li = $('.lista'); li.innerHTML = li.textContent.trim().split(/\s+/).map(r => `<span>${r.replace(/-(?=[GAV])/g, ' ').replace('Emilia-Romagna', 'Emilia-Romagna').replace('d’', 'd’')}</span>`).join(' '); const reg = $$('span', li); let r0 = 12; reg[r0].classList.add('si'); let aspetta = 0; if (!fermo) ciclo(li, (_, dt) => { if ((aspetta += dt) < 1.3) return; aspetta = 0; reg[r0].classList.remove('si'); r0 = (r0 + 7) % reg.length; reg[r0].classList.add('si'); });

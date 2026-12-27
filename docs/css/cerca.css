@@ -43,7 +43,7 @@
 @media (max-width: 760px) { .scrive .cr-temi, .catalogo.scrive .cr-esiti .cr-capo { display: none; } }
 
 /* Nomi: le lettere trovate ingrossano una per una */
-.cr-gruppi b i { font-style: normal; transition: font-weight .28s var(--esci), color .2s; }
+.cr-gruppi b i { font-style: normal; transition: font-weight .28s var(--gradini), color .2s; }
 .cr-gruppi b i.m { font-weight: 900; color: var(--evid, #ffd84a); }
 .cr-gruppi a:hover b i.m, .cr-gruppi a:focus-visible b i.m { color: inherit; }
 .cr-per { display: block; font: 650 14px/1.35 "Manrope"; opacity: .85; }
@@ -71,7 +71,7 @@
 .elenco .cr-carta h3 { font-size: 20px; line-height: 1.1; }
 .elenco .cr-carta p { margin-left: auto; font-size: 14px; opacity: .8; }
 .elenco li a { display: block; padding: 6px 0; text-decoration: none; }
-.elenco li b { display: block; font: 200 clamp(26px, 2.5vw, 36px)/1.14 var(--cf); transition: font-weight .35s var(--esci); }
+.elenco li b { display: block; font: 200 clamp(26px, 2.5vw, 36px)/1.14 var(--cf); transition: font-weight .35s var(--gradini); }
 .elenco li .cr-fr { display: none; font-size: 15.5px; line-height: 1.4; color: #b9c0bc; }
 .elenco li a:focus-visible b { font-weight: 900; }
 @media (hover: hover) and (pointer: fine) { .elenco li a:hover b { font-weight: 900; } }

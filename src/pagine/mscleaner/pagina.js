@@ -1,4 +1,4 @@
-import { $, $$, vetro, tela, ciclo, limita, mix, tratto, dolce, Molla, fermo, dito, caso } from '../js/nucleo.js';
+import { $, $$, vetro, tela, ciclo, limita, mix, tratto, dolce, Molla, fermo, dito, caso, misure } from '../js/nucleo.js';
 
 // ------------------------------------------------------------------ la lastra: dietro c'è un mondo giallo, davanti lo sporco
 const vet = $('#vetrata'), tergi = $('#tergi'), quanto = $('#quanto');
@@ -33,21 +33,30 @@ function scena() {
   const nuvola = (a, b, s) => { x.fillStyle = '#fff'; x.beginPath(); for (const [q, r, z] of [[0, 0, 9], [11, -5, 12], [25, -2, 10], [36, 2, 7]]) { x.moveTo(a + (q + z) * s, b + r * s); x.arc(a + q * s, b + r * s, z * s, 0, 7); } x.rect(a, b, 36 * s, 9 * s); x.fill(); }; nuvola(w * .60, h * (st ? .12 : .17), U * .5); nuvola(w * .87, h * (st ? .52 : .56), U * .62); nuvola(w * .04, h * .10, U * .34);
   const r = caso(17), base = h * (st ? .76 : .83); let px = -20; while (px < w + 40) { const L = U * (9 + r() * 15), A = U * (6 + r() * 17), c = ['#ff9b3d', '#ffb92e', '#0b7a75', '#ff6b3d', '#17191f'][Math.floor(r() * 5)]; x.fillStyle = c; x.fillRect(px, base - A, L, h); if (r() > .45) { x.beginPath(); x.moveTo(px - U, base - A + 1); x.lineTo(px + L / 2, base - A - U * 7); x.lineTo(px + L + U, base - A + 1); x.fill(); } else { x.fillRect(px + L * .7, base - A - U * 5, U * 1.8, U * 5 + 1); } x.fillStyle = c === '#17191f' ? '#ffe85e' : '#fff6c2'; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) if (r() > .3) x.fillRect(px + L * (.16 + i * .27), base - A + U * (2.6 + j * 4.4), L * .13, U * 2.1); px += L + U * .5; }
   x.fillStyle = '#17191f'; x.textBaseline = 'alphabetic'; const larg = st ? w * .90 : Math.min(w * .70, h * 1.36); x.font = '900 100px "mscleaner"'; const F = 100 * larg / x.measureText('Windows,').width, lato = st ? w * .05 : Math.max(18, w * .042); x.font = `900 ${F}px "mscleaner"`; const y = st ? h * .265 : h * .20 + F * .62; x.fillText('Windows,', lato, y); x.fillText('pulito.', lato, y + F * .94);
-  v.immagine('uS', S, { mip: true });
+  v.immagine('uS', S, { mip: true }); quiete = 0;
 }
 
 // la maschera: rosso = quanto è pulito, verde = quanto è ancora bagnato
-const D = document.createElement('canvas'), d = D.getContext('2d'), P = document.createElement('canvas'); P.width = 48; P.height = 28; const p = P.getContext('2d', { willReadFrequently: true }); D.width = innerWidth < 800 ? 420 : 800; D.height = innerWidth < 800 ? 760 : 470; d.fillStyle = '#000'; d.fillRect(0, 0, D.width, D.height);
-let W = 1, H = 1, L = 240, G = 96, cambiata = true, ultimo = -9e9, conto = 0, sporca = 0, vista = -1;
+const D = document.createElement('canvas'), d = D.getContext('2d', { alpha: false }); D.width = innerWidth < 800 ? 420 : 800; D.height = innerWidth < 800 ? 760 : 470; d.fillStyle = '#000'; d.fillRect(0, 0, D.width, D.height);
+// quanto è pulito si tiene a mente in una griglia di 48 caselle per 28: rileggerlo dalla tela fermerebbe tutto quattro volte al secondo
+const GX = 48, GY = 28, lindo = new Float32Array(GX * GY);
+function spunta(q) { const xs = q.map(a => a[0] / W * GX), ys = q.map(a => a[1] / H * GY), i0 = Math.max(0, Math.floor(Math.min(...xs))), i1 = Math.min(GX - 1, Math.ceil(Math.max(...xs))), j0 = Math.max(0, Math.floor(Math.min(...ys))), j1 = Math.min(GY - 1, Math.ceil(Math.max(...ys))); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { if (lindo[j * GX + i] === 1) continue; const x = i + .5, y = j + .5; let dentro = false; for (let a = 0, b = 3; a < 4; b = a++) if (ys[a] > y !== ys[b] > y && x < (xs[b] - xs[a]) * (y - ys[a]) / (ys[b] - ys[a]) + xs[a]) dentro = !dentro; if (dentro) lindo[j * GX + i] = 1; } }
+let W = 1, H = 1, L = 240, G = 96, quiete = 0, cambiata = true, ultimo = -9e9, conto = 0, sporca = 0, vista = -1;
 const B = { x: -300, y: 200, a: 0 }, mira = { x: -200, y: 200 }; let mano = false;
 function lama(x, y, a) { const c = Math.cos(a) * L / 2, s = Math.sin(a) * L / 2; return [[x + c, y + s], [x - c, y - s]]; }
 /** Passa la lama da dov'era a dov'è: il quadrilatero fra le due posizioni diventa pulito e bagnato. */
-function passa(x, y, a) { const [p0, p1] = lama(B.x, B.y, B.a), [q0, q1] = lama(x, y, a), kx = D.width / W, ky = D.height / H; d.globalCompositeOperation = 'lighter'; d.fillStyle = d.strokeStyle = '#ff0'; d.lineWidth = 2.4; d.beginPath(); [p0, q0, q1, p1].forEach(([m, n], i) => d[i ? 'lineTo' : 'moveTo'](m * kx, n * ky)); d.closePath(); d.fill(); d.stroke(); cambiata = true; ultimo = performance.now(); }
+function passa(x, y, a) { const [p0, p1] = lama(B.x, B.y, B.a), [q0, q1] = lama(x, y, a), kx = D.width / W, ky = D.height / H; d.globalCompositeOperation = 'lighter'; d.fillStyle = d.strokeStyle = '#ff0'; d.lineWidth = 2.4; d.beginPath(); [p0, q0, q1, p1].forEach(([m, n], i) => d[i ? 'lineTo' : 'moveTo'](m * kx, n * ky)); d.closePath(); d.fill(); d.stroke(); spunta([p0, q0, q1, p1]); cambiata = true; ultimo = performance.now(); }
 function verso(x, y) { const dx = x - B.x, dy = y - B.y, q = Math.hypot(dx, dy); if (q <= G) return; const passi = Math.ceil((q - G) / 14); for (let i = 1; i <= passi; i++) { const ex = x - B.x, ey = y - B.y, e = Math.hypot(ex, ey), m = (e - G) / (passi - i + 1), an = Math.atan2(ey, ex), nx = B.x + ex / e * m, ny = B.y + ey / e * m; passa(nx, ny, an - Math.PI / 2); B.x = nx; B.y = ny; B.a = an - Math.PI / 2; } }
 
 // il giro dimostrativo: tre passate a serpentina sul titolo
 const giro = u => { const r = 3, k = u * r, i = Math.min(r - 1, Math.floor(k)), f = dolce(k - i), y0 = H * (W < 800 ? .105 : .19), y = y0 + (i + tratto(.86, 1, k - i) * (i < r - 1 ? 1 : 0)) * L * .84; return [mix(-G * 1.25, W + G * 1.1, i % 2 ? 1 - f : f), y]; };
-const misura = () => { W = vet.clientWidth; H = vet.clientHeight; L = limita(H * .27, 132, 250) * (W < 800 ? .82 : 1); G = L * .74; tergi.style.setProperty('--lt', `${L * 260 / 256}px`); };
+// l'ombra del tergivetro si sfoca una volta sola e poi viaggia con lui: un filtro su qualcosa che si muove si rifarebbe a ogni fotogramma
+let perno = [0, 0]; const omb = document.createElement('canvas'); omb.className = 'tergi-o'; tergi.before(omb);
+function ombra() {
+  const s = L / 256, m = 60, k = .5, x = omb.getContext('2d'); omb.width = Math.ceil((260 * s + m * 2) * k); omb.height = Math.ceil((236 * s + m * 2) * k); omb.style.cssText = `left:${-m}px;top:${-m}px;width:${omb.width / k}px;height:${omb.height / k}px;transform-origin:${perno[0] + m}px ${perno[1] + m}px`;
+  x.shadowColor = 'rgba(10,12,16,.42)'; x.shadowBlur = 28 * k; x.shadowOffsetX = 4000; x.shadowOffsetY = 16 * k; x.setTransform(s * k, 0, 0, s * k, (m + 130 * s) * k - 4000, (m + 26 * s) * k); const P = new Path2D('M-13 12h26l5 62c1 14-3 24-3 40v76a15 15 0 0 1-30 0v-76c0-16-4-26-3-40z'); P.addPath(new Path2D('M-34 10h68l-14 22h-40z')); P.roundRect(-128, -20, 256, 34, 5); x.fill(P);
+}
+const misura = () => { W = vet.clientWidth; H = vet.clientHeight; L = limita(H * .27, 132, 250) * (W < 800 ? .82 : 1); G = L * .74; tergi.style.setProperty('--lt', `${L * 260 / 256}px`); perno = [L * 130 / 256, L * 26 / 256]; tergi.style.transformOrigin = perno.map(a => a + 'px').join(' '); ombra(); };
 misura(); const da = performance.now(); let demo = 0;
 if (v) { v.misura = () => { misura(); scena(); }; document.fonts.load('900 100px "mscleaner"').then(scena); }
 if (fermo) { B.x = -L; for (let i = 0; i <= 240; i++) { const [a, b] = giro(i / 240); verso(a, b); } demo = 1; ultimo = -9e9; d.globalCompositeOperation = 'multiply'; d.fillStyle = '#f0f'; d.fillRect(0, 0, D.width, D.height); }
@@ -60,26 +69,27 @@ const S = { x: -200, y: 200 };
 ciclo(vet, (t, dt) => {
   if (demo < 1) { demo = tratto(700, 4700, performance.now() - da); const [a, b] = giro(demo); mira.x = S.x = a; mira.y = S.y = b; if (demo > 0) verso(a, b); }
   else { const k = fermo ? 1 : 1 - Math.exp(-dt * 24); S.x = mix(S.x, mira.x, k); S.y = mix(S.y, mira.y, k); verso(S.x, S.y); }
-  if (sporca > 0) { sporca = Math.max(0, sporca - dt * (fermo ? 99 : 1.5)); d.globalCompositeOperation = 'multiply'; const q = Math.round(255 * Math.exp(-dt * 7)); d.fillStyle = sporca ? `rgb(${q},${q},${q})` : '#000'; d.fillRect(0, 0, D.width, D.height); cambiata = true; }
+  if (sporca > 0) { sporca = Math.max(0, sporca - dt * (fermo ? 99 : 1.5)); d.globalCompositeOperation = 'multiply'; const q = Math.round(255 * Math.exp(-dt * 7)); d.fillStyle = sporca ? `rgb(${q},${q},${q})` : '#000'; d.fillRect(0, 0, D.width, D.height); cambiata = true; const z = sporca ? q / 255 : 0; for (let i = 0; i < lindo.length; i++) lindo[i] *= z; }
   if (performance.now() - ultimo < 2600) { d.globalCompositeOperation = 'multiply'; d.fillStyle = `rgb(255,${Math.round(255 * Math.exp(-dt * 2.7))},255)`; d.fillRect(0, 0, D.width, D.height); cambiata = true; }
-  if (cambiata) { v?.immagine('uD', D, { mip: true }); cambiata = false; }
-  tergi.style.transform = `translate(${B.x - L * 130 / 256}px,${B.y - L * 26 / 256}px) rotate(${B.a}rad)`; tergi.style.transformOrigin = `${L * 130 / 256}px ${L * 26 / 256}px`;
-  v?.disegna(t);
-  if ((conto += dt) > .25) { conto = 0; p.drawImage(D, 0, 0, 48, 28); const q = p.getImageData(0, 0, 48, 28).data; let s = 0; for (let i = 0; i < q.length; i += 4) s += q[i]; const n = Math.round(s / (q.length / 4) / 2.55); if (n !== vista) { vista = n; quanto.innerHTML = n > 97 ? 'Ora ci si vede: <b class="cifre">100%</b>' : `Vetro pulito al <b class="cifre">${n}%</b>`; } }
+  // a vetro fermo e asciutto non c'è niente da ridisegnare
+  if (cambiata) { v?.immagine('uD', D, { mip: true }); cambiata = false; quiete = 0; }
+  const sp = `translate(${(B.x - perno[0]).toFixed(1)}px,${(B.y - perno[1]).toFixed(1)}px) rotate(${B.a.toFixed(4)}rad)`; if (tergi._t !== sp) tergi.style.transform = omb.style.transform = tergi._t = sp;
+  if (v && (quiete < 3 || v.c.width !== v.cw) && v.disegna(t)) { quiete++; v.cw = v.c.width; }
+  if ((conto += dt) > .25) { conto = 0; let s = 0; for (const q of lindo) s += q; const n = Math.round(s / lindo.length * 100); if (n !== vista) { vista = n; quanto.innerHTML = n > 97 ? 'Ora ci si vede: <b class="cifre">100%</b>' : `Vetro pulito al <b class="cifre">${n}%</b>`; } }
 });
 
 // ------------------------------------------------------------------ adesivi
 const TH = 38 * Math.PI / 180, dx = -Math.cos(TH), dy = -Math.sin(TH), M = [1 - 2 * dx * dx, -2 * dx * dy, -2 * dx * dy, 1 - 2 * dy * dy];
 /** Tiene solo la parte del rettangolo da un lato della piega. */
 const taglia = (w, h, s, dentro) => { const P = [[0, 0], [w, 0], [w, h], [0, h]], f = ([a, b]) => ((a - w) * dx + (b - h) * dy - s) * (dentro ? 1 : -1), o = []; P.forEach((a, i) => { const b = P[(i + 1) % 4], u = f(a), z = f(b); if (u >= 0) o.push(a); if (u * z < 0) { const k = u / (u - z); o.push([mix(a[0], b[0], k), mix(a[1], b[1], k)]); } }); return o.length > 2 ? `polygon(${o.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(',')})` : 'polygon(0 0,0 0,0 0)'; };
-const ad = $$('#foglio-a li').map((li, i) => { const b = $('button', li), n = b.textContent, q = $('p', li); q.id = `ad-${i}`; b.setAttribute('aria-describedby', q.id); b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<span class="fr-a"></span><span class="re-a" aria-hidden="true"></span>'; const f = b.firstChild; f.textContent = n; return { li, b, n, f, r: b.lastChild, via: false, su: false, m: new Molla(0, 60, 13), u: -1 }; });
+const ad = $$('#foglio-a li').map((li, i) => { const b = $('button', li), n = b.textContent, q = $('p', li); q.id = `ad-${i}`; b.setAttribute('aria-describedby', q.id); b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<span class="fr-a"></span><span class="re-a" aria-hidden="true"></span>'; const f = b.firstChild; f.textContent = n; return { li, b, n, f, r: b.lastChild, mi: misure(li), via: false, su: false, m: new Molla(.045, 60, 13), u: -1 }; });
 const stato = $('#stato-a'), ann = $('#annulla');
 const dillo = a => { const k = ad.filter(x => x.via).length; ann.disabled = !k; stato.textContent = !k ? 'Windows è tornato com’era.' : a?.via ? `${a.n}: via. ${k === 1 ? 'Una modifica' : `${k} modifiche`}, tutte annullabili.` : `${k === 1 ? 'Resta una modifica' : `Restano ${k} modifiche`}.`; };
 ad.forEach(a => { a.b.addEventListener('click', () => { a.via = !a.via; a.b.setAttribute('aria-pressed', String(a.via)); dillo(a); }); for (const [e, s] of [['pointerenter', 1], ['focus', 1], ['pointerleave', 0], ['blur', 0]]) a.b.addEventListener(e, () => { a.su = !!s && !dito; }); });
 ann.addEventListener('click', () => { ad.forEach((a, i) => setTimeout(() => { a.via = false; a.b.setAttribute('aria-pressed', 'false'); if (i === ad.length - 1) dillo(); }, fermo ? 0 : i * 70)); });
 if (dito) stato.textContent = 'Tocca un adesivo per staccarlo.';
 ciclo($('#adesivi'), (t, dt) => ad.forEach((a, i) => {
-  a.m.a = a.via ? 1 : a.su ? .2 : .045; const q = limita(a.m.passo(dt), 0, 1.02); if (Math.abs(q - a.u) < .0004 && a.w === a.li.clientWidth) return; a.u = q; const w = a.w = a.li.clientWidth, h = a.li.clientHeight, S = w * -dx + h * -dy, s = S * Math.min(1, q * 1.12), vola = dolce(tratto(.62, 1, q));
+  a.m.a = a.via ? 1 : a.su ? .2 : .045; const q = limita(a.m.passo(dt), 0, 1.02); if (Math.abs(q - a.u) < .0004 && a.w === a.mi.w) return; a.u = q; const w = a.w = a.mi.w, h = a.mi.h, S = w * -dx + h * -dy, s = S * Math.min(1, q * 1.12), vola = dolce(tratto(.62, 1, q));
   a.f.style.clipPath = taglia(w, h, s, true); a.r.style.clipPath = taglia(w, h, s, false); const e = 2 * (w * dx + h * dy + s); a.r.style.transform = `matrix(${M.join(',')},${e * dx},${e * dy})`; a.b.style.setProperty('--s', `${s}px`);
   a.b.style.transform = vola ? `translate(${-vola * w * .5}px,${-Math.sin(vola * Math.PI) * h * .3 + vola * vola * h * 1.1}px) rotate(${vola * -34}deg)` : ''; a.b.style.opacity = 1 - tratto(.55, 1, vola); a.li.style.zIndex = q > .3 && q < .99 ? 5 : '';
 }));

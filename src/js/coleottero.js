@@ -2,7 +2,7 @@
 import { mix, dolce } from './nucleo.js';
 
 const ZAMPE = [[-1, 11, 20, 17], [1, 11, 20, 17], [-1, 0, 25, -1], [1, 0, 25, -1], [-1, -10, 21, -21], [1, -10, 21, -21]]; // lato, attacco y, riposo x, riposo y
-const TERNA = [0, 1, 1, 0, 0, 1];
+const TERNA = [0, 1, 1, 0, 0, 1], LC = 44, AC = 62; // le tre zampe che si muovono insieme; larghezza e altezza della figurina
 
 export class Coleottero {
   constructor({ x = 0, y = 0, s = 1, tinta = '#0f7a55', chiaro = '#6fe0b0', ombra = 'rgba(10,30,20,.28)', a = Math.random() * 6 } = {}) {
@@ -42,25 +42,31 @@ export class Coleottero {
       if (Math.hypot(r.x - p.x, r.y - p.y) > 46 * this.s) { p.x = r.x; p.y = r.y; }
     });
   }
+  /** Ombra, testa e corazza non cambiano mai: si dipingono una volta e poi si gira la figurina. Le zampe si tracciano tutte insieme. */
+  corpo() {
+    const k = this.s * Math.min(2, Math.max(1, devicePixelRatio || 1)), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.ceil(LC * k); c.height = Math.ceil(AC * k); x.scale(k, k); x.translate(LC / 2, AC / 2);
+    x.fillStyle = this.ombra; x.beginPath(); x.ellipse(5, -3, 14, 23, 0, 0, 7); x.fill(); this.corazza(x, 0); return c;
+  }
+  corazza(x, ali) {
+    x.lineCap = x.lineJoin = 'round'; x.fillStyle = '#1b2a22'; x.beginPath(); x.ellipse(0, 23, 6.4, 5.6, 0, 0, 7); x.fill();
+    const g = x.createRadialGradient(-5, 4, 1, 0, 0, 27); g.addColorStop(0, this.chiaro); g.addColorStop(.5, this.tinta); g.addColorStop(1, '#0a1f18');
+    x.fillStyle = g; x.beginPath(); x.ellipse(0, 14, 10, 7.2, 0, 0, 7); x.fill();
+    for (const l of [-1, 1]) { x.save(); x.translate(0, 9); x.rotate(l * ali * .7); x.translate(0, -9); x.beginPath(); x.moveTo(0, 9.5); x.bezierCurveTo(l * 11, 10, l * 15.5, 0, l * 12, -11); x.bezierCurveTo(l * 9, -20, l * 3, -23, 0, -23.5); x.closePath(); x.fill(); x.strokeStyle = 'rgba(8,24,18,.55)'; x.lineWidth = .9; x.stroke();
+      for (const k of [.35, .66]) { x.beginPath(); x.moveTo(l * 11 * k, 7); x.quadraticCurveTo(l * 16 * k, -7, l * 8 * k, -19); x.strokeStyle = 'rgba(255,255,255,.14)'; x.stroke(); } x.restore(); }
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.ellipse(-5.6, 0, 1.7, 7, .16, 0, 7); x.fill(); x.beginPath(); x.ellipse(-4, 15.6, 3, 1.3, -.2, 0, 7); x.fill();
+  }
   disegna(x) {
-    const s = this.s; x.lineCap = 'round'; x.lineJoin = 'round';
+    const s = this.s, O = 4 * s, N = 6 * s, G = []; x.lineCap = 'round'; x.lineJoin = 'round';
     ZAMPE.forEach(([l, by], i) => {
       const b = this.punto(l * 7, by), p = this.piedi[i], d = Math.min(Math.hypot(p.x - b.x, p.y - b.y), 33 * s), L1 = 15 * s, L2 = 19 * s;
       const g = Math.atan2(p.y - b.y, p.x - b.x), k = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d || 1)))), v = (by > 5 ? 1 : by < -5 ? -1 : (i % 2 ? 1 : -1)) * (l > 0 ? 1 : -1) * (by > 5 || by < -5 ? -1 : .6);
-      const kx = b.x + Math.cos(g + k * v) * L1, ky = b.y + Math.sin(g + k * v) * L1;
-      x.strokeStyle = this.ombra; x.lineWidth = 2.6 * s; x.beginPath(); x.moveTo(b.x + 4 * s, b.y + 6 * s); x.lineTo(kx + 4 * s, ky + 6 * s); x.lineTo(p.x + 1 * s, p.y + 2 * s); x.stroke();
-      x.strokeStyle = '#14201a'; x.lineWidth = 3 * s; x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(kx, ky); x.stroke(); x.lineWidth = 1.8 * s; x.beginPath(); x.moveTo(kx, ky); x.lineTo(p.x, p.y); x.stroke();
+      G.push([b.x, b.y, b.x + Math.cos(g + k * v) * L1, b.y + Math.sin(g + k * v) * L1, p.x, p.y]);
     });
+    x.strokeStyle = this.ombra; x.lineWidth = 2.6 * s; x.beginPath(); for (const [a, b, c, d, e, f] of G) { x.moveTo(a + O, b + N); x.lineTo(c + O, d + N); x.lineTo(e + s, f + 2 * s); } x.stroke();
+    x.strokeStyle = '#14201a'; x.lineWidth = 3 * s; x.beginPath(); for (const [a, b, c, d] of G) { x.moveTo(a, b); x.lineTo(c, d); } x.stroke(); x.lineWidth = 1.8 * s; x.beginPath(); for (const [, , c, d, e, f] of G) { x.moveTo(c, d); x.lineTo(e, f); } x.stroke();
     x.save(); x.translate(this.x, this.y); x.rotate(this.a - Math.PI / 2); x.scale(s, s);   // da qui y punta in avanti
-    x.fillStyle = this.ombra; x.beginPath(); x.ellipse(5, -3, 14, 23, 0, 0, 7); x.fill();
-    const o = Math.sin(this.t * 5) * .12; x.strokeStyle = '#14201a'; x.lineWidth = 1.5;
-    for (const l of [-1, 1]) { x.beginPath(); x.moveTo(l * 3, 25); x.quadraticCurveTo(l * (9 + o * 20), 32, l * (13 + o * 30), 40); x.stroke(); }
-    x.fillStyle = '#1b2a22'; x.beginPath(); x.ellipse(0, 23, 6.4, 5.6, 0, 0, 7); x.fill();
-    const g = x.createRadialGradient(-5, 4, 1, 0, 0, 27); g.addColorStop(0, this.chiaro); g.addColorStop(.5, this.tinta); g.addColorStop(1, '#0a1f18');
-    x.fillStyle = g; x.beginPath(); x.ellipse(0, 14, 10, 7.2, 0, 0, 7); x.fill();
-    for (const l of [-1, 1]) { x.save(); x.translate(0, 9); x.rotate(l * this.ali * .7); x.translate(0, -9); x.beginPath(); x.moveTo(0, 9.5); x.bezierCurveTo(l * 11, 10, l * 15.5, 0, l * 12, -11); x.bezierCurveTo(l * 9, -20, l * 3, -23, 0, -23.5); x.closePath(); x.fill(); x.strokeStyle = 'rgba(8,24,18,.55)'; x.lineWidth = .9; x.stroke();
-      for (const k of [.35, .66]) { x.beginPath(); x.moveTo(l * 11 * k, 7); x.quadraticCurveTo(l * 16 * k, -7, l * 8 * k, -19); x.strokeStyle = 'rgba(255,255,255,.14)'; x.stroke(); } x.restore(); }
-    x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.ellipse(-5.6, 0, 1.7, 7, .16, 0, 7); x.fill(); x.beginPath(); x.ellipse(-4, 15.6, 3, 1.3, -.2, 0, 7); x.fill();
+    const o = Math.sin(this.t * 5) * .12; x.strokeStyle = '#14201a'; x.lineWidth = 1.5; x.beginPath(); for (const l of [-1, 1]) { x.moveTo(l * 3, 25); x.quadraticCurveTo(l * (9 + o * 20), 32, l * (13 + o * 30), 40); } x.stroke();
+    if (this.ali) { x.fillStyle = this.ombra; x.beginPath(); x.ellipse(5, -3, 14, 23, 0, 0, 7); x.fill(); this.corazza(x, this.ali); } else x.drawImage(this.figura ??= this.corpo(), -LC / 2, -AC / 2, LC, AC);
     x.restore();
   }
 }

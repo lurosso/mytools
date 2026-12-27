@@ -13,7 +13,7 @@
 .leva { display: flex; padding: 5px; border-radius: 99px; background: rgba(245, 241, 236, .1); }
 .leva button { min-height: 48px; padding: 0 26px; border-radius: 99px; font-weight: 700; transition: background-color .25s, color .25s; }
 .leva button[aria-pressed=true] { background: var(--ink); color: var(--fondo); }
-.modi-tm li { position: relative; padding: 8px 0; font: 100 clamp(28px, 5vw, 84px)/1.080 var(--voce); color: #77706c; border-top: 1px solid rgba(245, 241, 236, .12); overflow: hidden; transition: font-weight .5s var(--esci), color .4s; }
+.modi-tm li { position: relative; padding: 8px 0; font: 100 clamp(28px, 5vw, 84px)/1.080 var(--voce); color: #77706c; border-top: 1px solid rgba(245, 241, 236, .12); overflow: hidden; transition: font-weight .5s var(--gradini), color .4s; }
 .modi-tm li::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: linear-gradient(90deg, #ffc24b, #ff7a3d, #ff4d7a); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--esci); }
 .modi-tm li.on { font-weight: 900; color: var(--ink); } .modi-tm li.on::before { transform: none; }
 .modi-tm > p { margin-top: 26px; max-width: 60ch; min-height: 3.2em; color: #c9c2ba; font-size: 18px; }
@@ -21,7 +21,7 @@
 .fonti h2 { font-size: clamp(42px, 7.600vw, 132px); font-weight: 900; max-width: 10ch; }
 .fonti p { max-width: 56ch; margin: 26px 0 40px; font-size: 18.500px; }
 .aurora { position: absolute; inset: 0; z-index: -1; }
-.aurora i { position: absolute; width: 96vmax; height: 74vmax; animation: vaga 21s ease-in-out infinite alternate; will-change: transform; }
+.lento .aurora i { animation: none !important; } .aurora i { position: absolute; width: 96vmax; height: 74vmax; animation: vaga 21s ease-in-out infinite alternate; will-change: transform; }
 .aurora i:nth-child(1) { background: radial-gradient(closest-side, rgba(255, 122, 61, .44), transparent); right: -38vmax; top: -24vmax; } .aurora i:nth-child(2) { background: radial-gradient(closest-side, rgba(255, 77, 122, .42), transparent); left: -44vmax; bottom: -34vmax; animation-duration: 27s; } .aurora i:nth-child(3) { background: radial-gradient(closest-side, rgba(122, 74, 16, .5), transparent); left: 14vmax; bottom: -38vmax; animation-duration: 33s; }
 @keyframes vaga { to { transform: translate(-14vmax, 9vmax) scale(1.2); } }
 .fonti table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 24px; overflow: hidden; background: rgba(11, 10, 12, .72); }

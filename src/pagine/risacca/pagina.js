@@ -1,4 +1,4 @@
-import { $, $$, ciclo, punta, limita, mix, dolce, fermo, tela, vetro, spezza, audio } from '../js/nucleo.js';
+import { $, $$, ciclo, punta, limita, mix, dolce, fermo, tela, vetro, spezza, audio, rett, desta } from '../js/nucleo.js';
 
 // ------------------------------------------------------------------ il mare: cinque onde, dalla piu' lontana alla riva. Ognuna e' uno strumento
 const ONDE = [ // colore in cresta e sotto, altezza sullo schermo, ampiezza, lunghezza, velocita'
@@ -23,7 +23,7 @@ void main() {
 }`;
 const mare = $('#mare'), vetri = [vetro($('#fondale'), MARE, { max: 1.5 }), vetro($('#riva'), MARE, { max: 1.5, alfa: true })], riva = $('#riva'), lettere = spezza($('#boe')), bott = $$('#onde button'), bS = $('#suona'), F = { w: 0, h: 0 }; let lar = [], LH = 200, x0 = 0, gonfi = ONDE.map(() => 0), N = 0, H = null, VH = null; const PASSO = 9;
 const tinta = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), CC = new Float32Array(ONDE.flatMap(o => tinta(o.c))), CD = new Float32Array(ONDE.flatMap(o => tinta(o.d))), LL = new Float32Array(20);
-const misura = () => { const w = F.w = mare.clientWidth, h = F.h = mare.clientHeight; LH = Math.min(w * (w < 760 ? .245 : .232), h * .44); mare.style.setProperty('--lh', LH + 'px'); lar = lettere.map(l => l.offsetWidth); x0 = (w - lar.reduce((a, b) => a + b, 0)) / 2; const n = Math.ceil(w / PASSO) + 2; if (n !== N) { N = n; H = new Float32Array(N); VH = new Float32Array(N); } }; misura(); new ResizeObserver(misura).observe(mare); document.fonts?.load('900 100px risacca').then(misura);
+const misura = () => { const w = F.w = mare.clientWidth, h = F.h = mare.clientHeight; LH = Math.min(w * (w < 760 ? .245 : .232), h * .44); mare.style.setProperty('--lh', LH + 'px'); lar = lettere.map(l => l.offsetWidth); x0 = (w - lar.reduce((a, b) => a + b, 0)) / 2; const n = Math.ceil(w / PASSO) + 2; if (n !== N) { N = n; H = new Float32Array(N); VH = new Float32Array(N); } desta(); }; misura(); { const o = new ResizeObserver(misura); for (const e of [mare, ...lettere]) o.observe(e); } // le lettere cambiano larghezza da sole quando arriva il loro carattere
 for (const v of vetri) if (v) { const g = v.g; v.acqua = g.createTexture(); g.activeTexture(g.TEXTURE7); g.bindTexture(g.TEXTURE_2D, v.acqua); for (const [k, q] of [[g.TEXTURE_MIN_FILTER, g.NEAREST], [g.TEXTURE_MAG_FILTER, g.NEAREST], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, q); }
 const forma = (o, i, x, t) => { const g = 1 + gonfi[i] * 1.5, k = Math.PI * 2 / o.l, p = t * o.v * k; return F.h * o.y - (Math.sin(x * k + p) * .62 + Math.sin(x * k * 2.3 - p * 1.4 + i) * .24 + Math.sin(x * k * .47 + p * .6 + i * 2) * .5) * o.a * g; };
 /** L'acqua vicina alla riva risponde al dito: ogni punto tira i vicini. */
@@ -33,7 +33,7 @@ const spingi = (x, f, r = 90) => { for (let i = 0; i < N; i++) { const d = (i * 
 const sopraOnda = (px, py, t) => { for (let i = 4; i >= 0; i--) if (py > forma(ONDE[i], i, px, t) - 6) return i; return -1; }; let tempo = 0;
 
 ciclo(mare, (t, dt) => {
-  tempo = t; const { w, h } = F, r = mare.getBoundingClientRect(), mx = punta.sx - r.left, my = punta.sy - r.top, sr = Math.min(w, h) * (w < 760 ? .2 : .19) * (1 + gonfi[0] * .05);
+  tempo = t; const { w, h } = F, r = rett(mare), mx = punta.sx - r.left, my = punta.sy - r.top, sr = Math.min(w, h) * (w < 760 ? .2 : .19) * (1 + gonfi[0] * .05);
   const liv = livelli(dt); gonfi.forEach((g, i) => { gonfi[i] = g + (liv[i] - g) * (1 - Math.exp(-dt * (liv[i] > g ? 12 : 3.2))); }); acqua(dt); if (my > h * .5 && my < h + 20 && Math.abs(punta.vx) + Math.abs(punta.vy) > 40) spingi(mx, limita(punta.vy * .5 - Math.abs(punta.vx) * .22, -260, 260) * dt * 9);
   ONDE.forEach((o, i) => { const k = Math.PI * 2 / o.l; LL.set([h * o.y, o.a * (1 + gonfi[i] * 1.5), k, (t * o.v * k) % 1256.6370614359173], i * 4); });
   vetri.forEach((v, i) => { if (!v) return; const g = v.g; g.activeTexture(g.TEXTURE7); g.bindTexture(g.TEXTURE_2D, v.acqua); g.texImage2D(g.TEXTURE_2D, 0, g.R32F, N, 1, 0, g.RED, g.FLOAT, H); v.disegna(t % 1256.6370614359173, { Q: i, D: v.d, PX: PASSO, N: [N, h], L: LL, C: CC, E: CD, S: [w * (w < 760 ? .72 : .74), h * .43 + Math.sin(t * .2) * 6, sr, w], H: 7 }); });

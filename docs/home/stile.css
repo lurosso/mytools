@@ -6,7 +6,7 @@
 .scena canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .scena.presa canvas { cursor: grabbing; }
 .scena.su canvas { cursor: pointer; }
-.st { position: absolute; z-index: 2; pointer-events: none; opacity: var(--o, 0); visibility: hidden; }
+.st { position: absolute; z-index: 2; pointer-events: none; opacity: 0; visibility: hidden; }
 .st.viva { visibility: visible; }
 .st a, a.st, .st button { pointer-events: auto; }
 .st:not(.viva) a, a.st:not(.viva) { pointer-events: none; }
@@ -51,6 +51,8 @@
 .catalogo .cr-campo { scroll-margin-top: 78px; }
 /* un gruppo per argomento: a sinistra la carta che resta ferma, a destra le sue app */
 .catalogo .cr-gruppo { display: grid; grid-template-columns: minmax(210px, 24%) minmax(0, 1fr); gap: 0 clamp(16px, 2vw, 34px); padding: 14px 0 14px var(--lato); scroll-margin-top: 74px; }
+.js .catalogo .cr-gruppo { content-visibility: auto; contain-intrinsic-size: 0 auto max(231px, calc(var(--n, 3) * 80px + 27px)); }
+.js .catalogo .cr-gruppo li { content-visibility: auto; contain-intrinsic-size: 0 auto 80px; }
 .catalogo .cr-carta { position: sticky; top: 82px; display: grid; justify-items: start; gap: 6px; padding: 20px 20px 18px; border-radius: 22px; }
 .catalogo .cr-carta svg { width: 104px; height: 78px; margin-bottom: 14px; }
 .catalogo .cr-carta h3 { font-size: clamp(24px, 2.5vw, 38px); line-height: 1; }
@@ -60,7 +62,7 @@
 .catalogo li:last-child { border-bottom: 1px solid var(--riga); }
 .riga { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 160px; align-items: center; gap: 24px; padding: 13px var(--lato) 13px 16px; text-decoration: none; position: relative; isolation: isolate; overflow: hidden; transition: color .25s; }
 .riga::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); transform: scaleY(0); transform-origin: 50% var(--da, 0%); transition: transform .42s var(--esci); }
-.riga b { font: 100 clamp(31px, 3.5vw, 62px)/1.1 var(--cf); transition: font-weight .5s var(--esci); white-space: nowrap; }
+.riga b { font: 100 clamp(31px, 3.5vw, 62px)/1.1 var(--cf); transition: font-weight .5s var(--gradini); white-space: nowrap; }
 .riga .fr { max-width: 38ch; }
 .riga .pi { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15px; font-weight: 650; }
 .riga .pi span:last-child { font-variant-numeric: tabular-nums; }
@@ -70,9 +72,9 @@
 .icone { display: flex; gap: 8px; } .icone svg { width: 21px; height: 21px; }
 .volante { position: fixed; left: 0; top: 0; z-index: 5; width: 210px; height: 262px; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
 .volante.on { opacity: 1; }
-.volante div { width: 100%; height: 100%; background: center / cover; border-radius: 5px; box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .7); }
+.volante div { width: 100%; height: 100%; background: center / cover; border-radius: 5px; } .om-v { position: absolute; z-index: -1; left: -60px; top: -44px; width: 330px; height: 382px; max-width: none; }
 @media (max-width: 1040px) {
-  .catalogo .cr-gruppo { grid-template-columns: 1fr; padding: 12px 0; }
+  .catalogo .cr-gruppo { grid-template-columns: 1fr; padding: 12px 0; } .js .catalogo .cr-gruppo { contain-intrinsic-size: 0 auto calc(var(--n, 3) * 98px + 118px); } .js .catalogo .cr-gruppo li { contain-intrinsic-size: 0 auto 97px; }
   .catalogo .cr-carta { position: static; margin: 0 var(--lato) 6px; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 16px; padding: 12px 18px 12px 14px; border-radius: 18px; }
   .catalogo .cr-carta svg { width: 60px; height: 45px; margin: 0; }
   .catalogo .cr-carta h3 { font-size: 24px; }
@@ -82,7 +84,7 @@
 @media (max-width: 860px) { .riga { grid-template-columns: 1fr auto; gap: 4px 14px; padding: 15px var(--lato); } .riga .fr { grid-row: 2; grid-column: 1 / -1; color: #b9c0bc; } .riga b { font-weight: 700; } .riga .pi span:last-child { display: none; } .volante { display: none; } }
 
 /* Dischetto */
-.dischetto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); padding: clamp(90px, 11vw, 180px) var(--lato); align-items: center; background: #f4c81f; color: #17130a; --ink: #17130a; --fondo: #f4c81f; --acc: #1c3fd6; }
+.dischetto { overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); padding: clamp(90px, 11vw, 180px) var(--lato); align-items: center; background: #f4c81f; color: #17130a; --ink: #17130a; --fondo: #f4c81f; --acc: #1c3fd6; }
 .dischetto h2 { font-size: clamp(40px, 6vw, 104px); font-weight: 900; letter-spacing: -.025em; max-width: 8ch; }
 .dischetto .dt > p { margin: 22px 0 28px; max-width: 46ch; font-size: 18.5px; }
 .scelte { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -92,7 +94,8 @@
 .scelte button.no { animation: scuoti .36s; }
 .scelte button:active { transform: scale(.95); }
 @keyframes scuoti { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } 85% { transform: translateX(-3px); } }
-.floppy { position: relative; width: min(100%, 470px); aspect-ratio: 90 / 94; margin: 0 auto; border-radius: 12px 34px 12px 12px; background: linear-gradient(160deg, #3355ec, #1c3fd6 55%, #1531ab); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28), inset 0 -3px 0 rgba(0, 0, 0, .25), 0 40px 60px -30px rgba(60, 40, 0, .75); transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.floppy { position: relative; width: min(100%, 470px); aspect-ratio: 90 / 94; margin: 0 auto; border-radius: 12px 34px 12px 12px; background: linear-gradient(160deg, #3355ec, #1c3fd6 55%, #1531ab); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28), inset 0 -3px 0 rgba(0, 0, 0, .25); }
+.floppy-p { position: relative; width: min(100%, 470px); margin: 0 auto; } .om-d { position: absolute; left: -17%; top: -8.150%; width: 134%; height: 130.300%; max-width: none; pointer-events: none; }
 .lamina { position: absolute; left: 24%; top: 0; width: 56%; height: 33%; border-radius: 0 0 6px 6px; background: linear-gradient(100deg, #d5dae2, #f7f9fb 38%, #aab2be 60%, #dfe4ea); transition: transform .6s var(--vai); box-shadow: 0 2px 3px rgba(0, 0, 0, .3); }
 .lamina i { position: absolute; left: 60%; top: 14%; width: 22%; height: 70%; background: #1531ab; border-radius: 3px; }
 .floppy.apre .lamina { transform: translateX(-26%); }

@@ -1,4 +1,5 @@
-import { $, $$, vetro, tela, ciclo, limita, mix, tratto, Molla, fermo, dito, audio } from '../js/nucleo.js';
+import { $, $$, vetro, tela, ciclo, limita, mix, tratto, Molla, fermo, dito, audio, numero } from '../js/nucleo.js';
+import { campo } from './campo.js';
 
 // ------------------------------------------------------------------ i colori: prima i bianchi, poi la ruota
 const lineare = v => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -32,29 +33,36 @@ void main(){
 if (!v) { const h = $('h1'); h.className = 'piano'; }
 
 /** Calcola una volta sola quanta luce ogni lettera manda su ogni punto del muro (somma delle sorgenti lungo il tubo). */
-let geo = null;
-function prepara() {
+let geo = null, turno = 0, operaio = null;
+/** Il conto della luce va in un filo a parte; dove non si può, si fa qui. */
+const luce = dati => new Promise(si => {
+  const n = ++turno, qui = () => si(campo(dati)); try { operaio ??= new Worker(new URL('campo.js', import.meta.url), { type: 'module' }); } catch { qui(); return; }
+  const m = e => { if (e.data.n === n) { operaio.removeEventListener('message', m); si(e.data.o); } }; operaio.addEventListener('message', m); operaio.onerror = () => { operaio = null; qui(); }; operaio.postMessage({ ...dati, n });
+});
+async function prepara() {
   if (!v || !v.w) return; const { w, h } = v, stretto = w < 860, mis = document.createElement('canvas').getContext('2d'); mis.font = `${PESO} 100px "lume"`; const larg = stretto ? w * .84 : Math.min(w * .76, h * 1.28), S = 100 * larg / mis.measureText(T).width; mis.font = `${PESO} ${S}px "lume"`;
   const x0 = (w - larg) / 2, y0 = stretto ? h * .345 : h * .565, xs = [...T].map((_, i) => x0 + mis.measureText(T.slice(0, i)).width), bordi = [1, 2, 3].map(i => xs[i] / w);
-  const k = Math.min(v.d, 2048 / w), M = document.createElement('canvas'); M.width = Math.round(w * k); M.height = Math.round(h * k); const x = M.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, M.width, M.height); x.globalCompositeOperation = 'lighter'; x.font = `${PESO} ${S * k}px "lume"`; x.textBaseline = 'alphabetic';
-  x.fillStyle = '#f00'; x.fillText(T, x0 * k, y0 * k); const alone = (c, b, n) => { x.save(); x.shadowColor = c; x.shadowBlur = b * k; x.shadowOffsetX = 9999; for (let i = 0; i < n; i++) x.fillText(T, x0 * k - 9999, y0 * k); x.restore(); }; alone('#0f0', S * .05, 1); alone('#00f', S * .17, 1); v.immagine('uM', M);
+  const k = Math.min(v.d, 2048 / w), M = document.createElement('canvas'); M.width = Math.round(w * k); M.height = Math.round(h * k); const x = M.getContext('2d', { alpha: false, willReadFrequently: true }); x.fillStyle = '#000'; x.fillRect(0, 0, M.width, M.height); x.globalCompositeOperation = 'lighter'; x.font = `${PESO} ${S * k}px "lume"`; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#f00'; x.fillText(T, x0 * k, y0 * k); const alone = (c, b, z) => { const t = document.createElement('canvas'), y = t.getContext('2d'), q = k * z; t.width = Math.round(M.width * z); t.height = Math.round(M.height * z); y.font = `${PESO} ${S * q}px "lume"`; y.textBaseline = 'alphabetic'; y.shadowColor = c; y.shadowBlur = b * q; y.shadowOffsetX = 9999; y.fillText(T, x0 * q - 9999, y0 * q); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, M.width, M.height); }; alone('#0f0', S * .05, .5); alone('#00f', S * .17, .2);
   const GW = stretto ? 76 : 150, GH = Math.round(GW * h / w), P = document.createElement('canvas'); P.width = GW; P.height = GH; const p = P.getContext('2d', { willReadFrequently: true }), f = GW / w; p.font = `${PESO} ${S * f}px "lume"`; p.fillStyle = '#fff';
-  const campo = new Float32Array(GW * GH * 4); let max = 0; const vicino = .058 * S / h, lontano = .44 * S / h;
+  const sorgenti = [], vicino = .058 * S / h, lontano = .44 * S / h;
   for (let l = 0; l < 4; l++) {
-    p.clearRect(0, 0, GW, GH); p.fillText(T[l], xs[l] * f, y0 * f); const d = p.getImageData(0, 0, GW, GH).data, em = []; for (let i = 0; i < GW * GH; i++) { const a = d[i * 4 + 3]; if (a > 40) em.push((i % GW) / GH, Math.floor(i / GW) / GH, a / 255); }
-    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { let s = 0; const a = i / GH, b = j / GH; for (let e = 0; e < em.length; e += 3) { const r = (em[e] - a) ** 2 + (em[e + 1] - b) ** 2, u = r + vicino * vicino, z = r + lontano * lontano; s += em[e + 2] * (vicino / (u * Math.sqrt(u)) + .2 * lontano / (z * Math.sqrt(z))); } campo[(j * GW + i) * 4 + l] = s; if (s > max) max = s; }
+    p.clearRect(0, 0, GW, GH); p.fillText(T[l], xs[l] * f, y0 * f); const d = p.getImageData(0, 0, GW, GH).data, em = []; for (let i = 0; i < GW * GH; i++) { const a = d[i * 4 + 3]; if (a > 40) em.push((i % GW) / GH, Math.floor(i / GW) / GH, a / 255); } sorgenti.push(em);
   }
-  const im = new ImageData(GW, GH); for (let i = 0; i < campo.length; i++) im.data[i] = Math.round(255 * (campo[i] / max) ** .25); v.immagine('uL', im);
+  const o = await luce({ GW, GH, sorgenti, vicino, lontano }); if (!o) return; v.immagine('uM', M); v.immagine('uL', new ImageData(o, GW, GH)); scritto = '';
   geo = { xs: [...xs, x0 + larg], y: y0, S, G: [GW, GH], X: bordi };
 }
-if (v) { let attesa; v.misura = () => { clearTimeout(attesa); attesa = setTimeout(prepara, geo ? 140 : 0); }; document.fonts.load(`${PESO} 100px "lume"`).then(() => { prepara(); const o = performance.now() / 1000; luci.forEach((l, i) => { l.da = o + .3 + i * .26; }); }); }
+let scritto = '';
+if (v) { let attesa, carattere = false; v.misura = () => { if (!carattere) return; clearTimeout(attesa); attesa = setTimeout(prepara, geo ? 140 : 0); }; document.fonts.load(`${PESO} 100px "lume"`).then(async () => { carattere = true; await prepara(); const o = performance.now() / 1000; luci.forEach((l, i) => { l.da = o + .3 + i * .26; }); }); }
 
 // come parte un tubo al neon: due colpi a vuoto, poi tiene
-const avvia = e => (e < 0 ? 0 : e < .05 ? .6 : e < .16 ? .02 : e < .22 ? .85 : e < .36 ? .06 : e < .44 ? .9 : e < .56 ? .34 : 1);
+let conta = 0; const avvia = e => (e < 0 ? 0 : e < .05 ? .6 : e < .16 ? .02 : e < .22 ? .85 : e < .36 ? .06 : e < .44 ? .9 : e < .56 ? .34 : 1);
 ciclo(muro, (t, dt) => {
   if (!geo) return; const ora = performance.now() / 1000, C = {};
   luci.forEach((l, i) => { const a = l.on ? l.b ** 1.7 * (fermo ? 1 : avvia(ora - l.da)) : 0; l.v = fermo ? a : mix(l.v, a, 1 - Math.exp(-dt * (l.on ? 42 : 15))); C[`uC${i}`] = colore(l.t).map(lineare); });
-  v.disegna(t, { uV: luci.map(l => l.v), ...C, uG: geo.G, uX: geo.X });
+  // a luci ferme il muro non cambia: si ridisegna solo se una lampada si muove, cambia misura o arriva la prima volta
+  const firma = `${luci.map(l => `${l.v.toFixed(3)} ${l.t}`)} ${v.c.width} ${v.c.height}`; if (firma === scritto && conta > 2) return;
+  if (v.disegna(t, { uV: luci.map(l => l.v), ...C, uG: geo.G, uX: geo.X })) { conta = firma === scritto ? conta + 1 : 0; scritto = firma; }
 });
 
 // ------------------------------------------------------------------ comandi
@@ -80,28 +88,34 @@ c.addEventListener('pointerup', () => { if (tira && tira.m < 7) { accendi(scelta
 aggiorna();
 
 // ------------------------------------------------------------------ il contatore a disco
-const D = tela($('#disco')), euro = n => `${n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`; let watt = 90, prezzo = .25, kwh = 1847.3, giro = 0; const vel = new Molla(90, 26, 9);
-const conti = () => { const g = watt / 1000 * 24 * prezzo; $('#giorno').textContent = euro(g); $('#mese').textContent = euro(g * 30); $('#pz').textContent = `${prezzo.toLocaleString('it-IT', { minimumFractionDigits: 2 })} €/kWh`; };
+const D = tela($('#disco')), euro = n => `${numero(n, { min: 2, max: 2 })} €`; let watt = 90, prezzo = .25, kwh = 1847.3, giro = 0; const vel = new Molla(90, 26, 9);
+const conti = () => { const g = watt / 1000 * 24 * prezzo; $('#giorno').textContent = euro(g); $('#mese').textContent = euro(g * 30); $('#pz').textContent = `${numero(prezzo, { min: 2 })} €/kWh`; };
 const carichi = $$('.carichi button'); carichi.forEach(b => b.addEventListener('click', () => { watt = +b.dataset.w; carichi.forEach(k => k.setAttribute('aria-pressed', String(k === b))); conti(); })); $('#prezzo').addEventListener('input', e => { prezzo = e.target.value / 100; conti(); }); conti();
 const tondo = (x, a, b, w, h, r, f) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fillStyle = f; x.fill(); }, su = (x, a, b, stop) => { const g = x.createLinearGradient(0, a, 0, b); stop.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
-ciclo($('#conto'), (_, dt) => {
-  vel.a = watt; const W = Math.max(0, vel.passo(dt)); if (!fermo) { kwh += W / 1000 * dt; giro += (.12 + (W / 2000) ** .6 * 9) * dt; }
-  const { x, w, h } = D, u = w / 100, H = h; x.clearRect(0, 0, w, h);
+let pronte = null, scrittaW = ['', -1]; const lastra = fn => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = D.c.width; c.height = D.c.height; x.scale(D.d, D.d); fn(x); return c; };
+D.misura = () => { pronte = null; }; Promise.all(['600 20px "lume"', '700 20px Manrope'].map(c => document.fonts.load(c))).then(() => { pronte = null; });
+/** Le parti ferme si dipingono una volta sola: dietro cassa, mostrina, rulli e disco, davanti il riflesso del vetro. */
+const prepara2 = () => { const { w, h } = D, u = w / 100, H = h, cif = 6, cw = 8.3 * u, ch = 12.6 * u, rx = 20.5 * u, ry = 31 * u, fy = 58 * u, fh = 13 * u, cx = w / 2, cy = fy + fh / 2, Rx = 29 * u, Ry = 2.7 * u, sp = 2.1 * u; pronte = { dietro: lastra(x => {
   // cassa in bachelite, mostrina e vetro
   x.save(); x.shadowColor = 'rgba(13,34,39,.40)'; x.shadowBlur = 6 * u; x.shadowOffsetY = 3 * u; tondo(x, 8 * u, 4 * u, 84 * u, H - 14 * u, 13 * u, su(x, 0, H, [[0, '#26393e'], [.5, '#14252a'], [1, '#0a1518']])); x.restore();
   x.lineWidth = .5 * u; x.strokeStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.roundRect(9 * u, 5 * u, 82 * u, H - 16 * u, 12.2 * u); x.stroke(); tondo(x, 15 * u, 11 * u, 70 * u, H - 28 * u, 8 * u, su(x, 11 * u, H, [[0, '#fbf8ef'], [1, '#dfdccf']]));
   x.fillStyle = '#0d2227'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = `600 ${7.4 * u}px "lume"`; x.fillText('Lume', w / 2, 24 * u);
   // rulli: ogni cifra trascina quella dopo quando scatta
-  const cif = 6, cw = 8.3 * u, ch = 12.6 * u, rx = 20.5 * u, ry = 31 * u; tondo(x, rx - 1.6 * u, ry - 1.6 * u, cif * cw + 3.2 * u, ch + 3.2 * u, 2 * u, '#0d2227'); x.textAlign = 'left'; x.font = `700 ${3.7 * u}px Manrope`; x.fillStyle = '#0d2227'; x.fillText('kWh', rx + cif * cw + 2.8 * u, ry + ch - 1.2 * u); x.textAlign = 'center';
-  for (let i = 0; i < cif; i++) { const p = 10 ** (cif - 2 - i), q = kwh / p, base = Math.floor(q), f = i === cif - 1 ? q - base : tratto(1 - Math.min(.1 * (p > .1 ? .1 / p * 10 : 1), 1), 1, q - base), a = rx + i * cw; x.save(); x.beginPath(); x.rect(a + .5 * u, ry, cw - u, ch); x.clip(); x.fillStyle = su(x, ry, ry + ch, i === cif - 1 ? [[0, '#7e2414'], [.5, '#e2502f'], [1, '#6e1d0f']] : [[0, '#0c1315'], [.5, '#39464a'], [1, '#080d0f']]); x.fillRect(a, ry, cw, ch); x.fillStyle = '#fff'; x.font = `700 ${9.2 * u}px Manrope`; for (const [k, y] of [[base % 10, 0], [(base + 1) % 10, 1]]) x.fillText(k, a + cw / 2, ry + ch * .77 + (y - f) * ch); x.restore(); }
+  tondo(x, rx - 1.6 * u, ry - 1.6 * u, cif * cw + 3.2 * u, ch + 3.2 * u, 2 * u, '#0d2227'); x.textAlign = 'left'; x.font = `700 ${3.7 * u}px Manrope`; x.fillStyle = '#0d2227'; x.fillText('kWh', rx + cif * cw + 2.8 * u, ry + ch - 1.2 * u);
+  for (let i = 0; i < cif; i++) { const a = rx + i * cw; x.fillStyle = su(x, ry, ry + ch, i === cif - 1 ? [[0, '#7e2414'], [.5, '#e2502f'], [1, '#6e1d0f']] : [[0, '#0c1315'], [.5, '#39464a'], [1, '#080d0f']]); x.fillRect(a + .5 * u, ry, cw - u, ch); }
   // il disco d'alluminio, visto quasi di taglio dentro la sua feritoia
-  const fy = 58 * u, fh = 13 * u, cx = w / 2, cy = fy + fh / 2, Rx = 29 * u, Ry = 2.7 * u, sp = 2.1 * u; tondo(x, 18 * u, fy, 64 * u, fh, 2.4 * u, su(x, fy, fy + fh, [[0, '#05090a'], [.6, '#1b2a2e'], [1, '#33464b']])); x.save(); x.beginPath(); x.roundRect(18 * u, fy, 64 * u, fh, 2.4 * u); x.clip();
+  tondo(x, 18 * u, fy, 64 * u, fh, 2.4 * u, su(x, fy, fy + fh, [[0, '#05090a'], [.6, '#1b2a2e'], [1, '#33464b']])); x.save(); x.beginPath(); x.roundRect(18 * u, fy, 64 * u, fh, 2.4 * u); x.clip();
   const met = x.createLinearGradient(cx - Rx, 0, cx + Rx, 0); [[0, '#5c696d'], [.2, '#c4ced1'], [.42, '#ffffff'], [.6, '#b4bfc2'], [.8, '#e6ecee'], [1, '#56646a']].forEach(([o, k]) => met.addColorStop(o, k)); x.fillStyle = met; x.beginPath(); x.ellipse(cx, cy - sp / 2, Rx, Ry, 0, Math.PI, 0); x.lineTo(cx + Rx, cy + sp / 2); x.ellipse(cx, cy + sp / 2, Rx, Ry, 0, 0, Math.PI); x.closePath(); x.fill();
-  x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(cx, cy - sp / 2, Rx, Ry, 0, 0, 7); x.fill();
-  for (let k = 0; k < 90; k++) { const a = giro + k / 90 * Math.PI * 2, s = Math.sin(a); if (s <= 0) continue; const px = cx - Math.cos(a) * Rx, py = cy + s * Ry; x.fillStyle = k < 5 ? '#d5321b' : 'rgba(13,34,39,.55)'; x.fillRect(px, py - sp / 2, Math.max(.5, (k < 5 ? 2.05 : .62) * u * s), sp); } tondo(x, cx - .9 * u, fy, 1.8 * u, fh, 0, '#8b999d'); x.restore();
-  x.fillStyle = '#0d2227'; x.font = `700 ${11.5 * u}px "lume"`; x.fillText(`${Math.round(W).toLocaleString('it-IT')} W`, cx, H - 24 * u);
-  // il riflesso del vetro
-  x.save(); x.beginPath(); x.roundRect(15 * u, 11 * u, 70 * u, H - 28 * u, 8 * u); x.clip(); x.fillStyle = 'rgba(255,255,255,.20)'; x.beginPath(); x.moveTo(20 * u, 0); x.lineTo(43 * u, 0); x.lineTo(10 * u, H); x.lineTo(-13 * u, H); x.fill(); x.beginPath(); x.moveTo(49 * u, 0); x.lineTo(54 * u, 0); x.lineTo(21 * u, H); x.lineTo(16 * u, H); x.fill(); x.restore();
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(cx, cy - sp / 2, Rx, Ry, 0, 0, 7); x.fill(); x.restore(); }), davanti: lastra(x => {
+  x.save(); x.beginPath(); x.roundRect(15 * u, 11 * u, 70 * u, H - 28 * u, 8 * u); x.clip(); x.fillStyle = 'rgba(255,255,255,.20)'; x.beginPath(); x.moveTo(20 * u, 0); x.lineTo(43 * u, 0); x.lineTo(10 * u, H); x.lineTo(-13 * u, H); x.fill(); x.beginPath(); x.moveTo(49 * u, 0); x.lineTo(54 * u, 0); x.lineTo(21 * u, H); x.lineTo(16 * u, H); x.fill(); x.restore(); }) }; };
+ciclo($('#conto'), (_, dt) => {
+  vel.a = watt; const W = Math.max(0, vel.passo(dt)); if (!fermo) { kwh += W / 1000 * dt; giro += (.12 + (W / 2000) ** .6 * 9) * dt; } if (!pronte) prepara2();
+  const { x, w, h } = D, u = w / 100, H = h, cif = 6, cw = 8.3 * u, ch = 12.6 * u, rx = 20.5 * u, ry = 31 * u, fy = 58 * u, fh = 13 * u, cx = w / 2, cy = fy + fh / 2, Rx = 29 * u, Ry = 2.7 * u, sp = 2.1 * u; x.clearRect(0, 0, w, h); x.drawImage(pronte.dietro, 0, 0, w, h);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = `700 ${9.2 * u}px Manrope`; x.save(); x.beginPath(); x.rect(rx, ry, cif * cw, ch); x.clip();
+  for (let i = 0; i < cif; i++) { const p = 10 ** (cif - 2 - i), q = kwh / p, base = Math.floor(q), f = i === cif - 1 ? q - base : tratto(1 - Math.min(.1 * (p > .1 ? .1 / p * 10 : 1), 1), 1, q - base), a = rx + i * cw + cw / 2; x.fillText(base % 10, a, ry + ch * .77 - f * ch); if (f > 0) x.fillText((base + 1) % 10, a, ry + ch * .77 + (1 - f) * ch); } x.restore();
+  for (let k = 0; k < 90; k++) { const a = giro + k / 90 * Math.PI * 2, s = Math.sin(a); if (s <= 0) continue; const px = cx - Math.cos(a) * Rx, py = cy + s * Ry; x.fillStyle = k < 5 ? '#d5321b' : 'rgba(13,34,39,.55)'; x.fillRect(px, py - sp / 2, Math.max(.5, (k < 5 ? 2.05 : .62) * u * s), sp); } x.fillStyle = '#8b999d'; x.fillRect(cx - .9 * u, fy, 1.8 * u, fh);
+  const n = Math.round(W); if (n !== scrittaW[1]) scrittaW = [`${numero(n)} W`, n]; x.fillStyle = '#0d2227'; x.font = `700 ${11.5 * u}px "lume"`; x.fillText(scrittaW[0], cx, H - 24 * u);
+  x.drawImage(pronte.davanti, 0, 0, w, h);
 });
 
 // ------------------------------------------------------------------ il quadro
