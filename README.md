@@ -52,7 +52,9 @@ Tutto passa da un ciclo solo, in `src/js/nucleo.js`, e ogni pagina segue le stes
 
 - le misure si leggono con `rett()`, `finestra` e `misure()`, mai dopo aver scritto uno stile nello stesso fotogramma;
 - quello che non cambia si dipinge una volta (figurine, ombre, sfondi) e poi si sposta; quando è tutto fermo non si ridisegna niente;
-- gli shader si compilano senza fermare la pagina, e se la scheda grafica non regge le scene si disegnano con meno punti;
+- gli shader si compilano senza fermare la pagina;
+- la nitidezza viene prima: ogni scena chiede quanti punti disegnare a `nitidezza()`, che non scende mai sotto quelli dello schermo se il freno non è davvero la scheda grafica. Un PC occupato da altri programmi non è un motivo per sgranare; dove c’è margine si sale a una volta e mezzo, per bordi più lisci;
+- le immagini a tutto schermo sono larghe almeno 1920 punti;
 - i lavori pesanti e il primo fotogramma delle sezioni più in basso aspettano un momento libero (`poi()`);
 - lo spessore delle lettere si anima a gradini (`--gradini`): ogni spessore diverso è un carattere da preparare;
 - su quello che si muove, o sotto, niente sfumature grandi e fili fatti con `box-shadow`: in Firefox si rifanno a ogni fotogramma. Al loro posto un'immagine, una tela dipinta una volta o un `outline`;
