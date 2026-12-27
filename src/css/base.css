@@ -109,7 +109,7 @@ img { max-width: 100%; }
 .sistemi { display: flex; gap: 6px; margin-bottom: 16px; }
 .sistemi button { min-height: 40px; padding: 0 16px; border-radius: 99px; font-weight: 650; background: var(--velo); }
 .sistemi button[aria-pressed=true] { background: var(--ink); color: var(--fondo); }
-@media (max-width: 860px) { .scarica, .attenzione { grid-template-columns: 1fr; } .con-novita .note { grid-column: 1; grid-row: auto; } }
+@media (max-width: 860px) { .scarica, .attenzione { grid-template-columns: 1fr; } .con-novita.con-attenzione { grid-template-rows: none; } .con-novita.con-attenzione .note { grid-row: auto; } .con-novita .note { grid-column: 1; grid-row: auto; } }
 
 /* Aiuto: qui passeggia il coleottero */
 .aiuto { position: relative; margin: 0 var(--lato) clamp(60px, 8vw, 110px); padding: 26px 28px; border-radius: var(--rag); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; background: var(--velo); }

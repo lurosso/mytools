@@ -163,7 +163,7 @@ body.dragging{cursor:grabbing;user-select:none}body.dragging *{cursor:grabbing!i
 <script>
 'use strict';
 /* 00-util.js */
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 /* Alzato: utilità di base. Tutti i file in src/js condividono lo stesso scope (vedi build.mjs). */
 const { abs, min, max, sin, cos, tan, hypot, atan2, sqrt, PI, exp } = Math;
 const TAU = PI * 2, RAD = PI / 180;
@@ -1522,6 +1522,16 @@ function glProgram(vs, fs) {
   const gl = GL.gl, p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); gl.attachShader(p, q); }
   gl.linkProgram(p); const o = { p, u: null, use() { if (!this.u) { if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { const l = gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join('\n') + gl.getProgramInfoLog(p); throw new Error('Shader: ' + l); } this.u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace(/\[0\]$/, ''); this.u[k] = gl.getUniformLocation(p, a.name); } } gl.useProgram(p); return this.u; } }; return o;
 }
+/* aspetta che i programmi siano compilati senza fermare la pagina. Firefox non ha l'estensione che lo dice: un segnale in coda dopo la compilazione fa lo stesso servizio */
+async function glWait(L) {
+  const gl = GL.gl, x = gl.getExtension('KHR_parallel_shader_compile'), todo = L.filter(p => p && !p.ok); if (!todo.length) return;
+  if (x) { for (const p of todo) while (!GL.lost && !gl.getProgramParameter(p.p, x.COMPLETION_STATUS_KHR)) await sleep(25); }
+  else { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), t = performance.now(); gl.flush(); while (!GL.lost && gl.clientWaitSync(f, 0, 0) === gl.TIMEOUT_EXPIRED && performance.now() - t < 120000) await sleep(40); gl.deleteSync(f); }
+  /* si leggono subito anche i nomi dei parametri: piu' tardi la domanda resterebbe in coda dietro ad altre compilazioni */
+  if (!GL.lost) for (const p of todo) { p.use(); p.ok = true; }
+}
+/* programmi della vista di base: true se sono pronti, altrimenti ne attende la compilazione e richiama then */
+function glWarm(then) { if (GL.warm) return true; if (!GL.wq) { GL.wq = []; const g = GL.main; glWait([GL.main, GL.dep, GL.bg, GL.ao, GL.post]).then(() => { const q = GL.wq || []; GL.wq = null; if (GL.main === g && !GL.lost) GL.warm = true; UI.wait3(false); for (const f of new Set(q)) f(); }); UI.wait3(true); } if (then) GL.wq.push(then); return false; }
 function glTex(w, hh, ifmt, fmt, type, data = null, filt) { const gl = GL.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, hh, 0, fmt, type, data); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, filt || gl.NEAREST); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t; }
 /* il contesto grafico nasce solo quando serve (3D, render, catalogo) */
 function glNeed() { if (GL.gl || GL.failed) return !!GL.gl; GL.failed = !glInit(GL.cv); if (GL.failed) UI.toast('Vista 3D non disponibile: questo browser non supporta WebGL 2. Prova con Edge, Chrome o Firefox aggiornati.', 'err'); return !GL.failed; }
@@ -1529,11 +1539,11 @@ function glNeed() { if (GL.gl || GL.failed) return !!GL.gl; GL.failed = !glInit(
 function glRest() { const gl = GL.gl; if (!gl || GL.lost || View3.active || Render.on) return; freeTarget(); for (const m of GL.meshes.values()) m.free(); GL.meshes.clear(); for (const s of GL.shells) s?.free(); GL.shells = []; GL.shellRev = 0; Luce.free(); GL.shKey = null; GL.cv.width = GL.cv.height = 1; gl.flush(); }
 function glInit(cv) {
   GL.cv = cv; const gl = GL.gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }); if (!gl) return false;
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); GL.lost = true; }); cv.addEventListener('webglcontextrestored', () => { GL.meshes.clear(); GL.shells = []; GL.shellRev = 0; GL.shKey = null; GL.ground = GL.mt = GL.ac = GL.nv = GL.eq = null; Luce.lost(); Film.lost(); matDirty = true; GL.fb = null; thumbFb = null; Object.assign(Render, { prog: null, bf: null, sc: null, key: null, warm: false }); GL.lost = false; glSetup(); Bus.emit('gl'); });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); GL.lost = true; }); cv.addEventListener('webglcontextrestored', () => { GL.meshes.clear(); GL.shells = []; GL.shellRev = 0; GL.shKey = null; GL.ground = GL.mt = GL.ac = GL.nv = GL.eq = null; Luce.warm = false; Luce.lost(); Film.lost(); matDirty = true; GL.fb = null; thumbFb = null; Object.assign(Render, { prog: null, bf: null, sc: null, key: null, warm: false }); GL.lost = false; glSetup(); Bus.emit('gl'); });
   glSetup(); return true;
 }
 function glSetup() { // anche dopo una perdita del contesto: le estensioni vanno riattivate
-  const gl = GL.gl; gl.getExtension('KHR_parallel_shader_compile'); GL.cbf = !!gl.getExtension('EXT_color_buffer_float'); GL.fblend = !!gl.getExtension('EXT_float_blend'); GL.main = glProgram(VS_MAIN(0), FS_MAIN); GL.real = GL.bgR = null; GL.dep = glProgram(VS_DEP, FS_DEP); GL.bg = glProgram(VS_FS, FS_BG(0)); GL.ao = glProgram(VS_FS, FS_AO(Luce.big ? 18 : 10)); GL.post = glProgram(VS_FS, FS_POST(Luce.big ? 2 : 1)); GL.vao0 = gl.createVertexArray();
+  const gl = GL.gl; GL.par = !!gl.getExtension('KHR_parallel_shader_compile'); GL.cbf = !!gl.getExtension('EXT_color_buffer_float'); GL.fblend = !!gl.getExtension('EXT_float_blend'); GL.warm = false; GL.wq = null; GL.main = glProgram(VS_MAIN(0), FS_MAIN); GL.real = GL.bgR = null; GL.dep = glProgram(VS_DEP, FS_DEP); GL.bg = glProgram(VS_FS, FS_BG(0)); GL.ao = glProgram(VS_FS, FS_AO(Luce.big ? 18 : 10)); GL.post = glProgram(VS_FS, FS_POST(Luce.big ? 2 : 1)); GL.vao0 = gl.createVertexArray();
   GL.matT = glTex(4, 256, gl.RGBA32F, gl.RGBA, gl.FLOAT, new Float32Array(4096)); GL.shN = 2048;
   GL.shT = glTex(GL.shN, GL.shN, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
   GL.shF = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, GL.shF); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, GL.shT, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1647,6 +1657,7 @@ function groundMesh() { const B = new Mesh(false), L = 300; B.quadI(B.v(-L, 0, -
 const thumbCache = new Map(), thumbQ = []; let thumbFb = null, thumbBusy = false;
 function thumb(kind, key, w, hh, cb, idle) { const k = kind + key + w; if (thumbCache.has(k)) return cb(thumbCache.get(k)); if (!GL.gl && idle) return; if (!glNeed()) return; thumbQ.push([kind, key, w, hh, k, cb]); if (!thumbBusy) { thumbBusy = true; requestAnimationFrame(thumbRun); } }
 function thumbRun() {
+  if (!glWarm(thumbRun)) return;
   const t0 = performance.now(); while (thumbQ.length && performance.now() - t0 < 10) { const [kind, key, w, hh, k, cb] = thumbQ.shift(); if (!thumbCache.has(k)) try { thumbCache.set(k, thumbDraw(kind, key, w, hh)); } catch (e) { console.warn(e); thumbCache.set(k, ''); } cb(thumbCache.get(k)); }
   if (thumbQ.length) requestAnimationFrame(thumbRun); else { thumbBusy = false; if (thumbFb) { const gl = GL.gl; gl.deleteFramebuffer(thumbFb.ms); gl.deleteFramebuffer(thumbFb.rs); thumbFb.r.forEach(r => gl.deleteRenderbuffer(r)); thumbFb = null; } Bus.emit('redraw'); }
 }
@@ -1684,8 +1695,8 @@ const Luce = {
   key: () => [P.id, rev, JSON.stringify(P.site)].join(),
   /* compila i programmi senza bloccare l'interfaccia */
   async ready() {
-    const gl = GL.gl, x = gl.getExtension('KHR_parallel_shader_compile'); if (!GL.real) { GL.real = glProgram(VS_MAIN(1), FS_REAL(!this.big)); GL.bgR = glProgram(VS_FS, FS_BG(1)); GL.lres = glProgram(VS_FS, FS_LRES); GL.lpan = glProgram(VS_FS, FS_LPAN); GL.lbk = glProgram(VS_FS, PT_SRC(2)); }
-    const L = [GL.real, GL.bgR, GL.lres, GL.lpan, GL.lbk]; if (x) for (const p of L) while (GL.real && !gl.getProgramParameter(p.p, x.COMPLETION_STATUS_KHR)) await sleep(25); return !!GL.real;
+    if (!GL.real) { GL.real = glProgram(VS_MAIN(1), FS_REAL(!this.big)); GL.bgR = glProgram(VS_FS, FS_BG(1)); GL.lres = glProgram(VS_FS, FS_LRES); GL.lpan = glProgram(VS_FS, FS_LPAN); GL.lbk = glProgram(VS_FS, PT_SRC(2)); this.warm = false; }
+    await glWait([GL.dep, GL.ao, GL.post, GL.real, GL.bgR, GL.lres, GL.lpan, GL.lbk]); if (GL.real?.ok) this.warm = true; return !!GL.real;
   },
   /* distribuisce facce e sonde in un unico atlante e scrive posizione e normale di ogni punto da calcolare */
   layout(studio, focus) {
@@ -2020,7 +2031,7 @@ const Render = {
   supported: () => GL.gl && GL.cbf && GL.fblend,
   compile() { if (this.prog) return; this.prog = { pt: glProgram(VS_FS, PT_SRC(0)), pv: glProgram(VS_FS, PT_SRC(1)), dm: glProgram(VS_FS, FS_DEMOD), at: glProgram(VS_FS, FS_ATROUS), tm: glProgram(VS_FS, FS_TEMP), out: glProgram(VS_FS, FS_OUT), me: glProgram(VS_FS, FS_METER) }; },
   /* la compilazione avviene in parallelo nel driver: l'interfaccia resta fluida */
-  async ready() { this.compile(); const gl = GL.gl, x = gl.getExtension('KHR_parallel_shader_compile'); if (x) for (const k in this.prog) while (!gl.getProgramParameter(this.prog[k].p, x.COMPLETION_STATUS_KHR)) await sleep(30); this.warm = true; },
+  async ready() { this.compile(); const g = this.prog; await glWait(Object.values(g)); if (this.prog === g) this.warm = true; },
   freeScene() { const gl = GL.gl; if (this.sc) { gl.deleteTexture(this.sc.tri); gl.deleteTexture(this.sc.bvh); this.sc = null; } },
   freeBuf() { const gl = GL.gl, b = this.bf; if (!b) return; b.t.forEach(t => gl.deleteTexture(t)); b.f.forEach(f => gl.deleteFramebuffer(f)); this.bf = null; },
   stop(free) { this.on = false; this.run = (this.run || 0) + 1; if (free && GL.gl) { this.freeBuf(); this.freeScene(); GL.gl.flush(); } },
@@ -2329,7 +2340,7 @@ const View3 = {
     const n = performance.now(), dt = n - (this.ld || 0), mv = dt < 140; this.ld = n; if (mv) { this.ft = lerp(this.ft, dt, .14); if (++this.fc % 8 === 0) { if (this.ft > 27 && this.ql > .5) { this.ql = max(.5, this.ql - .125); this.dn = n; this.ft = 20; } else if (this.ft < 17.6 && this.ql < 1 && n - (this.dn || 0) > 2500) { this.ql = min(1, this.ql + .125); this.dn = n - 1200; } } } this.qs = mv ? this.ql : 1; clearTimeout(this.qt); if (this.qs < 1) this.qt = setTimeout(() => { if (this.active && !Render.view?.busy) { this.ld = 0; this.draw(); } }, 190);
   },
   draw() {
-    this.pace(); this.size(); const c = this.lastCam = this.cam(), walk = this.mode === 'walk', all = this.roof && !walk, bg = UI.bg3 || [[.93, .94, .93], [.8, .83, .81]];
+    if (!glWarm(this.rq ||= () => this.req())) return; this.pace(); this.size(); const c = this.lastCam = this.cam(), walk = this.mode === 'walk', all = this.roof && !walk, bg = UI.bg3 || [[.93, .94, .93], [.8, .83, .81]];
     try {
       const o = { ...c, walk, floors: all || walk ? P.floors.map((_, i) => i) : this.floors(), cutY: all ? 99 : this.cutY, auto: this.auto && !walk && !all, roof: all, bg, ghost: Tool.id === 'item' ? Tool.ghost : null };
       if (walk) { if (Luce.use(c)) { Luce.live({ ...o, real: Luce.pack(Luce.A) }, !!roomOf(F(), c.eye[0], c.eye[2])); o.real = Luce.pack(Luce.A); } } else if (!all) { const R = Luce.model(o); if (R) o.real = R; } drawScene(o);
@@ -2818,7 +2829,7 @@ Object.assign(Film, {
         if (real) { const L = this.active(t); for (let k = 0; k < L.length; k++) { const l = layers[k] ||= h('canvas', { width: W, height: H }).getContext('2d', { alpha: false }); if (!(await this.trace(L[k], t - L[k].t0, W, H, stop, () => l.drawImage(GL.cv, 0, 0)))) { out.kill(); return null; } } shoot = s => layers[L.indexOf(s)].canvas; } else { this.size(W, H); shoot = (s, tl) => { this.expose(s, tl, asp, n, .5 / fps); }; }
         this.paint(g, W, H, t, shoot); await out.add(cv); const now = performance.now(); if (now - last > 120 || i === N - 1) { last = now; const el = (now - t0) / 1000; each({ phase: 'video', k: (i + 1) / N, i: i + 1, n: N, left: el / (i + 1) * (N - i - 1), cv, t }); await pausa(); }
       }
-      const m = await out.end(); out = null; if (snd) { each({ phase: 'musica', k: 1 }); const b = await snd; if (b) await Video.sound(m, b); } const blob = m.finish(); return { blob, W, H, fps, d: this.len, sec: (performance.now() - t0) / 1000 };
+      const m = await out.end(); out = null; if (snd) { each({ phase: 'musica', k: 1 }); const b = await snd; if (b) await Video.sound(m, b); } const blob = m.finish(); return { blob, W, H, fps, d: this.len, sec: (performance.now() - t0) / 1000, opus: m.ac?.codec === 'opus', mute: !!snd && !m.ac };
     } finally { out?.kill(); Native?.awake(false); this.hist?.free(); this.hist = null; if (real) { Render.stop(true); } }
   },
   /* un fotogramma con il render vero: spp campioni, ognuno con la camera in un istante diverso dell'esposizione */
@@ -3287,10 +3298,12 @@ const UI = {
     walk && chip('Vai a…', null, e => this.goMenu(e.currentTarget), { title: 'Raggiungi una stanza camminando' }), this.lightChip = Render.supported() && (walk || (Luce.big && !V3.roof)) && chip('', Luce.want, () => { Luce.want = !Luce.want; Luce.lt = null; if (!Luce.want) Luce.run++; try { localStorage.setItem('alzato-luce', Luce.want ? 1 : 0); } catch { } this.opts3(); V3.req(); }, { title: 'Usa la luce calcolata dal motore di render' }),
     this.view === '3d' && walk && ibtn(this.full ? 'min' : 'max', this.full ? 'Esci dallo schermo intero' : 'Schermo intero', () => this.immerse(!this.full)), walk && !COARSE && !this.full && h('span', { class: 'chip txt' }, 'Clic sul pavimento per andarci, W A S D per muoverti')].filter(Boolean)); this.light(); this.navs();
   },
-  light() { if (this.lightChip) this.lightChip.textContent = Luce.busy && Luce.want ? `Calcolo la luce, ${Math.round(Luce.k * 100)}%` : 'Luce realistica'; },
+  light() { if (this.lightChip) this.lightChip.textContent = Luce.busy && Luce.want ? Luce.warm ? `Calcolo la luce, ${Math.round(Luce.k * 100)}%` : 'Avvio il motore della luce…' : 'Luce realistica'; },
+  /* prima apertura del 3D: la scheda grafica compila i suoi programmi */
+  wait3(on) { const E = this.el.prog; if (this.view === 'render' || this.view === 'video' || !E) return; E.hidden = !on; if (on) E.replaceChildren(h('i'), h('span', {}, 'Preparo la vista 3D…')); },
   navs() { const on = (this.view === '3d' || (this.view === 'video' && FilmUI.aim)) && View3.mode === 'walk'; Mini.show(on && (innerWidth > 820 || this.full || !sel.length)); this.el.joy.hidden = !(on && COARSE); },
   setView(v) {
-    if (v !== 'plan' && !glNeed()) return this.toast('Questo browser non supporta WebGL 2: la vista 3D non è disponibile. Prova con Edge, Chrome o Firefox aggiornati.', 'err'); clearTimeout(this.restT); if (v === 'plan') this.restT = setTimeout(glRest, 2500); else if (v !== 'render' && v !== 'video' && Render.supported()) this.restT = setTimeout(() => Luce.ready().then(() => Render.warm || Render.ready()).catch(() => { }), 700); // i motori di luce e di render si preparano mentre guardi il 3D
+    if (v !== 'plan' && !glNeed()) return this.toast('Questo browser non supporta WebGL 2: la vista 3D non è disponibile. Prova con Edge, Chrome o Firefox aggiornati.', 'err'); clearTimeout(this.restT); if (v === 'plan') this.restT = setTimeout(glRest, 2500); else if (v !== 'render' && v !== 'video' && Render.supported()) this.restT = setTimeout(() => Luce.ready().then(() => { if (GL.par && !Render.warm) return Render.ready(); }).catch(() => { }), 700); // i motori di luce e di render si preparano mentre guardi il 3D; dove la compilazione blocca la coda grafica, il render aspetta il suo turno
     const was = this.view; if (this.full && v !== '3d') this.immerse(false); this.view = v; document.body.dataset.view = v; for (const b of this.el.views) { b.classList.toggle('on', b.k === v); b.setAttribute('aria-pressed', String(b.k === v)); } View3.active = v !== 'plan' && v !== 'video';
     if (was === 'render' && v !== 'render') RenderUI.leave(); if (was === 'video' && v !== 'video') FilmUI.leave(); if (v === 'video' && was !== 'video') { this.closePanel(); Tool.set('sel'); select(null); Luce.run++; FilmUI.enter(); } if (v === 'render') { this.closePanel(); Tool.set('sel'); RenderUI.enter(); } this.opts3(); this.inspector(); requestAnimationFrame(() => { if (v === 'plan' || v === 'split') { const f = !Plan.w || was === 'split' || v === 'split'; Plan.draw(); if (f) Plan.fit(); } if (v !== 'plan' && v !== 'video') { if (was === 'plan' && !View3.seen) { View3.fit(); View3.seen = true; } View3.req(); } this.float(); });
   },
@@ -3484,7 +3497,7 @@ const FilmUI = {
   /* ricompone tutto: riprese, luce, miniature */
   async refresh(auto) {
     const tok = ++this.tok, live = () => tok === this.tok && UI.view === 'video'; this.pause(); this.sel = null; Film.ready = false; Music.stop(); try { Film.build(); } catch (e) { console.error(e); Film.shots = []; } this.strip(); UI.inspector(); this.fitBox(); if (!Film.shots.length) { this.blank(); this.status(geo(P.floors[0]).rooms.length ? 'Nessuna ripresa da mostrare: scegli almeno una stanza.' : 'Prima disegna almeno una stanza chiusa, poi torna qui.'); return; }
-    this.status(GL.lbk && !Luce.cold ? 'Preparo la luce' : 'Avvio il motore della luce, solo la prima volta', GL.lbk ? 0 : null); let ok = false; try { if (glNeed() && Render.supported()) { Luce.cold = !GL.lbk; await Luce.ready(); Luce.cold = false; } if (!live()) return; this.status('Preparo la luce', 0); ok = await Film.prepare((k, n) => { if (live()) this.status(n > 2 ? `Preparo la luce di ${n} momenti` : 'Preparo la luce', k); }, () => !live()); } catch (e) { console.error(e); if (live()) this.status('Non riesco a preparare la scena: ' + String(e.message).slice(0, 120)); return; } if (!ok || !live()) return; this.status(null); this.prune(); this.thumbs(); this.seek(min(Film.t, Film.len)); UI.inspector(); if (auto) this.play(true);
+    this.status(Luce.warm ? 'Preparo la luce' : 'Avvio il motore della luce, solo la prima volta', Luce.warm ? 0 : null); let ok = false; try { if (glNeed() && Render.supported()) { await Luce.ready(); } if (!live()) return; this.status('Preparo la luce', 0); ok = await Film.prepare((k, n) => { if (live()) this.status(n > 2 ? `Preparo la luce di ${n} momenti` : 'Preparo la luce', k); }, () => !live()); } catch (e) { console.error(e); if (live()) this.status('Non riesco a preparare la scena: ' + String(e.message).slice(0, 120)); return; } if (!ok || !live()) return; this.status(null); this.prune(); this.thumbs(); this.seek(min(Film.t, Film.len)); UI.inspector(); if (auto) this.play(true);
   },
   /* libera la memoria video delle scene che non servono piu' */
   prune() { const use = new Set(Film.shots.flatMap(s => s.nd.map(n => n[0]))); use.add(Film.slots.get('base')); for (const s of [...Film.slots.values()]) if (!use.has(s)) Film.drop(s); for (const s of use) { if (!s) continue; const k = new Set(Film.shots.flatMap(q => q.nd.filter(n => n[0] === s).map(n => n[1]))); if (k.size) for (const [t, A] of [...s.L]) if (!k.has(t)) { Luce.drop(A); s.L.delete(t); } } },
@@ -3540,7 +3553,7 @@ const FilmUI = {
   },
   done(r) {
     const u = URL.createObjectURL(r.blob), n = Film.file(), file = () => new File([r.blob], n, { type: 'video/mp4' }), share = !Native && navigator.canShare && (() => { try { return navigator.canShare({ files: [file()] }); } catch { return false; } })();
-    UI.dialog('Il video è pronto', () => h('div', { class: 'body mk' }, h('video', { src: u, controls: true, loop: true, autoplay: true, playsInline: true, class: 'pv' }), h('p', { class: 'mut' }, `${Math.round(r.d)} secondi, ${r.W}×${r.H}, ${fmt(r.blob.size / 1e6, 1)} MB. Creato in ${r.sec < 90 ? Math.round(r.sec) + ' secondi' : Math.round(r.sec / 60) + ' minuti'}.`), h('div', { class: 'row end' }, share && btn('Condividi', () => navigator.share({ files: [file()], title: P.name }).catch(() => { }), { i: 'out' }), btn('Scarica il video', () => download(r.blob, n), { i: 'save', c: 'pri' }))), { c: r.W >= r.H ? 'lg' : '', modal: true, onclose: () => setTimeout(() => URL.revokeObjectURL(u), 1000) });
+    UI.dialog('Il video è pronto', () => h('div', { class: 'body mk' }, h('video', { src: u, controls: true, loop: true, autoplay: true, playsInline: true, class: 'pv' }), h('p', { class: 'mut' }, `${Math.round(r.d)} secondi, ${r.W}×${r.H}, ${fmt(r.blob.size / 1e6, 1)} MB. Creato in ${r.sec < 90 ? Math.round(r.sec) + ' secondi' : Math.round(r.sec / 60) + ' minuti'}.`), (r.opus || r.mute) && h('p', { class: 'mut' }, r.opus ? 'Questo browser salva l’audio in formato Opus, che alcuni programmi e telefoni non riproducono. Per la massima compatibilità crea il video con Edge, Chrome o l’app Android.' : 'Questo browser non sa codificare l’audio: il video è senza musica.'), h('div', { class: 'row end' }, share && btn('Condividi', () => navigator.share({ files: [file()], title: P.name }).catch(() => { }), { i: 'out' }), btn('Scarica il video', () => download(r.blob, n), { i: 'save', c: 'pri' }))), { c: r.W >= r.H ? 'lg' : '', modal: true, onclose: () => setTimeout(() => URL.revokeObjectURL(u), 1000) });
   }
 };
 

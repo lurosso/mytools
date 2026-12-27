@@ -84,32 +84,32 @@
   "app": "alzato",
   "sis": "win",
   "nome": "Alzato.html",
-  "v": "1.1.0",
+  "v": "1.1.1",
   "req": "Si apre con un doppio clic in Edge, Chrome o Firefox, anche senza rete",
   "etichetta": "Per PC, un file solo",
-  "tag": "alzato-1.1.0",
-  "peso": 694021,
-  "sha256": "d866cc857038e77b49016f7e3b10cfc9db59dc1be0b30df4988b26e5c901f5a6"
+  "tag": "alzato-1.1.1",
+  "peso": 696127,
+  "sha256": "0d3013244549b4c6407d8e12c8c25782a31a66265a44acabbb88197ab8fb2560"
  },
  "alzato-apk": {
   "app": "alzato",
   "sis": "android",
   "nome": "Alzato.apk",
-  "v": "1.1.0",
+  "v": "1.1.1",
   "req": "Android 10 o successivo",
-  "tag": "alzato-1.1.0",
-  "peso": 254642,
-  "sha256": "443ed201ad638119be36118ff5405598cf5056c98fca2d4cd37412127719ddf8"
+  "tag": "alzato-1.1.1",
+  "peso": 258739,
+  "sha256": "6a9499508396d25781c9e49a02a21ecc3da5e29d958956bbf9160086ed410b6d"
  },
  "obdmaster-apk": {
   "app": "obdmaster",
   "sis": "android",
   "nome": "OBDMaster.apk",
-  "v": "1.0.1",
+  "v": "1.0.2",
   "req": "Android 8 o successivo, con un adattatore OBD Bluetooth o Wi-Fi",
-  "tag": "obdmaster-1.0.1",
-  "peso": 131692,
-  "sha256": "60d88c891f6e356ba7431d77dfdf475cb9e07c9376aa0bfaf7a285d2e95d17ba"
+  "tag": "obdmaster-1.0.2",
+  "peso": 135788,
+  "sha256": "ec2841e041f27604a6dbd6f02a47d8b40ec8780d4b9a534bc0d62e3387f5cd79"
  },
  "risacca-win": {
   "app": "risacca",

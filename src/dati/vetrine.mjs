@@ -26,7 +26,7 @@ export const vetrine = {
 
   obdmaster: {
     stile: 'scalinata', vf: '#0b0703', vi: '#ffe9c2', va: '#ffb000', v1: '#ff9a1f', v2: '#ff3b24', v3: '#ffd98a', titolo: 'Un’auto, sedici centraline.', dice: 'Schermate vere, con l’auto dimostrativa dell’app: gli errori sono inventati.',
-    q: [['scansione', 'La scansione', 'L’onda attraversa l’auto e interroga una centralina alla volta.'], ['mappa', 'Dove sta il guasto', 'Rosso se c’è adesso, ambra se è rimasto in memoria.'], ['centraline', 'Centralina per centralina', 'Motore, freni, airbag, porte: ognuna con i suoi errori.'], ['diagnosi', 'Spiegato in italiano', 'Il codice, cosa vuol dire e com’era il motore quando è comparso.'], ['dati', 'Dati dal vivo', 'Giri, temperature, carico: tocchi una voce e diventa un grafico.'], ['permessi', 'Cosa puoi fare', 'Dipende dall’auto e dall’adattatore. Le modifiche partono spente.']],
+    q: [['scansione', 'La scansione', 'L’onda attraversa l’auto e interroga una centralina alla volta.'], ['mappa', 'Dove sta il guasto', 'Rosso se c’è adesso, ambra se è rimasto in memoria.'], ['centraline', 'Centralina per centralina', 'Motore, freni, airbag, porte: ognuna con i suoi errori.'], ['diagnosi', 'Spiegato in italiano', 'Il codice, cosa vuol dire e com’era il motore quando è comparso.'], ['dati', 'Dati dal vivo', 'Giri, temperature, carico: tocchi una voce e diventa un grafico.'], ['permessi', 'Cosa puoi fare', 'Dipende dall’auto e dall’adattatore. Le modifiche partono spente.'], ['conferma', 'Le cose rischiose', 'Ti spiega cosa può andare storto. Per scrivere trascini fino in fondo.']],
   },
 
   // ------------------------------------------------------------ arco
