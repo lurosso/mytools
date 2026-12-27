@@ -175,21 +175,21 @@
   "app": "ponte",
   "sis": "win",
   "nome": "Ponte.exe",
-  "v": "1.0.2",
+  "v": "1.0.3",
   "req": "Windows 11, o Windows 10 dalla versione 2004, a 64 bit. Niente da installare",
-  "tag": "ponte-1.0.2",
-  "peso": 2614784,
-  "sha256": "4e9e452c90c3107520d89cc6a21e4693bd54ce9b98bfa92711ab16feb49bc158"
+  "tag": "ponte-1.0.3",
+  "peso": 2617856,
+  "sha256": "066e609d18806aecb7e4d6f33474fe0356b7fc4043c057e00384d069e92d68b0"
  },
  "ponte-apk": {
   "app": "ponte",
   "sis": "android",
   "nome": "Ponte.apk",
-  "v": "1.0.2",
+  "v": "1.0.3",
   "req": "Android 10 o successivo",
-  "tag": "ponte-1.0.2",
-  "peso": 386326,
-  "sha256": "84cceeb8a7f3c940e1b663deca889d4fe757d49034fd72ed9c8a2484dc7ceefb"
+  "tag": "ponte-1.0.3",
+  "peso": 386762,
+  "sha256": "24fb6d1c7b853737957372cf8943e7572c386459bec17aff93519711a73a88ea"
  },
  "pockettv-win": {
   "app": "pockettv",
