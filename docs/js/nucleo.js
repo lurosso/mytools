@@ -62,40 +62,63 @@ const lavori = new Map();
 let raf = 0, prima = 0, sveglioFino = 0, salta = false, durata = .016;
 
 /**
- * Resa delle scene, da 1 a .45. Se i fotogrammi arrivano tardi si disegnano meno punti, nella misura che serve; se non cambia niente il
- * freno è altrove e la nitidezza torna com'era; se il rallentamento era passeggero (un altro programma che lavorava) si risale piano piano.
- * Quello che si impara qui vale anche per le pagine successive della stessa visita.
+ * Resa delle scene: quanti punti si disegnano rispetto a quelli dello schermo. Di norma 1, cioè tutti.
+ * Sale a 1,5 sugli schermi normali quando la scheda grafica ha margine: i bordi disegnati dagli shader non sono più a scalini.
+ * Scende solo se è proprio la scheda grafica a restare indietro, e lo dice lei (vedi sonda): con il PC occupato da altri programmi togliere
+ * punti non serve a niente e sgrana tutto. Mai sotto un punto disegnato per ogni punto della pagina; un gradino più giù (.6) è l'ultima
+ * risorsa, per le schede che anche così vanno a scatti. Quello che si impara vale anche per le pagine successive della stessa visita.
  * "ogni" vale più di 1 solo dove manca del tutto la scheda grafica: gli shader si ridisegnano un fotogramma ogni tanti e la pagina scorre.
  */
-const CHIAVE = 'mytools-resa', avvio = performance.now(), campioni = []; let bocciate = 0; // le risalite che non hanno retto: dopo due non si riprova
+const CHIAVE = 'mytools-nitidezza', LUSSO = 1.5, FONDO = .6, avvio = performance.now(), campioni = []; let bocciate = 0; // le risalite che non hanno retto: dopo due non si riprova
 const ricorda = () => { try { sessionStorage.setItem(CHIAVE, `${resa.q} ${resa.ogni} ${bocciate}`); } catch { /* memoria vietata: si rimisura a ogni pagina */ } };
 export const resa = (() => {
   let v = null; try { v = sessionStorage.getItem(CHIAVE)?.split(' ').map(Number); } catch { /* come sopra */ }
-  if (v?.[0] >= .45 && v[0] <= 1) { bocciate = v[2] || 0; return { q: v[0], ogni: v[1] > 1 ? v[1] : 1 }; }
-  return { q: (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2 ? .75 : 1, ogni: 1 };
+  if (v?.[0] >= FONDO && v[0] <= LUSSO) { bocciate = v[2] || 0; return { q: v[0], ogni: v[1] > 1 ? v[1] : 1 }; }
+  return { q: 1, ogni: 1 };
 })();
+/** Punti disegnati per ogni punto della pagina, per una scena che ne regge al massimo "max". */
+export const nitidezza = max => { const p = devicePixelRatio || 1, b = Math.min(p, max); return resa.q > 1 ? Math.max(b, Math.min(p * resa.q, max)) : resa.q <= FONDO ? b * FONDO : Math.max(Math.min(b, 1), b * resa.q); };
+
+// È la scheda grafica a restare indietro? Appena una scena ha mandato i suoi comandi si mette un segnalino in coda e si guarda dopo quanto ci è
+// passata sopra: se ci vuole buona parte del fotogramma il freno è lei, altrimenti è il processore, di questa pagina o di altri programmi.
+// Senza scheda grafica disegna il processore, e il browser lo dice nel nome.
+const inAttesa = new WeakSet(); let attesa = 0, misurate = 0, ultimaSonda = 0, finta = null;
+const disegnaIlProcessore = g => { const q = /swiftshader|llvmpipe|softpipe|basic render|software/i; if (q.test(g.getParameter(g.RENDERER))) return true; const e = /webkit/i.test(g.getParameter(g.RENDERER)) && g.getExtension('WEBGL_debug_renderer_info'); return !!e && q.test(g.getParameter(e.UNMASKED_RENDERER_WEBGL)); };
+function sonda(g) {
+  if (inAttesa.has(g) || fotogramma - ultimaSonda < 5) return; ultimaSonda = fotogramma; inAttesa.add(g);
+  queueMicrotask(() => {
+    finta ??= disegnaIlProcessore(g); const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0), da = performance.now(); let certa = 0; if (!s) { inAttesa.delete(g); return; } g.flush();
+    // si conta fino all'ultima volta che non era ancora passata: se è il processore a essere occupato, si guarda tardi ma lei ha già finito
+    const guarda = () => { const ms = performance.now() - da; if (g.getSyncParameter(s, g.SYNC_STATUS) === g.SIGNALED || ms > 250) { attesa += certa; misurate++; g.deleteSync(s); inAttesa.delete(g); } else { certa = ms; setTimeout(guarda, 2); } }; setTimeout(guarda, 0);
+  });
+}
 let periodo = 17, cadenza = 1, veloce = true, somma = 0, lente = 0, buone = 0, salita = 0, prova = null, falliti = 0, tregua = 0;
 /** Sui dispositivi che faticano gli stili tolgono i fondi animati a tutto schermo (html.lento). */
-const segnala = () => document.documentElement.classList.toggle('lento', resa.q < .7); segnala();
+const segnala = () => document.documentElement.classList.toggle('lento', resa.q <= FONDO); segnala();
 const riduci = (q, ogni = resa.ogni) => { resa.q = q; resa.ogni = ogni; ricorda(); segnala(); dispatchEvent(new Event('resa')); };
 function misuraResa(ms) {
   if (fermo || ms > 900 || performance.now() - avvio < 900) return; campioni.push(ms); somma += ms; const n = campioni.length;
   if (n < (salita ? 8 : 18) && (n < 6 || somma < 650)) return; // diciotto fotogrammi; meno se arrivano col contagocce o se c'è da capire in fretta se una risalita regge
   campioni.sort((a, b) => a - b); const buoni = campioni.slice(0, Math.ceil(n * .89)), media = buoni.reduce((a, b) => a + b, 0) / buoni.length, terzo = campioni[Math.floor(n * .67)];
+  const peso = misurate ? attesa / misurate / media : -1, indietro = finta || peso > .6, margine = peso >= 0 && peso < .45; attesa = misurate = 0;
   // i fotogrammi brevi dicono il passo dello schermo solo se anche la media è breve: quando il PC fatica, a 60 Hz i tempi ballano (8, 25, 17…) ma in media non scendono mai sotto i 16,7
   if (somma / n / cadenza < 15) periodo = Math.min(periodo, Math.max(4, campioni[Math.floor(n * .12)] / cadenza)); campioni.length = somma = 0;
   if (cadenza === 2 && media > 28) { cadenza = 1; veloce = false; return; } // non è uno schermo veloce, o la finestra è passata su un altro: si torna al ritmo pieno e non si riprova
   // schermi a 90 o 120 Hz: se il passo pieno non si tiene, meglio 60 regolari che un ritmo zoppo
   if (cadenza === 1 && veloce && periodo < 12.5 && terzo > periodo * 1.4) { cadenza = 2; return; }
   if (tregua > 0) { tregua--; return; }
-  const giusto = Math.max(16.7, periodo * cadenza);
-  if (prova) { const p = prova; prova = null; if (media > p.media * .93) { falliti++; tregua = 4 << falliti; riduci(p.q); return; } }
-  if (terzo < giusto * 1.4) {
-    lente = salita = 0; if (resa.q < 1 && resa.ogni === 1 && bocciate < 2 && ++buone > 14 << bocciate) { buone = 0; salita = resa.q; riduci(Math.min(1, resa.q * 1.25)); } return;
+  const giusto = Math.max(16.7, periodo * cadenza), p = devicePixelRatio || 1;
+  if (prova) { const v = prova; prova = null; if (media > v.media * .93) { falliti++; tregua = 4 << falliti; riduci(v.q); return; } }
+  if (terzo < giusto * 1.4 && !(indietro && resa.q > 1)) {
+    lente = salita = 0; if (resa.ogni > 1 || bocciate > 1) return;
+    if (resa.q < 1 ? ++buone > 14 << bocciate : resa.q === 1 && p < LUSSO && margine && ++buone > 5 << bocciate * 2) { buone = 0; salita = resa.q; riduci(resa.q < 1 ? (resa.q <= FONDO ? Math.min(1, 1 / Math.min(p, 1.5)) : 1) : LUSSO); } return;
   }
   buone = 0; if (salita) { bocciate++; riduci(salita); salita = 0; return; }
-  if ((++lente < 2 && media < 55) || falliti > 1) return; // due tentativi a vuoto bastano: il freno non è la scheda video
-  if (resa.q > .46) { prova = { q: resa.q, media }; riduci(Math.max(.45, resa.q * limita(Math.sqrt(giusto / media), .6, .85))); } else if (media > 45 && resa.ogni === 1) riduci(resa.q, 3);
+  if (resa.q > 1) { bocciate++; riduci(1); return; } // il di più è il primo a saltare
+  if (!indietro || (++lente < 2 && media < 55) || falliti > 1) return; // il freno è altrove, oppure due tentativi a vuoto bastano
+  const minima = Math.min(1, 1 / p); // un punto disegnato per ogni punto della pagina
+  if (resa.q > minima + .01) { prova = { q: resa.q, media }; riduci(Math.max(minima, resa.q * limita(Math.sqrt(giusto / media), .6, .85))); }
+  else if (media > 30 && resa.q > FONDO) { prova = { q: resa.q, media }; riduci(FONDO); } else if (media > 45 && resa.ogni === 1) riduci(resa.q, 3);
 }
 const osserva = new IntersectionObserver(voci => {
   for (const v of voci) for (const l of lavori.get(v.target) || []) { l.vis = v.isIntersecting; l.quando?.(l.vis); }
@@ -188,7 +211,7 @@ const densita = max => Math.min(devicePixelRatio || 1, max);
 export function tela(c, { max = 1.75 } = {}) {
   const x = c.getContext('2d'), o = { c, x, w: 0, h: 0, d: 0 };
   const mis = conMisura(o, () => {
-    const w = c.clientWidth, h = c.clientHeight, d = Math.max(densita(1), densita(max) * resa.q); if (w === o.w && h === o.h && d === o.d) return false;
+    const w = c.clientWidth, h = c.clientHeight, d = Math.max(densita(1), densita(max) * Math.min(1, resa.q)); if (w === o.w && h === o.h && d === o.d) return false;
     o.w = w; o.h = h; o.d = d; c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); x.setTransform(d, 0, 0, d, 0, 0); return true;
   });
   addEventListener('resa', () => { const r = c.getBoundingClientRect(); r.bottom > 0 && r.top < finestra.h ? mis() : poi(mis); });
@@ -215,7 +238,7 @@ export function programma(g, vs, fs, attributi = []) {
   // Firefox non sa dire se ha finito: si mette un segnalino in coda ai comandi e si chiede l'esito solo quando la scheda grafica ci è passata sopra
   let segno = par ? null : g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); if (segno) g.flush();
   const P = { pr, u, pronto: false, prova() {
-    if (P.pronto) return true; if (par ? !g.getProgramParameter(pr, par.COMPLETION_STATUS_KHR) : segno && g.getSyncParameter(segno, g.SYNC_STATUS) !== g.SIGNALED) { desta(); return false; }
+    if (P.pronto) { sonda(g); return true; } if (par ? !g.getProgramParameter(pr, par.COMPLETION_STATUS_KHR) : segno && g.getSyncParameter(segno, g.SYNC_STATUS) !== g.SIGNALED) { desta(); return false; }
     if (segno) { g.deleteSync(segno); segno = null; }
     if (!g.getProgramParameter(pr, g.LINK_STATUS)) { for (const [s, src] of pezzi) if (!g.getShaderParameter(s, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(s), src.split('\n').map((r, i) => `${i + 1} ${r}`).join('\n')); console.error(g.getProgramInfoLog(pr)); }
     for (let i = 0, n = g.getProgramParameter(pr, g.ACTIVE_UNIFORMS); i < n; i++) { const a = g.getActiveUniform(pr, i); u[a.name.replace('[0]', '')] = { l: g.getUniformLocation(pr, a.name), t: a.type, n: a.size }; }
@@ -273,7 +296,7 @@ ${frag}`), svela = attendi(c);
   // "calma" vale quando la scena si muove appena: si disegna un fotogramma sì e uno no, l'occhio non lo vede e la scheda grafica respira
   const trame = new Map(), o = { g, c, w: 0, h: 0, d: 0, calma: false, ritaglio: null }, base = { R: [0, 0], T: 0 }; let conta = 0;
   const mis = conMisura(o, () => {
-    const w = c.clientWidth, h = c.clientHeight, d = densita(max) * scala * resa.q; if (w === o.w && h === o.h && d === o.d) return false;
+    const w = c.clientWidth, h = c.clientHeight, d = nitidezza(max) * scala; if (w === o.w && h === o.h && d === o.d) return false;
     o.w = w; o.h = h; o.d = d; c.width = base.R[0] = Math.max(1, Math.round(w * d)); c.height = base.R[1] = Math.max(1, Math.round(h * d)); conta = 0; return true;
   });
   addEventListener('resa', mis);

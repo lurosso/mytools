@@ -13,7 +13,7 @@ void main(){
   float n=(vn(vec2(w.x*7.,w.y*13.+T*.55))-.5)+(vn(vec2(w.x*17.-T*.4,w.y*31.+T*.9))-.5)*.5; vec2 e=vec2(.004,0.); float h=onda(q*vec2(1.,1.9)),hx=onda((q+e.xy)*vec2(1.,1.9))-h,hy=onda((q+e.yx)*vec2(1.,1.9))-h;
   vec2 d=vec2(n*.030*z+hx*.34,n*.055*z+hy*.52+h*.018); float yy=clamp(z*1.02+d.y,0.,1.); vec3 c; c.r=scena(vec2(uv.x+d.x*1.10,yy)).r; c.g=scena(vec2(uv.x+d.x,yy)).g; c.b=scena(vec2(uv.x+d.x*.90,yy)).b;
   float lum=dot(c,vec3(.33)); vec3 ac=mix(vec3(.87,.91,.94),vec3(.50,.60,.70),z); c=mix(ac,vec3(.045,.05,.06),smoothstep(.12,.72,lum)*mix(.98,.80,z)); c+=vec3(1.)*pow(clamp(.5+hx*9.+hy*6.+n*.35,0.,1.),7.)*.42*(.4+z); c-=smoothstep(.012,.0,z)*.35; o=vec4(c,1.);
-}`, { max: 1.4 });
+}`, { max: 1.5 });
 const spr = new Molla(0, 40, 8); let pronto = false; document.fonts.load('100 100px specchio').then(() => { pronto = true; });
 // Il titolo cambia spessore di continuo: trentatré spessori si dipingono una volta ciascuno, quando servono, e restano sulla scheda grafica.
 const SP = 33, fatti = new Uint8Array(SP); let strati = null;

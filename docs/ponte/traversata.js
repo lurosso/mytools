@@ -1,5 +1,5 @@
 // Un ponte sospeso nella notte, in metri: torri, cavi illuminati, tiranti, corsie, onde. La camera lo attraversa da riva a riva e si ferma davanti allo schermo del PC.
-import { limita, mix, dolce, tratto, resa, programma, imposta, RUMORE, attendi, poi } from '../js/nucleo.js';
+import { limita, mix, dolce, tratto, nitidezza, programma, imposta, RUMORE, attendi, poi } from '../js/nucleo.js';
 
 const Z1 = -150, Z2 = -450, CIMA = 88, PIANO = 18, FINE = -640, SY = 43, SW = 32, SH = 18;
 /** Un colore oltre 2 è una luce: si vede così com'è, senza ombre, e la nebbia la copre meno. */
@@ -62,7 +62,7 @@ ${FAM} in vec2 uv; in vec3 w; uniform sampler2D I; out vec4 o; void main() { flo
   const fermi = vao(buf(new Float32Array(pezzi))), bV = buf(vivi, g.DYNAMIC_DRAW), corrono = vao(bV), QN = pezzi.length / 11, piatto = g.createVertexArray(); g.bindVertexArray(piatto); g.bindBuffer(g.ARRAY_BUFFER, buf(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]))); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   // le parole dipinte sull'asfalto, tirate in lungo come quelle vere
   const svela = attendi(cv), aniso = g.getExtension('EXT_texture_filter_anisotropic'), scritte = [['diretto', -52], ['cifrato', -196], ['tuo', -352]].map(([t, z]) => ({ t, z, tex: g.createTexture(), pronta: false })), dipingi = () => scritte.forEach(s => poi(() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const x = c.getContext('2d', { willReadFrequently: true }); x.font = '900 300px ponte'; const m = x.measureText(s.t).width, k = Math.min(3.4, 960 / m); x.translate(512, 800); x.scale(k, 2.9); x.textAlign = 'center'; x.fillStyle = '#fff'; x.fillText(s.t, 0, 0); g.bindTexture(g.TEXTURE_2D, s.tex); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, c); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (aniso) g.texParameterf(g.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); s.pronta = true; })); document.fonts.load('900 100px ponte').then(dipingi, dipingi);
-  const o = { w: 1, h: 1, d: 1 }, mis = () => { o.d = Math.min(devicePixelRatio || 1, max) * resa.q; o.w = cv.clientWidth || 1; o.h = cv.clientHeight || 1; const w = Math.round(o.w * o.d), h = Math.round(o.h * o.d); if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h; }; new ResizeObserver(mis).observe(cv); addEventListener('resa', mis); mis();
+  const o = { w: 1, h: 1, d: 1 }, mis = () => { o.d = nitidezza(max); o.w = cv.clientWidth || 1; o.h = cv.clientHeight || 1; const w = Math.round(o.w * o.d), h = Math.round(o.h * o.d); if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h; }; new ResizeObserver(mis).observe(cv); addEventListener('resa', mis); mis();
   const S = N1([.34, .135, -.9]);
   /** Disegna la scena a un certo punto della traversata e dice dove sta lo schermo del PC, in pixel. */
   o.disegna = (P, t, px = 0, py = 0) => {

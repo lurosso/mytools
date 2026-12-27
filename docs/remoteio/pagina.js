@@ -1,4 +1,4 @@
-import { $, $$, tela, ciclo, punta, limita, mix, fermo, programma, imposta, RUMORE, resa, rett, attendi } from '../js/nucleo.js';
+import { $, $$, tela, ciclo, punta, limita, mix, fermo, programma, imposta, RUMORE, nitidezza, rett, attendi } from '../js/nucleo.js';
 
 // ------------------------------------------------------------------ calore: una piccola simulazione di diffusione
 const c = $('#calore'), termo = $('#termo'), g = c.getContext('webgl2', { antialias: false, alpha: false });
@@ -24,7 +24,7 @@ if (ok) {
     t+=h*.72; t+=(h2(floor(gl_FragCoord.xy/2.)+floor(T*18.))-.5)*.016; vec3 k=pal(t); k*=.94+.06*sin(gl_FragCoord.y*1.6); o=vec4(k,1.); }`, ['p']);
   const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.bindVertexArray(g.createVertexArray()); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   const crea = () => { const t = g.createTexture(), f = g.createFramebuffer(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, F[0], SW, SH, 0, g.RGBA, F[1], null); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); return { t, f }; };
-  const mis = () => { const d = Math.min(devicePixelRatio || 1, 1.3) * resa.q, w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (A && c.width === w && c.height === h) return; c.width = w; c.height = h; const l = Math.max(60, Math.round(220 * w / h)); if (A && l === SW) return; SH = 220; SW = l; for (const q of [A, B]) if (q) { g.deleteTexture(q.t); g.deleteFramebuffer(q.f); } A = crea(); B = crea(); }; new ResizeObserver(mis).observe(c); addEventListener('resa', mis); mis();
+  const mis = () => { const d = nitidezza(1.5), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (A && c.width === w && c.height === h) return; c.width = w; c.height = h; const l = Math.max(60, Math.round(220 * w / h)); if (A && l === SW) return; SH = 220; SW = l; for (const q of [A, B]) if (q) { g.deleteTexture(q.t); g.deleteFramebuffer(q.f); } A = crea(); B = crea(); }; new ResizeObserver(mis).observe(c); addEventListener('resa', mis); mis();
 } else c.classList.add('senza-gl');
 let accesa = 0, vista2 = 0, auto = 1.2, gradi = 0; const svela = attendi(c), temp = $('#temp');
 const giri = (px, py) => { const r = rett(c); return [((px - r.left) / r.width - .5) * r.width / r.height, .5 - (py - r.top) / r.height]; };

@@ -1,6 +1,6 @@
 // Il fascio delle due trombe: un centinaio di nastri larghi che ondeggiano. Li disegna la scheda grafica in un colpo solo: su una tela normale,
 // in Firefox, costavano quaranta millesimi di secondo a fotogramma.
-import { programma, imposta, attendi, resa, desta } from '../js/nucleo.js';
+import { programma, imposta, attendi, nitidezza, desta } from '../js/nucleo.js';
 
 const PASSI = 72, VS = `#version 300 es
 precision highp float; precision highp int;
@@ -21,7 +21,7 @@ precision highp float; in vec3 vC; in float vA, vV, vM; out vec4 o; void main() 
 
 export function creaImbuto(c) {
   const g = c.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }), o = { w: 1, h: 1, d: 1, disegna() {} };
-  const mis = () => { o.w = c.clientWidth || 1; o.h = c.clientHeight || 1; o.d = Math.min(devicePixelRatio || 1, 1.75) * resa.q; const w = Math.round(o.w * o.d), h = Math.round(o.h * o.d); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h; desta(); }; new ResizeObserver(mis).observe(c); addEventListener('resa', mis); mis();
+  const mis = () => { o.w = c.clientWidth || 1; o.h = c.clientHeight || 1; o.d = nitidezza(1.75); const w = Math.round(o.w * o.d), h = Math.round(o.h * o.d); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h; desta(); }; new ResizeObserver(mis).observe(c); addEventListener('resa', mis); mis();
   if (!g) { c.classList.add('senza-gl'); return o; }
   const P = programma(g, VS, FS), svela = attendi(c), nastri = g.createBuffer(); let N = 0, quanti = 0; g.bindVertexArray(g.createVertexArray());
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, Float32Array.from({ length: (PASSI + 1) * 4 }, (_, i) => (i % 2 ? (i % 4 === 1 ? -1 : 1) : Math.floor(i / 4) / PASSI)), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);

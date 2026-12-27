@@ -13,7 +13,7 @@ void main(){
   for(int i=0;i<7;i++){ float k=fract(float(i)/7.+t*.115),z=mix(9.,.45,pow(k,.55)); for(int l=-1;l<=1;l+=2){ float x=float(l)*.80/z+sin((z*.10+t*5.5)*.045)*.0,y0=H-.10/z*1.; float hh=.62/z; vec2 q=p-vec2(x,y0); float pal=smoothstep(.013/z+.001,.012/z,abs(q.x))*step(0.,q.y)*step(q.y,hh); vec2 b=q-vec2(-float(l)*.11/z,hh); pal=max(pal,smoothstep(.013/z+.001,.012/z,abs(b.y))*step(abs(b.x),.11/z)); c=mix(c,vec3(.045,.03,.07),pal); float lu=length(q-vec2(-float(l)*.20/z,hh-.012/z)); c+=vec3(1.,.80,.48)*exp(-lu*z*13.)*.85; } }
   c*=1.-.28*pow(length(uv-.5)*1.25,3.); c+=(h2(gl_FragCoord.xy+T)-.5)/70.; o=vec4(c,1.);
 }`;
-const v = vetro($('#pellicola'), FILM, { max: 1.35 }), sala = $('#sala'), rat = $('#ratio'), h1 = $('h1'), film = $('.film', sala), angoli = ['.a1', '.a2', '.a3', '.a4'].map(a => $(a, sala)), primaP = $('.prima', sala), dopoP = $('.dopo', sala), stile = (e, k, v) => { const n = '_' + k; if (e[n] !== v) e.style[k] = e[n] = v; };
+const v = vetro($('#pellicola'), FILM, { max: 1.5 }), sala = $('#sala'), rat = $('#ratio'), h1 = $('h1'), film = $('.film', sala), angoli = ['.a1', '.a2', '.a3', '.a4'].map(a => $(a, sala)), primaP = $('.prima', sala), dopoP = $('.dopo', sala), stile = (e, k, v) => { const n = '_' + k; if (e[n] !== v) e.style[k] = e[n] = v; };
 ciclo(sala, t => {
   const p = dolce(tratto(.10, .72, corsa(sala))), W = finestra.w, H = finestra.h, h0 = H * .80, w0 = Math.min(h0 * 9 / 20, W * .62), h = mix(w0 * 20 / 9, H, p), w = mix(w0, W, p), V = (H - h) / 2, O = (W - w) / 2, v1 = V.toFixed(1), o1 = O.toFixed(1);
   stile(film, 'clipPath', `inset(${v1}px ${o1}px round ${mix(34, 0, p).toFixed(1)}px)`); angoli.forEach((a, i) => stile(a, 'transform', `translate(${i % 2 ? -o1 : o1}px,${i > 1 ? -v1 : v1}px)`));
@@ -24,7 +24,7 @@ ciclo(sala, t => {
 });
 
 // ------------------------------------------------------------------ touchpad, cursore e comandi del video
-const pad = $('#tocco'), tv = $('#tv'), cur = $('.cur', tv), mtv = misure(tv), tempo = $('#tempo'), accendi = poi(() => { v2 = vetro($('#film2'), FILM, { max: 1, scala: .8 }); }), cx = new Molla(.5, 300, 28), cy = new Molla(.5, 300, 28); let v2 = null, ul = null, va = true, ora = 20, vero = 20, mosso = 0;
+const pad = $('#tocco'), tv = $('#tv'), cur = $('.cur', tv), mtv = misure(tv), tempo = $('#tempo'), accendi = poi(() => { v2 = vetro($('#film2'), FILM, { max: 1.5 }); }), cx = new Molla(.5, 300, 28), cy = new Molla(.5, 300, 28); let v2 = null, ul = null, va = true, ora = 20, vero = 20, mosso = 0;
 pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); ul = [e.clientX, e.clientY]; mosso = 0; });
 pad.addEventListener('pointermove', e => { const r = pad.getBoundingClientRect(); pad.style.setProperty('--x', `${e.clientX - r.left}px`); pad.style.setProperty('--y', `${e.clientY - r.top}px`); if (ul) { const dx = (e.clientX - ul[0]) / r.width, dy = (e.clientY - ul[1]) / r.height; mosso += Math.abs(dx) + Math.abs(dy); cx.a = limita(cx.a + dx * .9, 0, .97); cy.a = limita(cy.a + dy * .9, 0, .95); } ul = [e.clientX, e.clientY]; });
 pad.addEventListener('pointerleave', () => { ul = null; });
