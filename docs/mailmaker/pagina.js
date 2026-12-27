@@ -1,7 +1,7 @@
 import { $, ciclo, punta, limita, mix, tratto, dolce, frena, caso, fermo, Molla, tela, appena, audio } from '../js/nucleo.js';
 
 const INK = ['#c93a20', '#2553d4', '#1b7a4b', '#96610a', '#8a2c7a', '#0b7480', '#c2255c', '#2f4a6d'], CARTA = '#fffaf6', ROSA = '#f7b3c6', G = Math.PI / 180;
-const AGG = ['quieta', 'rapida', 'storta', 'lieve', 'buffa', 'salata', 'tonda', 'timida', 'sveglia', 'ruvida', 'dolce', 'lunga'], NOMI = ['betulla', 'lanterna', 'lumaca', 'castagna', 'nuvola', 'tegola', 'bussola', 'lucciola', 'prugna', 'renna', 'zattera', 'foglia'], DOM = ['sharklasers.com', 'grr.la', 'maildrop.cc', 'pokemail.net'];
+const AGG = ['quieta', 'rapida', 'storta', 'lieve', 'buffa', 'salata', 'tonda', 'timida', 'sveglia', 'ruvida', 'dolce', 'lunga'], NOMI = ['betulla', 'lanterna', 'lumaca', 'castagna', 'nuvola', 'tegola', 'bussola', 'lucciola', 'prugna', 'renna', 'zattera', 'foglia'], DOM = ['sharklasers.com', 'grr.la', 'maildrop.cc', 'pokemail.net', 'spam4.me', 'inboxkitten.com', 'grabmail.io', 'mixozia.com', 'linqmail.com'];
 const uno = l => l[Math.floor(Math.random() * l.length)], nuovoIndirizzo = () => [`${uno(AGG)}.${uno(NOMI)}.${10 + Math.floor(Math.random() * 90)}`, '@' + uno(DOM)]; let indirizzo = ['quieta.betulla.27', '@sharklasers.com'];
 
 /** Rumore di carta: un soffio di rumore bianco filtrato, solo dopo un gesto. */

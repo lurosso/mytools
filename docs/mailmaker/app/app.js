@@ -7,15 +7,20 @@ const shell = window.Android; // il guscio dell'app Android (android/Ponte.java)
 
 /* ───────── Servizi di posta ───────── */
 
-async function api(url, options) {
+async function request(url, options) {
   const r = await fetch(url, { signal: AbortSignal.timeout(15000), ...options });
   if (!r.ok) throw Error('HTTP ' + r.status);
-  return r.json();
+  return r;
 }
+const api = async (url, options) => (await request(url, options)).json();
+const nameOf = address => address.split('@')[0];
+
+// Ogni servizio sa fare tre cose: list (dalla mail più vecchia), body e remove. Nessuno chiede di registrarsi.
 
 const guerrilla = {
   name: 'Guerrilla Mail',
   keeps: '1 ora',
+  site: 'guerrillamail.com',
   domains: ['sharklasers.com', 'grr.la', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz',
     'guerrillamail.de', 'guerrillamail.info', 'guerrillamailblock.com', 'pokemail.net', 'spam4.me'],
   sessions: new Map(),
@@ -31,32 +36,33 @@ const guerrilla = {
         this.sessions.set(user, s);
       }
       const r = await this.ask({ ...params, sid_token: s.id });
-      if (r && !r.error && (!r.email || r.email.split('@')[0].toLowerCase() === user)) return r;
+      if (r && !r.error && (!r.email || nameOf(r.email).toLowerCase() === user)) return r;
       this.sessions.delete(user);
     }
     throw Error('sessione rifiutata');
   },
-  async list(user) {
+  async list(address) {
     // Chiede sempre tutta la posta presente (al più un'ora), così non dipende dalla loro numerazione.
     // La mail numero 1 è il benvenuto automatico: la saltiamo.
-    const r = await this.call(user, { f: 'check_email', seq: 1 });
+    const r = await this.call(nameOf(address), { f: 'check_email', seq: 1 });
     return (r.list || []).filter(m => +m.mail_id > 1).sort((a, b) => a.mail_id - b.mail_id).map(m => ({
       id: String(m.mail_id), from: entities(m.mail_from), subj: entities(m.mail_subject), date: m.mail_timestamp * 1000, att: +m.att || 0
     }));
   },
-  async body(user, id) {
-    const r = await this.call(user, { f: 'fetch_email', email_id: id });
+  async body(address, id) {
+    const r = await this.call(nameOf(address), { f: 'fetch_email', email_id: id });
     // Le immagini passano da un loro segnaposto: rimettiamo l'indirizzo vero (restano comunque bloccate finché non le chiedi).
     return (r.mail_body || '').replace(/(?:https?:)?(?:\/\/[\w.-]*guerrillamail\.com)?\/res\.php\?r=1&(?:amp;)?n=\w+&(?:amp;)?q=([^"'&)\s]+)/g, (all, q) => {
       try { return decodeURIComponent(q).replace(/"/g, '%22'); } catch { return all; }
     });
   },
-  remove(user, id) { return this.call(user, { f: 'del_email', 'email_ids[]': id }); }
+  remove(address, id) { return this.call(nameOf(address), { f: 'del_email', 'email_ids[]': id }); }
 };
 
 const maildrop = {
   name: 'Maildrop',
   keeps: '24 ore',
+  site: 'maildrop.cc',
   domains: ['maildrop.cc'],
   async ask(query, variables) {
     const r = await api('https://api.maildrop.cc/graphql', {
@@ -65,21 +71,58 @@ const maildrop = {
     if (!r.data) throw Error('risposta non valida');
     return r.data;
   },
-  async list(user) {
-    const { inbox } = await this.ask('query($m:String!){inbox(mailbox:$m){id headerfrom subject date}}', { m: user });
+  async list(address) {
+    const { inbox } = await this.ask('query($m:String!){inbox(mailbox:$m){id headerfrom subject date}}', { m: nameOf(address) });
     return (inbox || []).map(m => ({ id: m.id, from: words(m.headerfrom), subj: words(m.subject), date: Date.parse(m.date), att: 0 }))
       .sort((a, b) => a.date - b.date);
   },
-  async body(user, id) {
-    const { message } = await this.ask('query($m:String!,$i:String!){message(mailbox:$m,id:$i){html}}', { m: user, i: id });
+  async body(address, id) {
+    const { message } = await this.ask('query($m:String!,$i:String!){message(mailbox:$m,id:$i){html}}', { m: nameOf(address), i: id });
     if (!message) throw Error('mail non più disponibile');
     return message.html || '';
   },
-  remove(user, id) { return this.ask('mutation($m:String!,$i:String!){delete(mailbox:$m,id:$i)}', { m: user, i: id }); }
+  remove(address, id) { return this.ask('mutation($m:String!,$i:String!){delete(mailbox:$m,id:$i)}', { m: nameOf(address), i: id }); }
+};
+
+const grabmail = {
+  name: 'GrabMail',
+  keeps: '30 giorni',
+  site: 'grabmail.io',
+  domains: ['grabmail.io', 'mixozia.com', 'linqmail.com'],
+  gap: 5 * 60e3, // accetta 1000 richieste al giorno: gli indirizzi che non stai guardando si controllano con calma
+  ask: (path, params, options) => api(`https://grabmail.io/api/v1/${path}?${new URLSearchParams(params)}`, options),
+  async list(address) {
+    const { messages } = await this.ask('mailbox', { address });
+    return messages.map(m => ({ id: m.id, from: m.from || '', subj: m.subject || '', date: Date.parse(m.date), att: m.attachments || 0 })).reverse();
+  },
+  async body(address, id) {
+    const m = await this.ask('message/' + encodeURIComponent(id), { mailbox: address });
+    return m.html || m.text || '';
+  },
+  remove(address, id) { return this.ask('message/' + encodeURIComponent(id), { mailbox: address }, { method: 'DELETE' }); }
+};
+
+const inboxkitten = {
+  name: 'InboxKitten',
+  keeps: '3 giorni',
+  site: 'inboxkitten.com',
+  domains: ['inboxkitten.com'],
+  url: (path, params) => `https://inboxkitten.com/api/v1/mail/${path}?${new URLSearchParams(params)}`,
+  async list(address) {
+    const events = await api(this.url('list', { recipient: nameOf(address) }));
+    return events.filter(m => m.storage?.key).map(({ storage, timestamp, message: { headers, attachments } }) => ({
+      id: storage.region + '/' + storage.key, from: headers.from || '', subj: headers.subject || '', date: timestamp * 1000, att: attachments?.length || 0
+    })).reverse();
+  },
+  async body(address, id) {
+    const [region, key] = id.split(/\/(.*)/), r = await request(this.url('getHtml', { region, key }));
+    return (await r.text()).replace(/<script>let linkArray[\s\S]*$/, ''); // un loro script in coda, qui inutile
+  },
+  async remove() {} // non previsto: scade da sola
 };
 
 // Non togliere domini da qui: gli indirizzi già salvati smetterebbero di aprirsi.
-const SERVICES = [guerrilla, maildrop];
+const SERVICES = [guerrilla, maildrop, grabmail, inboxkitten];
 const service = address => SERVICES.find(s => s.domains.includes(address.split('@')[1]));
 
 /* ───────── Testo delle mail ───────── */
@@ -169,7 +212,21 @@ function randomName() {
   return s + (100 + pick(900));
 }
 
-const lastDomain = () => localStorage.getItem(KEY + 'domain') || guerrilla.domains[0];
+// Dominio fisso, se scelto in "Personalizza"; altrimenti si pesca da un mazzo mescolato: uno si ripete solo dopo averli usati tutti.
+const fixedDomain = () => localStorage.getItem(KEY + 'fixed') || '';
+function nextDomain() {
+  if (fixedDomain()) return fixedDomain();
+  const all = SERVICES.flatMap(s => s.domains);
+  let deck = JSON.parse(localStorage.getItem(KEY + 'deck') || '[]').filter(d => all.includes(d));
+  if (!deck.length) {
+    deck = [...all];
+    for (let i = deck.length - 1; i > 0; i--) { const j = pick(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    if (boxes[0]?.a.endsWith('@' + deck.at(-1))) deck.unshift(deck.pop()); // mai lo stesso due volte di fila
+  }
+  const domain = deck.pop();
+  localStorage.setItem(KEY + 'deck', JSON.stringify(deck));
+  return domain;
+}
 
 function create(domain) {
   let a;
@@ -191,8 +248,8 @@ function add(a, note = '') {
 function readLine(line, domain) {
   const [, first, note] = line.trim().match(/^(\S+)\s*(.*)$/) || [];
   if (!first) return null;
-  const a = (first.includes('@') ? first : first + '@' + domain).toLowerCase();
-  if (!service(a)) return { error: `Posso riaprire solo indirizzi di questi servizi: ${SERVICES.map(s => s.name).join(' e ')}.` };
+  const a = (first.includes('@') ? first : first + '@' + (domain || nextDomain())).toLowerCase();
+  if (!service(a)) return { error: `Posso riaprire solo indirizzi di ${SERVICES.map(s => s.name).join(', ')}.` };
   if (!/^(?!.*\.\.)[a-z\d]([\w.-]{0,38}[a-z\d])?@/.test(a)) return { error: 'Nel nome usa solo lettere, numeri, punto e trattino.' };
   return { a, note };
 }
@@ -201,15 +258,17 @@ function readLine(line, domain) {
 
 // Lavora solo quando l'app è in vista. In secondo piano si ferma, a meno che tu non abbia chiesto gli avvisi.
 const asleep = location.hash === '#sfondo'; // pagina invisibile, aperta dal guscio Android solo per un controllo
-let timer, busy = false, again = false, turn = 0, fails = 0, touched = Date.now();
+const checked = new Map(); // ultimo controllo di ogni indirizzo
+let timer, busy = false, again = false, fails = 0, touched = Date.now();
 
 async function check(box) {
-  const s = service(box.a), user = box.a.split('@')[0];
+  const s = service(box.a);
+  checked.set(box.a, Date.now());
   const known = heads.filter(m => m.a === box.a);
-  for (const m of await s.list(user)) {
+  for (const m of await s.list(box.a)) {
     const k = box.a + '/' + m.id;
     if (known.some(x => x.k === k)) continue;
-    const body = await s.body(user, m.id), text = textOf(body);
+    const body = await s.body(box.a, m.id), text = textOf(body);
     const head = { ...m, k, a: box.a, code: findCode(m.subj + ' \n ' + text), peek: text.slice(0, 160), seen: 0 };
     if (!boxes.some(b => b.a === box.a)) return; // rimosso nel frattempo
     await disk('readwrite', (h, b) => { b.put(body, k); h.put(head); });
@@ -225,13 +284,13 @@ async function tick() {
   if (!boxes.length || asleep || (document.hidden && (shell || !alerts()))) return;
   if (busy) { again = true; return; }
   busy = true;
-  const open = current(), others = boxes.filter(b => b !== open);
-  // All'apertura fa un giro di tutti gli indirizzi; poi quello aperto e, a turno, uno degli altri.
-  const batch = turn > 0 && turn < others.length ? [] : [open];
-  if (others.length) batch.push(others[turn++ % others.length]);
+  // Prima quello aperto, poi uno degli altri: quello che aspetta da più tempo.
+  const open = current(), since = b => Date.now() - (checked.get(b.a) || 0);
+  const next = boxes.filter(b => b !== open && since(b) >= (service(b.a).gap || 0)).sort((x, y) => since(y) - since(x))[0];
   const slow = Date.now() - touched > 5 * 60e3;
-  let wait = turn < others.length ? 1e3 : slow ? 60e3 : 10e3;
-  for (const box of batch) {
+  let pause = 0;
+  for (const box of [open, next]) {
+    if (!box || since(box) < 1e3) continue; // appena controllato
     try {
       await check(box);
       if (box === open) fails = 0;
@@ -239,16 +298,18 @@ async function tick() {
     } catch (e) {
       console.warn(box.a, e);
       if (box !== open) continue;
+      const slowDown = e.message === 'HTTP 429';
       // Un singolo inciampo di rete si riprova subito, senza allarmare.
-      if (++fails < 2 && navigator.onLine) { wait = 3e3; continue; }
-      wait = 30e3;
-      say(box, navigator.onLine ? `${service(box.a).name} non risponde. Riprovo tra 30 secondi.` : 'Sei offline. Riprendo appena torna la rete.', true);
+      if (!slowDown && ++fails < 2 && navigator.onLine) { pause = 3e3; continue; }
+      pause = slowDown ? 5 * 60e3 : 30e3;
+      say(box, navigator.onLine ? service(box.a).name + (slowDown ? ' chiede di rallentare. Riprovo tra 5 minuti.' : ' non risponde. Riprovo tra 30 secondi.') : 'Sei offline. Riprendo appena torna la rete.', true);
     }
   }
   $('sync-now').classList.remove('on');
   busy = false;
   if (again) { again = false; return tick(); }
-  timer = setTimeout(tick, wait);
+  // Finché c'è un indirizzo mai controllato si procede in fretta, poi con calma.
+  timer = setTimeout(tick, pause || (boxes.some(b => !checked.has(b.a)) ? 1e3 : slow ? 60e3 : 10e3));
 }
 
 // Giro in sottofondo chiesto dal guscio Android: tutti gli indirizzi, oppure solo quelli creati o copiati da poco.
@@ -257,7 +318,10 @@ async function background(all) {
   if (!boxes.length) shell.watch(false); // niente da controllare: si riparte al prossimo indirizzo
   while (busy) await new Promise(r => setTimeout(r, 300));
   busy = true;
-  for (const b of boxes) if (all || Date.now() - Math.max(b.t, b.u || 0) < 10 * 60e3) await check(b).catch(e => console.warn(b.a, e));
+  const age = b => Date.now() - Math.max(b.t, b.u || 0);
+  // Chi ha un limite giornaliero (e tiene la posta a lungo) si controlla ogni volta solo nelle prime 24 ore, poi circa ogni ora.
+  const calm = b => service(b.a).gap && age(b) > 24 * 3600e3 && (Date.now() / 900e3 | 0) % 4 !== hash(b.a) % 4;
+  for (const b of boxes) if (all ? !calm(b) : age(b) < 10 * 60e3) await check(b).catch(e => console.warn(b.a, e));
   busy = false;
   shell.done();
   if (again) { again = false; tick(); }
@@ -284,6 +348,7 @@ async function setAlerts(on) {
     if (on && !granted()) await new Promise(r => { onAllowed = r; shell.ask(); });
     shell.watch(alerts());
     if (on && !granted()) toast('Le notifiche di MailMaker sono bloccate', 'Impostazioni', () => shell.settings());
+    else if (on && shell.limited()) toast('Ti avviso per 10 minuti dopo che esci: poi il risparmio energetico ferma i controlli', 'Avvisami sempre', () => shell.unlimit());
     else toast(on ? 'Ti avviso io, anche ad app chiusa' : 'Avvisi spenti');
   } else {
     // Chrome ed Edge non danno le notifiche alle pagine aperte da file: inutile chiedere, si passa al suono.
@@ -422,7 +487,7 @@ function draw(freshKey) {
   const box = current(), mail = view.m && heads.find(m => m.k === view.m && !m.del);
   document.body.dataset.v = !boxes.length ? 'start' : mail ? 'mail' : view.a ? 'inbox' : 'list';
   document.documentElement.style.setProperty('--ink', box ? inkOf(box.a) : '');
-  const n = unread(), on = alerts();
+  const n = unread(), on = alerts(), limited = on && shell?.limited();
   $('bell').hidden = !canAlert;
   $('bell').setAttribute('aria-pressed', on);
   document.title = (n ? `(${n}) ` : '') + 'MailMaker';
@@ -462,8 +527,10 @@ function draw(freshKey) {
   }));
   if (!mails.length) $('mails').append(el('li', { className: 'none' }, el('b', { textContent: 'Ancora nessuna mail' }),
     'Usa l’indirizzo dove ti serve: quello che arriva compare qui da solo. Può volerci qualche minuto.'
-      + (on ? shell ? ' Appena arriva ti avviso, anche ad app chiusa.' : ' Appena arriva ti avviso, se lasci aperta MailMaker.' : ''),
-    canAlert && !on ? el('button', { className: 'btn soft', onclick: () => setAlerts(true) }, svg('<use href="#bell-icon"/>', '24 24', ''), 'Avvisami quando arriva') : null));
+      + (!on ? '' : !shell ? ' Appena arriva ti avviso, se lasci aperta MailMaker.'
+        : limited ? ' Ti avviso per 10 minuti dopo che esci, poi il risparmio energetico ferma i controlli.' : ' Appena arriva ti avviso, anche ad app chiusa.'),
+    canAlert && (!on || limited) ? el('button', { className: 'btn soft', onclick: () => on ? shell.unlimit() : setAlerts(true) },
+      svg('<use href="#bell-icon"/>', '24 24', ''), on ? 'Avvisami sempre' : 'Avvisami quando arriva') : null));
 
   if (mail && drawnMail !== mail.k) drawMail(mail);
   if (!mail && drawnMail) {
@@ -507,7 +574,7 @@ async function drawMail(m) {
   const body = await disk('readonly', (h, b) => b.get(m.k)) ?? '';
   if (drawnMail !== m.k) return; // nel frattempo ne è stata aperta un'altra
   show(body, false);
-  if (m.att) $('notice').append(`Questa mail ha ${m.att === 1 ? 'un allegato' : m.att + ' allegati'}: per scaricarli apri la casella su guerrillamail.com. `);
+  if (m.att) $('notice').append(`Questa mail ha ${m.att === 1 ? 'un allegato' : m.att + ' allegati'}: per scaricarli apri la casella su ${service(m.a).site}. `);
   if (/(?:src|background)\s*=\s*["']?\s*https?:|url\(\s*["']?https?:/i.test(body)) $('notice').append(
     'Immagini bloccate: direbbero al mittente che hai aperto la mail. ',
     el('button', { className: 'link', textContent: 'Mostrale', onclick: () => { show(body, true); $('notice').replaceChildren(); } }));
@@ -550,7 +617,7 @@ function toast(text, label, action) {
 
 const hit = () => { const p = $('post').lastChild; p?.classList.remove('hit'); p?.getBoundingClientRect(); p?.classList.add('hit'); }; // colpo di timbro
 
-$('new').onclick = () => { create(lastDomain()); go(boxes[0].a); hit(); tick(); };
+$('new').onclick = () => { create(nextDomain()); go(boxes[0].a); hit(); tick(); };
 $('copy-addr').onclick = async () => {
   const b = current();
   b.u = Date.now(); // usato adesso
@@ -559,7 +626,7 @@ $('copy-addr').onclick = async () => {
   if (await copy(b.a, 'Indirizzo copiato')) hit();
 };
 $('bell').onclick = () => setAlerts(!alerts());
-$('sync-now').onclick = () => { $('sync-now').classList.add('on'); tick(); };
+$('sync-now').onclick = () => { $('sync-now').classList.add('on'); checked.delete(current().a); tick(); };
 $('note').onchange = () => { current().n = $('note').value.trim(); save(); draw(); };
 $('note').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = up);
@@ -576,7 +643,7 @@ $('del').onclick = () => {
   const m = heads.find(x => x.k === view.m), { k, a, id } = m;
   heads[heads.indexOf(m)] = { k, a, id, del: 1 }; // resta un segnaposto, così non viene riscaricata
   disk('readwrite', (h, b) => { b.delete(k); h.put({ k, a, id, del: 1 }); });
-  service(a).remove(a.split('@')[0], id).catch(() => {}); // al più scade da sola
+  service(a).remove(a, id).catch(() => {}); // al più scade da sola
   up();
   toast('Mail eliminata');
 };
@@ -586,9 +653,9 @@ $('export').onclick = () => copy(boxes.map(b => (b.a + ' ' + b.n).trim()).join('
 // Crea, recupera o incolla un elenco intero.
 function submit(text) {
   const domain = $('domain').value, lines = text.split('\n').map(l => readLine(l, domain)).filter(Boolean);
-  localStorage.setItem(KEY + 'domain', domain);
+  localStorage.setItem(KEY + 'fixed', domain);
   let target;
-  if (!lines.length) create(domain);
+  if (!lines.length) create(nextDomain());
   else {
     const bad = lines.find(l => l.error);
     if (bad && lines.length === 1) return hint(bad.error, true);
@@ -602,7 +669,6 @@ function submit(text) {
   go(target || boxes[0].a);
   hit();
   options();
-  turn = 0;
   tick();
 }
 $('form').onsubmit = e => { e.preventDefault(); submit($('name').value); };
@@ -612,14 +678,16 @@ $('name').oninput = $('domain').onchange = () => options();
 function hint(text, bad) { $('hint').textContent = text; $('hint').classList.toggle('bad', !!bad); }
 function options() {
   const name = $('name').value.trim(), s = service('@' + $('domain').value);
-  $('with').textContent = '@' + lastDomain();
+  $('with').textContent = fixedDomain() ? '@' + fixedDomain() : 'domini diversi';
   $('domain').disabled = name.includes('@');
   hint(name && !name.includes('@') && name.length < 12
     ? 'Nome facile da indovinare: chiunque lo scriva può leggerne la posta.'
-    : `${s.name} conserva la posta per ${s.keeps}. Se un sito rifiuta l’indirizzo, prova un altro dominio.`);
+    : s ? `${s.name} conserva la posta per ${s.keeps}. Se un sito rifiuta l’indirizzo, prova un altro dominio.`
+    : `Ogni indirizzo prende un dominio diverso, ne ho ${SERVICES.flatMap(x => x.domains).length}. Se un sito lo rifiuta, creane un altro.`);
 }
-for (const s of SERVICES) $('domain').append(el('optgroup', { label: s.name }, ...s.domains.map(d => el('option', { value: d, textContent: d }))));
-$('domain').value = lastDomain();
+$('domain').append(el('option', { value: '', textContent: 'Sempre diverso' }));
+for (const s of SERVICES) $('domain').append(el('optgroup', { label: `${s.name}: posta per ${s.keeps}` }, ...s.domains.map(d => el('option', { value: d, textContent: d }))));
+$('domain').value = fixedDomain();
 options();
 
 /* ───────── Avvio ───────── */
@@ -629,7 +697,12 @@ onkeydown = e => { if (e.key === 'Escape' && view.m) up(); };
 onpointerdown = () => touched = Date.now();
 ononline = tick;
 document.onvisibilitychange = () => {
-  if (!document.hidden) { touched = Date.now(); turn = 0; shell?.watch(alerts()); draw(); } // il permesso può essere cambiato nelle impostazioni
+  if (!document.hidden) {
+    touched = Date.now();
+    for (const b of boxes) if (!service(b.a).gap) checked.delete(b.a); // al rientro si ricontrollano tutti
+    shell?.watch(alerts()); // il permesso può essere cambiato nelle impostazioni
+    draw();
+  }
   tick();
 };
 onstorage = e => { if (e.key === KEY + 'addresses') { boxes = load(); draw(); } }; // due finestre aperte restano allineate

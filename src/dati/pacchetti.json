@@ -74,11 +74,11 @@
   "app": "mailmaker",
   "sis": "android",
   "nome": "MailMaker.apk",
-  "v": "2026.12.27",
+  "v": "2026.12.27-5",
   "req": "Android 11 o successivo",
-  "tag": "mailmaker-2026.12.27",
-  "peso": 45725,
-  "sha256": "64b63e96087cf55c8730b4b26632f8a91ffa7a8857ef97ce1b39db6773af95fe"
+  "tag": "mailmaker-2026.12.27-5",
+  "peso": 45722,
+  "sha256": "248a0c58fa91089119ae29e246d5c45e32195bd7f6437a1d09b173a59fc784ad"
  },
  "alzato-html": {
   "app": "alzato",
