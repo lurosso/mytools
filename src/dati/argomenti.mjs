@@ -65,7 +65,7 @@ export const parole = {
   mscleaner: 'pulire Windows, pulizia, liberare spazio, file inutili, PC lento, velocizzare, pubblicità di Windows, telemetria, app preinstallate, debloat, newsletter, posta, email, disiscriversi, consumi, risparmio energetico',
   screencare: 'telefono sulla TV, trasmettere alla TV, schermo intero, bande nere, 16:9, siti in TV, streaming, Android TV, Fire TV, cast, televisore',
   remoteio: 'mouse, tastiera, telecomando, telefono come mouse, touchpad, trackpad, Bluetooth, infrarossi, controllare il PC, telecomando della TV, presentazioni, comandare',
-  ponte: 'accesso remoto, controllo remoto, desktop remoto, controllare il PC da fuori, usare il PC da lontano, PC di casa, assistenza, telelavoro, vedere lo schermo del PC, comandare il telefono, come TeamViewer, come AnyDesk, RDP, VNC',
+  ponte: 'accesso remoto, RemoteControl, remote control, controllo remoto, desktop remoto, controllare il PC da fuori, usare il PC da lontano, PC di casa, assistenza, telelavoro, vedere lo schermo del PC, comandare il telefono, come TeamViewer, come AnyDesk, RDP, VNC',
   pockettv: 'televisione, TV in diretta, canali, guida TV, programmi, regionali, telegiornale, digitale terrestre, vedere la TV, dirette',
   rectask: 'macro, autoclicker, clic automatico, ripetere, registrare azioni, automatico, automatizzare, tocchi, mouse, tastiera, lavoro ripetitivo, bot',
   sint: 'volume, equalizzatore, mixer, cuffie, batteria delle cuffie, microfono, bassi, suono, audio, altoparlanti, casse, muto, Bluetooth',
