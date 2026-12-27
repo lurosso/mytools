@@ -248,14 +248,15 @@ export const app = [
   {
     slug: 'alzato', nome: 'Alzato', col: ['#e2eae5', '#0f2a22', '#f5b400'],
     frase: 'Disegni la pianta, esce la casa.',
-    cosa: 'Planimetrie, arredo in 3D e render fotorealistici, tutto sul tuo dispositivo. Parti da un disegno, dalla foto di una pianta o da un video della stanza: nessun server, nessun account.',
+    cosa: 'Planimetrie, arredo in 3D, render fotorealistici e video girati in automatico, tutto sul tuo dispositivo. Parti da un disegno, dalla foto di una pianta o da un video della stanza: nessun server, nessun account.',
     sis: ['web', 'android'], pacchetti: ['alzato-html', 'alzato-apk'],
     file: [{ sis: 'web', nome: 'Apri nel browser', url: './app/', req: 'Edge, Chrome o Firefox aggiornati. Meglio su un PC, con lo schermo grande.', pagina: true }],
     primo: {
-      web: ['Scegli da dove partire: disegno, foto, video, oppure una casa già arredata.', 'Passa da Pianta a 3D, poi a Render: fermati su un’inquadratura e l’immagine si definisce da sola.', 'Il progetto resta in questo browser. Per spostarlo: menu del progetto, Salva una copia su file.'],
+      web: ['Scegli da dove partire: disegno, foto, video, oppure una casa già arredata.', 'Passa da Pianta a 3D e premi Cammina per entrarci. In Render ti fermi su un’inquadratura e l’immagine si definisce da sola.', 'In Video scegli il tipo di ripresa e premi Crea il video. La prima volta il motore impiega qualche secondo ad accendersi.', 'Il progetto resta in questo browser. Per spostarlo: menu del progetto, Salva una copia su file.'],
       android: [FONTE_APK, 'L’app non ha il permesso di usare Internet: tutto resta sul telefono.'],
     },
-    limiti: ['Le piante ricavate da foto e video vanno controllate con una misura vera: può sfuggire una porta, e la scala può sbagliare fino a circa il 10%. Finora il riconoscimento è provato solo su immagini di prova.', 'I PDF non si aprono direttamente: serve uno screenshot della pianta. I prezzi del preventivo sono d’esempio.', 'I render usano la scheda video: su un telefono o un PC vecchio ci mettono di più.', 'I controlli sulle stanze sono indicativi: per pratiche e regolamenti comunali serve un tecnico.', 'I progetti non si sincronizzano tra PC e telefono: si passano con un file.'],
+    novita: { v: '1.1', voci: ['Cammini nella casa con la luce vera, in tempo reale: tocchi il pavimento e ci vai, scale comprese.', 'Video automatici in dieci stili, con titoli e musica, fino a 4K: orizzontali, quadrati o verticali.', 'Un giro a 360° della casa in una pagina sola, da mandare a chi vuoi.', 'Render più puliti, con molta meno grana.'] },
+    limiti: ['Le piante ricavate da foto e video vanno controllate con una misura vera: può sfuggire una porta, e la scala può sbagliare fino a circa il 10%. Finora il riconoscimento è provato solo su immagini di prova.', 'I PDF non si aprono direttamente: serve uno screenshot della pianta. I prezzi del preventivo sono d’esempio.', 'Render, camminata e video usano la scheda video: su un telefono o un PC vecchio ci mettono di più.', 'In Firefox il video si crea, ma con l’audio in formato Opus, che alcuni programmi non riproducono: per quello meglio Edge, Chrome o l’app Android. Su iPhone non è ancora stata provata.', 'I controlli sulle stanze sono indicativi: per pratiche e regolamenti comunali serve un tecnico.', 'I progetti non si sincronizzano tra PC e telefono: si passano con un file.'],
   },
   {
     slug: 'livella', nome: 'Livella', col: ['#17181a', '#f4f6ee', '#c8f04a'],

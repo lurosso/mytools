@@ -84,22 +84,22 @@
   "app": "alzato",
   "sis": "win",
   "nome": "Alzato.html",
-  "v": "1.0.1",
+  "v": "1.1.0",
   "req": "Si apre con un doppio clic in Edge, Chrome o Firefox, anche senza rete",
   "etichetta": "Per PC, un file solo",
-  "tag": "alzato-1.0.1",
-  "peso": 493898,
-  "sha256": "f4b9770903a41f39f10f974aa5524685c1605ca9f79f6748348e07673f3704e7"
+  "tag": "alzato-1.1.0",
+  "peso": 694021,
+  "sha256": "d866cc857038e77b49016f7e3b10cfc9db59dc1be0b30df4988b26e5c901f5a6"
  },
  "alzato-apk": {
   "app": "alzato",
   "sis": "android",
   "nome": "Alzato.apk",
-  "v": "1.0.1",
+  "v": "1.1.0",
   "req": "Android 10 o successivo",
-  "tag": "alzato-1.0.1",
-  "peso": 185009,
-  "sha256": "b6965bba5e7035a7a6fb300729a9e113f8928e4a7648753f91f4020e3e420e56"
+  "tag": "alzato-1.1.0",
+  "peso": 254642,
+  "sha256": "443ed201ad638119be36118ff5405598cf5056c98fca2d4cd37412127719ddf8"
  },
  "obdmaster-apk": {
   "app": "obdmaster",

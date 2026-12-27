@@ -1,4 +1,4 @@
-import { $, ciclo, punta, limita, mix, tratto, dolce, fermo, Molla, appena } from '../js/nucleo.js';
+import { $, $$, ciclo, punta, limita, mix, tratto, dolce, fermo, Molla, appena } from '../js/nucleo.js';
 import { creaCasa, norma, ALT, CARTA } from './casa.js';
 import './regia.js';
 
@@ -21,9 +21,10 @@ let presa = null; cv.addEventListener('pointerdown', e => { presa = [e.clientX, 
 
 $('#entra-b').addEventListener('click', () => dispatchEvent(new Event('entra-in-casa')));
 
-// ------------------------------------------------------------------ il cinema: cinque riprese fatte con il motore di Alzato, una dopo l'altra
-const film = $('#proiettore'), scene = [...document.querySelectorAll('.scene button')]; let inOnda = 0, davanti = false; const proietta = (i, parti = true) => { inOnda = i; const n = scene[i].dataset.f; scene.forEach((b, j) => { b.setAttribute('aria-pressed', j === i); b.style.setProperty('--p', 0); }); film.poster = `film/${n}.webp`; film.src = `film/${n}.mp4`; if (parti) film.play().catch(() => { film.controls = true; }); };
-scene.forEach((b, i) => b.addEventListener('click', () => proietta(i))); film.addEventListener('ended', () => proietta((inOnda + 1) % scene.length)); film.addEventListener('timeupdate', () => scene[inOnda].style.setProperty('--p', film.duration ? (film.currentTime / film.duration).toFixed(3) : 0)); scene[0].setAttribute('aria-pressed', true); if (fermo) film.controls = true;
+// ------------------------------------------------------------------ il cinema: otto video girati dall'app da sola, uno dopo l'altro
+const film = $('#proiettore'), scene = $$('.pellicola button'), musica = $('#musica'); let inOnda = 0, davanti = false; const segna = i => { inOnda = i; const b = scene[i]; scene.forEach((q, j) => { q.setAttribute('aria-pressed', j === i); q.style.setProperty('--p', 0); }); $('#ci-n').textContent = b.textContent; $('#ci-d').textContent = b.dataset.d; film.poster = `film/${b.dataset.f}.webp`; }, proietta = i => { segna(i); film.src = `film/${scene[i].dataset.f}.mp4`; film.play().catch(() => { film.controls = true; }); const r = scene[i].parentNode; r.scrollTo({ left: scene[i].offsetLeft - (r.clientWidth - scene[i].offsetWidth) / 2, behavior: fermo ? 'auto' : 'smooth' }); };
+scene.forEach((b, i) => b.addEventListener('click', () => proietta(i))); film.addEventListener('ended', () => proietta((inOnda + 1) % scene.length)); film.addEventListener('timeupdate', () => scene[inOnda].style.setProperty('--p', film.duration ? (film.currentTime / film.duration).toFixed(3) : 0)); segna(0); if (fermo) film.controls = true;
+musica.addEventListener('click', () => { film.muted = !film.muted; musica.setAttribute('aria-pressed', !film.muted); musica.textContent = film.muted ? 'Accendi la musica' : 'Spegni la musica'; if (!film.src) proietta(inOnda); else film.play().catch(() => {}); });
 new IntersectionObserver(v => { davanti = v[0].isIntersecting; if (!davanti) film.pause(); else if (!fermo) film.src ? film.play().catch(() => {}) : proietta(0); }, { threshold: .35 }).observe(film);
 
 // ------------------------------------------------------------------ il confronto, con un filo a piombo che oscilla

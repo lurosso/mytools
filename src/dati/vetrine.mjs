@@ -86,7 +86,7 @@ export const vetrine = {
   // ------------------------------------------------------------ incastro
   alzato: {
     stile: 'incastro', vf: '#0f2a22', vi: '#eef5f0', va: '#f5b400', tinte: ['#1b3d33', '#f5b400', '#24483d', '#1b3d33'], titolo: 'Una casa, dalla matita alla foto.', dice: 'Schermate vere, con il trilocale già arredato che trovi dentro l’app.',
-    q: [['render', 'Il render', 'Ti fermi su un’inquadratura e l’immagine si definisce da sola, in pochi secondi.'], ['pianta', 'La pianta', 'Muri, porte e quote. I metri quadri si aggiornano mentre disegni.'], ['tre', 'In 3D', 'La giri, togli il tetto, abbassi i muri per guardare dentro.'], ['cammina', 'Cammina', 'Ci entri a piedi e guardi intorno, stanza per stanza.'], ['inizio', 'Da dove parti', 'Un disegno, una foto, un video, oppure una casa già pronta.']],
+    q: [['video', 'Il video', 'Scegli lo stile e l’app monta le riprese. Ogni inquadratura si può spostare o cambiare.'], ['cammina', 'Cammina', 'Tocchi il pavimento e ci vai, con la luce che entra davvero dalle finestre.'], ['render', 'Il render', 'Ti fermi su un’inquadratura e l’immagine si definisce da sola, in pochi secondi.'], ['tre', 'In 3D', 'La giri, togli il tetto, abbassi i muri per guardare dentro.'], ['pianta', 'La pianta', 'Muri, porte e quote. I metri quadri si aggiornano mentre disegni.']],
   },
   easyconnect: {
     stile: 'incastro', vf: '#0a5cff', vi: '#ffffff', va: '#ffd23f', tinte: ['#ff8a1f', '#7df0c0', '#c9b8ff'], titolo: 'Ogni app, la sua finestra.', dice: 'Schermate vere, con un PC e un telefono d’esempio. Nomi, messaggi e importi sono inventati.',
