@@ -1,14 +1,15 @@
-import { $, $$, tela, ciclo, corsa, dentro, limita, mix, tratto, dolce, Molla, fermo, desta, punta } from '../js/nucleo.js';
+import { $, $$, tela, ciclo, corsa, dentro, limita, mix, tratto, dolce, Molla, fermo, desta, punta, decodifica } from '../js/nucleo.js';
 
 // ------------------------------------------------------------------ il diaframma del logo: sei lame tagliate dalle rette che chiudono un esagono. Si apre davvero, e dietro c'è la stanza
-const D = tela($('#diaframma'), { max: 1.6 }), foto = new Image(), LAME = ['#5e5ce6', '#0a84ff', '#32ade6', '#30d1bc', '#32ade6', '#0a84ff'], NOTTE = '#0b0e1c', T6 = Math.PI / 3, TG = Math.tan(Math.PI / 6);
-const ap = new Molla(0, 52, 8.5), zoom = new Molla(1, 70, 15), luce = new Molla(0, 90, 16), mx = new Molla(0, 46, 12), my = new Molla(0, 46, 12); let nitida = true, bassa = null, firma = ''; ap.a = .7;
-foto.src = new URL('stanza.webp', import.meta.url).href;
-foto.decode().then(() => { bassa = document.createElement('canvas'); bassa.width = 256; bassa.height = 144; bassa.getContext('2d').drawImage(foto, 0, 0, 256, 144); firma = ''; desta(); }).catch(() => {});
+const D = tela($('#diaframma'), { max: 1.6 }), LAME = ['#5e5ce6', '#0a84ff', '#32ade6', '#30d1bc', '#32ade6', '#0a84ff'], NOTTE = '#0b0e1c', T6 = Math.PI / 3, TG = Math.tan(Math.PI / 6);
+const ap = new Molla(0, 52, 8.5), zoom = new Molla(1, 70, 15), luce = new Molla(0, 90, 16), mx = new Molla(0, 46, 12), my = new Molla(0, 46, 12); let nitida = true, foto = null, bassa = null, grande = null, chiesta = false, firma = ''; ap.a = .7;
+decodifica(new URL('stanza.webp', import.meta.url).href).then(im => { foto = im; bassa = document.createElement('canvas'); bassa.width = 256; bassa.height = 144; bassa.getContext('2d').drawImage(foto, 0, 0, 256, 144); firma = ''; desta(); }).catch(() => {});
 D.misura = () => { firma = ''; };
+/** La foto grande serve solo a chi ingrandisce: si prepara quando ci si avvicina al cursore dello zoom, e fino ad allora si usa quella piccola. */
+const daVicino = () => { if (chiesta) return; chiesta = true; decodifica(new URL('stanza-grande.webp', import.meta.url).href).then(im => { const c = document.createElement('canvas'); c.width = c.height = 1; c.getContext('2d').drawImage(im, 0, 0, 1, 1); grande = im; firma = ''; desta(); }).catch(() => {}); };
 /** La stanza vista attraverso il foro: un quadrato della foto, più piccolo quanto più si ingrandisce, che segue il puntatore. */
 function stanza(x, cx, cy, R, z, l, u, v) {
-  const o = nitida ? foto : bassa, W = o.width, A = o.height, lato = A / (1.04 * z), vic = tratto(1, 4, z), sx = (W - lato) * limita(mix(.36, .313, vic) + u * mix(.09, .5, vic)), sy = (A - lato) * limita(mix(.5, .672, vic) + v * .5); // da vicino si va sul gatto
+  const o = !nitida ? bassa : z > 1.6 && grande || foto, W = o.width, A = o.height, lato = A / (1.04 * z), vic = tratto(1, 4, z), sx = (W - lato) * limita(mix(.36, .309, vic) + u * mix(.09, .5, vic)), sy = (A - lato) * limita(mix(.5, .68, vic) + v * .5); // da vicino si va sul gatto
   x.drawImage(o, sx, sy, lato, lato, cx - R, cy - R, R * 2, R * 2);
   if (l < .01) return;
   const g = x.createRadialGradient(cx, cy, 0, cx, cy, R * .9); g.addColorStop(0, `rgba(255,250,225,${.62 * l})`); g.addColorStop(1, 'rgba(255,240,200,0)');
@@ -33,7 +34,8 @@ ciclo(D.c, (_, dt) => {
 const uso = $('#uso');
 uso.addEventListener('click', () => { const s = uso.getAttribute('aria-pressed') !== 'true'; uso.setAttribute('aria-pressed', String(s)); ap.a = s ? .7 : 0; $('b', uso).textContent = s ? 'In uso' : 'Ferma'; $('span', uso).textContent = s ? 'Tocca per chiudere il diaframma' : 'Tocca per aprire il diaframma'; });
 $('#torcia').addEventListener('click', e => { const b = e.currentTarget, s = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(s)); luce.a = s ? 1 : 0; });
-$('#zoom').addEventListener('input', e => { zoom.a = +e.target.value; $('#volte').textContent = `${zoom.a.toLocaleString('it-IT', { maximumFractionDigits: 1 })}×`; });
+for (const t of ['pointerenter', 'pointerdown', 'focusin']) $('label.zoom').addEventListener(t, daVicino, { once: true, passive: true });
+$('#zoom').addEventListener('input', e => { zoom.a = +e.target.value; daVicino(); $('#volte').textContent = `${zoom.a.toLocaleString('it-IT', { maximumFractionDigits: 1 })}×`; });
 $$('.collega div, .qual div').forEach((g, i) => $$('button', g).forEach((b, k) => b.addEventListener('click', () => { $$('button', g).forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (i) { nitida = k === 1; firma = ''; } else ap.v -= 2.4; })));
 
 // ------------------------------------------------------------------ si accende solo quando serve
