@@ -133,10 +133,10 @@ export const app = [
     cosa: 'Vedi e usi il PC dal telefono o da un altro PC: schermo, audio, mouse, tastiera e appunti. Il collegamento è diretto e cifrato, senza account e senza un’azienda in mezzo.',
     sis: ['win', 'android'], pacchetti: ['ponte-win', 'ponte-apk'],
     primo: {
-      win: [FIRMA_WIN, 'Ponte resta vicino all’orologio e risponde solo ai dispositivi che abbini tu.', 'Scegli Aggiungi dispositivo: compaiono un codice QR e sei cifre.'],
+      win: [FIRMA_WIN, 'Ponte resta vicino all’orologio e risponde solo ai dispositivi che abbini tu.', 'Se Windows chiede se far passare Ponte nella rete, accetta per le reti private: così in casa funziona anche senza Internet.', 'Scegli Aggiungi dispositivo: compaiono un codice QR e sei cifre.'],
       android: [FONTE_APK, 'Tocca + e inquadra il codice che vedi sul PC, oppure scrivi le sei cifre.', 'Se vuoi far usare il telefono dal PC serve un permesso di Android: Ponte ti porta nel punto giusto.'],
     },
-    limiti: ['È in arrivo: ci stiamo lavorando proprio in questi giorni.', 'Un PC spento o in sospensione non si raggiunge.', 'Quando Windows è bloccato o chiede un’autorizzazione, quella schermata non si può mostrare.', 'Per trovarsi da fuori casa i due dispositivi usano servizi pubblici gratuiti: vedono l’indirizzo Internet e messaggi cifrati, mai lo schermo.', 'Con alcune reti molto chiuse, da fuori casa il collegamento diretto può non riuscire.', 'La cifratura usa librerie conosciute, ma nessuno di esterno ha ancora controllato il progetto.'],
+    limiti: ['È in arrivo: ci stiamo lavorando proprio in questi giorni.', 'Un PC spento o in sospensione non si raggiunge. Se è bloccato o chiede un’autorizzazione da amministratore, da lontano non lo vedi e non lo sblocchi.', 'Il collegamento diretto può non riuscire se tutte e due le reti sono molto chiuse, per esempio due telefoni su certe reti mobili.', 'Per trovarsi da fuori casa i due dispositivi usano servizi pubblici gratuiti: vedono l’indirizzo Internet e messaggi cifrati, mai schermo, audio e tasti.', 'Dal telefono gli appunti passano con un pulsante, non da soli.', 'Non è ancora stato provato tra due PC diversi, con schede video Intel, né su Android 10, 11 e 12.', 'Sulle edizioni N di Windows serve prima il Media Feature Pack, gratuito, di Microsoft.', 'La cifratura usa librerie conosciute, ma nessuno di esterno ha ancora controllato il progetto.'],
   },
   {
     slug: 'pockettv', nome: 'PocketTV', col: ['#f0503f', '#fff4e2', '#1a0d0b'],

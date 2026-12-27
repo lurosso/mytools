@@ -190,7 +190,7 @@
   "sis": "win",
   "nome": "Ponte.exe",
   "v": "1.0.0",
-  "req": "Windows 10 o 11"
+  "req": "Windows 11, o Windows 10 dalla versione 2004, a 64 bit"
  },
  "ponte-apk": {
   "app": "ponte",
