@@ -105,8 +105,11 @@
   "app": "obdmaster",
   "sis": "android",
   "nome": "OBDMaster.apk",
-  "v": "1.0",
-  "req": "Android 8 o successivo, con un adattatore OBD Bluetooth o Wi-Fi"
+  "v": "1.0.1",
+  "req": "Android 8 o successivo, con un adattatore OBD Bluetooth o Wi-Fi",
+  "tag": "obdmaster-1.0.1",
+  "peso": 131692,
+  "sha256": "60d88c891f6e356ba7431d77dfdf475cb9e07c9376aa0bfaf7a285d2e95d17ba"
  },
  "risacca-win": {
   "app": "risacca",

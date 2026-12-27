@@ -1,6 +1,7 @@
 // Catalogo di MyTools. Pesi, versioni e impronte dei file arrivano da pacchetti.json (vedi strumenti/pacchetti.mjs).
 // sis: win, android, tv, web, linux. col: [fondo, inchiostro, accento] usati da indice, transizioni e tema del browser.
 // primo: cosa succede al primo avvio, per sistema. novita: cosa cambia nell'ultima versione, solo se il file si scarica.
+// attenzione: [titolo, testo] di un riquadro sopra i pulsanti e in cima alle note della release, solo per rischi veri.
 // limiti: detti prima, non dopo. terzi: licenze da citare nelle release.
 
 const FIRMA_WIN = 'Se Windows mostra "Windows ha protetto il PC", scegli Ulteriori informazioni, poi Esegui comunque: il programma non ha la firma a pagamento. Se in Windows 11 è attivo il Controllo intelligente delle app, può restare bloccato.';
@@ -154,9 +155,10 @@ export const app = [
     cosa: 'Diagnosi dell’auto dal telefono, con un adattatore OBD generico: legge gli errori delle centraline, li spiega e mostra i dati del motore dal vivo. Pesa meno di una foto.',
     sis: ['android'], pacchetti: ['obdmaster-apk'],
     primo: {
-      android: [FONTE_APK, 'Inserisci l’adattatore nella presa OBD e accendi il quadro, a motore spento.', 'Tocca Collega adattatore e consenti il Bluetooth. Senza auto puoi provare quella dimostrativa.', 'Avvia la scansione. In Cosa puoi fare vedi che cosa permettono la tua auto e il tuo adattatore.'],
+      android: [FONTE_APK, 'Inserisci l’adattatore nella presa OBD e accendi il quadro, a motore spento.', 'Tocca Collega adattatore e consenti il Bluetooth. Senza auto puoi provare quella dimostrativa.', 'Tocca Scansiona tutte le centraline: legge soltanto, non modifica nulla. In Cosa puoi fare vedi che cosa permettono la tua auto e il tuo adattatore.'],
     },
-    limiti: ['È in arrivo perché finora ha parlato solo con auto simulate: con un adattatore e un’auto veri è ancora da provare.', 'Gli errori del motore si leggono su quasi tutte le auto; quelli di ogni centralina solo sul gruppo Volkswagen, dal 2004 in poi.', 'Le modifiche sono spente finché non le accendi, e solo su auto del gruppo Volkswagen dal 2010 circa. Airbag, freni e sterzo si leggono soltanto.', 'Sulle Volkswagen dal 2020 circa la protezione SFD blocca le modifiche: l’app legge e lo segnala.'],
+    attenzione: ['Mai provata su un’auto vera.', 'Finora ha parlato solo con auto simulate. Se la provi tu per primo, comincia dalla sola scansione: quadro acceso, motore spento, auto ferma. E lascia spente le modifiche, perché una scrittura sbagliata può mettere fuori servizio una centralina. Poi raccontaci com’è andata.'],
+    limiti: ['Gli errori del motore si leggono su quasi tutte le auto; quelli di ogni centralina solo sul gruppo Volkswagen, dal 2004 in poi.', 'Le modifiche sono spente finché non le accendi, e solo su auto del gruppo Volkswagen dal 2010 circa. Airbag, freni, sterzo, cruise adattivo, immobilizer, avviamento e alta tensione si leggono soltanto.', 'Non tutti gli adattatori economici reggono i messaggi lunghi delle centraline: l’app li mette alla prova e te lo dice.', 'Sulle Volkswagen dal 2020 circa la protezione SFD blocca le modifiche: l’app legge e lo segnala.'],
   },
   {
     slug: 'rectask', nome: 'RecTask', col: ['#15171c', '#eceef2', '#e5484d'],

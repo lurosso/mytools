@@ -60,8 +60,9 @@ function scarica(a) {
     : `<li><div class="file-b attesa" aria-disabled="true">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>In arrivo</small></span></div><p>${e(x.req)}</p></li>`;
   const qr = f.some(x => x.sis === 'android' && x.url) ? `<li class="qr">${qrSvg(`${SITO}${a.slug}/#scarica`)}<p>Sei al computer? Inquadra il codice per aprire questa pagina sul telefono.</p></li>` : '';
   const nov = a.novita && f.some(x => x.url) ? `<div class="novita"><h3>Novità della ${e(a.novita.v)}</h3><ul>${a.novita.voci.map(v => `<li>${e(v)}</li>`).join('')}</ul></div>` : '';
-  return `<section class="scarica${nov ? ' con-novita' : ''}" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : f.some(x => x.url) ? `Scarica ${a.nome}` : `${a.nome} è in arrivo`}</h2>
-  ${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}${nov}
+  const att = a.attenzione && f.some(x => x.url) ? `<div class="attenzione" role="note"><h3>${e(a.attenzione[0])}</h3><p>${e(a.attenzione[1])}</p></div>` : '';
+  return `<section class="scarica${nov ? ' con-novita' : ''}${att ? ' con-attenzione' : ''}" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : f.some(x => x.url) ? `Scarica ${a.nome}` : `${a.nome} è in arrivo`}</h2>
+  ${att}${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}${nov}
   <div class="note">${conSis.length ? `<div class="primo"><h3>La prima volta</h3>${conSis.length > 1 ? `<div class="sistemi" role="group" aria-label="Sistema">${conSis.map((s, i) => `<button type="button" data-per="${s}" aria-pressed="${!i}">${sistemi[s]}</button>`).join('')}</div>` : ''}${conSis.map((s, i) => `<div data-primo="${s}"${i ? ' hidden' : ''}><ol>${a.primo[s].map(p => `<li>${e(p)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
   <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">${a.codiceTesto || 'Il codice è aperto su GitHub'}</a></p>` : ''}</div></section>`;
 }
