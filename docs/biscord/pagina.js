@@ -54,5 +54,5 @@ const cifra = async () => {
 chiaro.addEventListener('input', cifra); cifra(); const metti = () => conf.style.setProperty('--t', `${taglio.value}%`); taglio.addEventListener('input', metti); metti();
 
 // ------------------------------------------------------------------ nastri: seguono lo scorrimento
-const nastri = $$('#nastri p').map(p => { const t = p.textContent; p.textContent = t + t + t; p.setAttribute('aria-label', t); return { p, v: +p.dataset.v, x: 0, m: misure(p) }; }); let sc = null; const fascione = $('#nastri');
-ciclo(fascione, (_, dt) => { const y = -rett(fascione).top, d = sc === null ? 0 : y - sc; sc = y; for (const n of nastri) { const L = n.m.w / 3; n.x -= n.v * ((fermo ? 0 : 46 * dt) + d * .55); n.p.style.transform = `translateX(${(-(((-n.x % L) + L) % L)).toFixed(1)}px)`; } }, () => { sc = null; });
+const nastri = $$('#nastri p').map(p => { const t = p.textContent; p.textContent = t + t + t; p.setAttribute('aria-label', t); return { p, v: +p.dataset.v, x: 0, m: misure(p) }; }); let sc = null, resto = 0; const fascione = $('#nastri');
+ciclo(fascione, (_, dt) => { const y = -rett(fascione).top, d = (resto += sc === null ? 0 : y - sc) * (1 - Math.exp(-dt * 15)); resto -= d; sc = y; for (const n of nastri) { const L = n.m.w / 3; n.x -= n.v * ((fermo ? 0 : 46 * dt) + d * .55); n.p.style.transform = `translateX(${(-(((-n.x % L) + L) % L)).toFixed(1)}px)`; } }, () => { sc = null; resto = 0; });

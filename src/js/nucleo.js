@@ -1,5 +1,7 @@
 // Motore condiviso: un solo ciclo di animazione per pagina, puntatore con inerzia, tele 2D e WebGL.
-// Con "riduci movimento" attivo il tempo si ferma: le scene restano disegnate e reagiscono solo ai gesti.
+// Le animazioni sono le stesse per tutti, anche per chi le ha spente nel sistema: in Windows lo si fa spesso solo per avere un PC più scattante,
+// e il sito sembrava rotto. Chi le vuole ferme davvero ha un pulsante in fondo a ogni pagina (html.quieto, scritto in testa alla pagina da
+// costruisci.mjs): allora il tempo si ferma, le scene restano disegnate e reagiscono solo ai gesti.
 // Per restare fluidi anche sui dispositivi lenti: le misure si leggono tutte insieme all'inizio del fotogramma (rett, finestra) e poi si
 // scrive soltanto, perché leggere dopo aver scritto obbliga il browser a rifare i conti della pagina; gli shader si compilano senza
 // fermare niente; i lavori pesanti aspettano un momento libero (poi); se i fotogrammi arrivano tardi le scene si disegnano con meno punti.
@@ -11,7 +13,7 @@ export const mix = (a, b, t) => a + (b - a) * t;
 export const tratto = (a, b, x) => limita((x - a) / (b - a));
 export const dolce = t => t * t * (3 - 2 * t);
 export const frena = t => 1 - Math.pow(1 - t, 4);
-export const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const fermo = document.documentElement.classList.contains('quieto');
 export const dito = matchMedia('(hover: none)').matches;
 export const caso = seme => () => (seme = (seme * 16807) % 2147483647) / 2147483647;
 export const EASE = 'cubic-bezier(.23,1,.32,1)';
@@ -57,7 +59,7 @@ export function dentro(el) {
 
 // ------------------------------------------------------------------ ciclo unico
 const lavori = new Map();
-let raf = 0, prima = 0, sveglioFino = 0, salta = false;
+let raf = 0, prima = 0, sveglioFino = 0, salta = false, durata = .016;
 
 /**
  * Resa delle scene, da 1 a .45. Se i fotogrammi arrivano tardi si disegnano meno punti, nella misura che serve; se non cambia niente il
@@ -106,7 +108,7 @@ function giro(ora) {
   let vivi = 0; inGiro = true;
   try {
     const ms = ora - prima, dt = Math.min(.05, Math.max(.001, ms / 1000)), k = 1 - Math.exp(-dt * 9), ox = punta.sx, oy = punta.sy; prima = ora; misuraResa(ms);
-    punta.sx += (punta.x - punta.sx) * k; punta.sy += (punta.y - punta.sy) * k;
+    durata = dt; punta.sx += (punta.x - punta.sx) * k; punta.sy += (punta.y - punta.sy) * k;
     punta.vx = (punta.sx - ox) / dt; punta.vy = (punta.sy - oy) / dt;
     fotogramma++; for (const [el, p] of posti) if (fotogramma - p.u > 2) posti.delete(el); else { p.r = el.getBoundingClientRect(); p.n = fotogramma; }
     for (const s of lavori.values()) for (const l of s) if (l.vis) { vivi++; l.fatto = true; l.fn(fermo ? 8 : ora / 1000, dt); }
@@ -114,7 +116,7 @@ function giro(ora) {
     inGiro = false; if (vivi && (!fermo || ora < sveglioFino)) raf = requestAnimationFrame(giro);
   }
 }
-/** Fa ripartire il ciclo per un attimo: serve con "riduci movimento", quando una scena cambia senza che nessuno abbia toccato niente. */
+/** Fa ripartire il ciclo per un attimo: serve con le animazioni ferme, quando una scena cambia senza che nessuno abbia toccato niente. */
 export function desta() {
   sveglioFino = performance.now() + 900;
   if (!raf && !inGiro) { prima = performance.now() - 16; raf = requestAnimationFrame(giro); } // dentro un fotogramma ci pensa già giro: due prenotazioni raddoppierebbero il ciclo ogni volta
@@ -131,8 +133,23 @@ export function ciclo(el, fn, quando) {
   return () => { lavori.get(el)?.delete(l); };
 }
 
+/**
+ * Dove il browser scorre a scatti (in Windows succede proprio spegnendo gli effetti di animazione) ogni tacca della rotella sposta la pagina di
+ * cento punti in un solo fotogramma. Le scene legate allo scorrimento diluiscono il salto in due decimi di secondo, come fa il browser per tutti
+ * gli altri. Se la pagina si muove già in modo graduale non cambia niente e non si aggiunge ritardo.
+ */
+const scie = new WeakMap();
+function scia(el, y) {
+  if (!inGiro || fermo) return y;
+  const s = scie.get(el); if (!s || fotogramma - s.n > 3) { scie.set(el, { n: fotogramma, y, x: y, mosso: 0, salto: false }); return y; }
+  if (s.n !== fotogramma) {
+    const m = Math.abs(y - s.y); if (m > 55 && s.mosso < 3) s.salto = true; s.mosso = m; s.y = y; s.n = fotogramma;
+    s.x = s.salto ? s.x + (y - s.x) * (1 - Math.exp(-durata * 15)) : y; if (Math.abs(y - s.x) < .6) { s.x = y; s.salto = false; }
+  }
+  return s.x;
+}
 /** Avanzamento 0-1 dello scorrimento dentro una sezione più alta dello schermo (con figlio sticky). */
-export const corsa = el => { const r = rett(el); return limita(-r.top / Math.max(1, r.height - finestra.h)); };
+export const corsa = el => { const r = rett(el); return limita(scia(el, -r.top) / Math.max(1, r.height - finestra.h)); };
 /** Avanzamento 0-1 dell'attraversamento dello schermo: 0 quando entra dal basso, 1 quando esce in alto. */
 export const passaggio = el => { const r = rett(el); return limita((finestra.h - r.top) / (finestra.h + r.height)); };
 
@@ -290,7 +307,7 @@ export function spezza(el) {
   }
   return lettere;
 }
-/** Entrata con WAAPI: rispetta "riduci movimento" lasciando solo la dissolvenza. */
+/** Entrata con WAAPI: con le animazioni ferme resta solo la dissolvenza. */
 export function entra(el, da, { durata = 900, ritardo = 0, curva = EASE } = {}) {
   const f = fermo ? [{ opacity: 0 }, { opacity: 1 }] : [da, { opacity: 1, transform: 'none', filter: 'none', clipPath: da.clipPath ? 'inset(0 0 0 0)' : undefined }];
   if (!fermo && f[1].clipPath === undefined) delete f[1].clipPath;

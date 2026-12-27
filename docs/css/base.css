@@ -148,10 +148,9 @@ img { max-width: 100%; }
 @keyframes svanisci { to { opacity: 0; } }
 @keyframes appari { from { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}
+/* Per chi ferma le animazioni con il pulsante nel piede. L'impostazione del sistema da sola non basta: vedi l'inizio di nucleo.js */
+html.quieto, html.quieto *, html.quieto *::before, html.quieto *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+html.quieto::view-transition-group(*), html.quieto::view-transition-old(*), html.quieto::view-transition-new(*) { animation: none !important; }
 .apertura { view-transition-name: manifesto; position: relative; }
 .privata { font-size: 21px; max-width: 44ch; }
 .file-b.attesa { opacity: .62; }

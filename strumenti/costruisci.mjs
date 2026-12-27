@@ -87,7 +87,7 @@ async function vetrina(a) {
 const prossima = (a, base) => { const n = app[(app.indexOf(a) + 1) % app.length]; return `<a class="prossima" data-app="${n.slug}" href="${base}${n.slug}/" style="--pc:${n.col[0]};--pi:${n.col[1]};--pf:'${n.slug}'"><img src="${base}img/manifesti/${n.slug}.webp" alt="" width="800" height="1000" loading="lazy" data-manifesto><span><b>${n.nome}</b><span>${e(n.frase)}</span></span></a>`; };
 
 const piede = base => `<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
-<nav aria-label="Piede"><a href="${base}">Galleria</a><a href="${base}#catalogo">Catalogo</a><a href="${base}segnala/">Segnala un problema</a><a href="https://github.com/lurosso/mytools">Codice del sito</a></nav></div></footer>`;
+<nav aria-label="Piede"><a href="${base}">Galleria</a><a href="${base}#catalogo">Catalogo</a><a href="${base}segnala/">Segnala un problema</a><a href="https://github.com/lurosso/mytools">Codice del sito</a><button type="button" data-quieto>Ferma le animazioni</button></nav></div></footer>`;
 
 /** I moduli che servono a una pagina, anche quelli importati da altri: dichiarati subito, il browser li scarica insieme e non uno dopo l'altro. */
 function moduli(...partenze) {
@@ -103,7 +103,7 @@ function pagina({ slug = '', cartella, titolo, descr, corpo, base, tema, og, tes
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${e(titolo)}</title>
 <meta name="description" content="${e(descr)}">
-<meta name="theme-color" content="${tema}"><script>document.documentElement.classList.add('js');/* se il browser salta la transizione tra pagine non è un errore: si passa e basta. Qui e non in un modulo, che arriverebbe tardi */for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p?.catch(()=>{})})</script>
+<meta name="theme-color" content="${tema}"><script>document.documentElement.classList.add('js');try{localStorage.getItem('mytools-quieto')&&document.documentElement.classList.add('quieto')}catch{}/* se il browser salta la transizione tra pagine non è un errore: si passa e basta. Qui e non in un modulo, che arriverebbe tardi */for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p?.catch(()=>{})})</script>
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="MyTools">
 <meta property="og:title" content="${e(titolo)}"><meta property="og:description" content="${e(descr)}">
 <meta property="og:url" content="${SITO}${slug ? slug + '/' : ''}"><meta property="og:image" content="${SITO}${og}"><meta name="twitter:card" content="summary_large_image">
@@ -170,6 +170,12 @@ for (const a of app) {
   for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
   // le app che girano nel browser stanno in src/app/<slug>/, cosi' come le produce il loro progetto
   const viva = join(src, 'app', a.slug); if (existsSync(viva)) await cp(viva, join(docs, a.slug, 'app'), { recursive: true }); else if (a.file.some(f => f.url === './app/')) mancano.push(`${a.slug}/app`);
+}
+
+// il giro a 360° esce da Alzato già fatto: anche lì le animazioni valgono per tutti, tranne per chi le ha fermate sul sito
+{
+  const f = join(src, 'pagine/alzato/tour/index.html'), t = await readFile(f, 'utf8'), n = t.replace('@media(prefers-reduced-motion:reduce){*{transition:none!important}}', '').replace("matchMedia('(prefers-reduced-motion:reduce)').matches", "(()=>{try{return localStorage.getItem('mytools-quieto')}catch{}})()");
+  if (/prefers-reduced-motion/.test(n)) throw new Error('Il giro a 360° di Alzato è cambiato: rivedere la parte sulle animazioni ferme'); await scrivi('alzato/tour/index.html', n);
 }
 
 // app che hanno cambiato nome: il vecchio indirizzo porta alla pagina nuova

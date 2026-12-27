@@ -16,6 +16,13 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select,[contenteditable]') || $('dialog[open]')) return; e.preventDefault(); apriRicerca(); });
 
+// le animazioni ci sono per tutti; chi le vuole ferme lo sceglie nel piede, e vale per tutto il sito
+const quieto = $('[data-quieto]');
+if (quieto) {
+  if (fermo) quieto.textContent = 'Riaccendi le animazioni';
+  quieto.addEventListener('click', () => { try { fermo ? localStorage.removeItem('mytools-quieto') : localStorage.setItem('mytools-quieto', '1'); } catch { /* memoria vietata: resta tutto com'è */ } location.reload(); });
+}
+
 // sistema del visitatore: apre subito le istruzioni giuste
 const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /iPhone|iPad/.test(ua) ? 'web' : '';
 const mostra = s => { if (!$(`[data-primo="${s}"]`)) return null; $$('[data-primo]').forEach(p => { p.hidden = p.dataset.primo !== s; }); $$('[data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === s))); return $(`[data-primo="${s}"]`); };
