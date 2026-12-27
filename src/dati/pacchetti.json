@@ -54,21 +54,21 @@
   "app": "easyconnect",
   "sis": "win",
   "nome": "EasyConnect.exe",
-  "v": "1.1.1",
+  "v": "1.3.0",
   "req": "Windows 10 o 11 a 64 bit",
-  "tag": "easyconnect-1.1.1",
-  "peso": 2310144,
-  "sha256": "aa461210a0c0f1fdded368c054e0323569c115c596a2b1cd2a1e546fb6e75770"
+  "tag": "easyconnect-1.3.0",
+  "peso": 2263552,
+  "sha256": "e38357e7f9c0590e38bfcda8a9045e84fd847c66617c91c746521dec6f66d5dc"
  },
  "easyconnect-apk": {
   "app": "easyconnect",
   "sis": "android",
   "nome": "EasyConnect.apk",
-  "v": "1.1.1",
+  "v": "1.3.0",
   "req": "Android 10 o successivo",
-  "tag": "easyconnect-1.1.1",
-  "peso": 86614,
-  "sha256": "6bfe084653a39738266b3d8d476740e10b6d5c88584af1195c87b9fff3e502dd"
+  "tag": "easyconnect-1.3.0",
+  "peso": 86760,
+  "sha256": "56ccc2a153631e756b4b0f150ea8d5cdb6076fc58f413584c73844fb68fdc168"
  },
  "mailmaker-apk": {
   "app": "mailmaker",
