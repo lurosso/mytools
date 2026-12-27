@@ -26,7 +26,7 @@ VOCI = {
     "prendilo":    dict(geo="di", a=dict(t=150, k=.78, r=.4, x=540), b=dict(t=176, k=1.02, r=.4, x=550)),
     "easytransfer": dict(geo="di", a=dict(t=108, k=1.0, r=.5, sl=0, x=510), b=dict(t=126, k=1.06, r=.5, sl=16, x=515)),
     "easyconnect": dict(geo="di", a=dict(t=116, k=1.02, r=1, q=1, x=520), b=dict(t=150, k=1.02, r=1, q=1, x=530)),
-    "seccam":      dict(geo="sq", a=dict(t=74, k=1.42, r=.22, x=500), b=dict(t=104, k=1.6, r=.22, x=500)),
+    "iride":       dict(geo="di", a=dict(t=78, c=1.3, k=1.14, r=1, x=515), b=dict(t=150, c=1.2, k=1.18, r=1, x=530)),
     "specchio":    dict(geo="di", a=dict(t=44, c=3.1, k=1.08, r=.9, x=500), b=dict(t=92, c=1, k=1.2, r=.9, x=500)),
     "screencare":  dict(geo="di", a=dict(t=104, k=.52, r=.5, x=520), b=dict(t=104, k=1.72, r=.5, x=520)),
     "remoteio":    dict(geo="di", a=dict(t=122, k=.92, r=.85, q=.3, x=520), b=dict(t=164, k=1.0, r=.85, q=.3, x=530)),

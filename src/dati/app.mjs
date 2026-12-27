@@ -75,15 +75,16 @@ export const app = [
     limiti: ['Le caselle sono pubbliche: non c’è password, e chi conosce l’indirizzo può leggerne la posta. Non usarle per account importanti.', 'La posta non aspetta per sempre: un’ora con Guerrilla Mail, 24 ore con Maildrop, tre giorni con InboxKitten, trenta con GrabMail. Quella già arrivata nell’app resta sul tuo dispositivo.', 'A volte una mail ci mette qualche minuto. Gli avvisi su Android sono fitti per dieci minuti dopo che crei un indirizzo, poi uno ogni quarto d’ora circa. Con il risparmio energetico acceso dopo i dieci minuti si fermano, se non scegli Avvisami sempre.', 'Gli avvisi sono provati su un telefono con Android 16. Su iPhone non ci sono: il sistema ferma le pagine in secondo piano.', 'Alcuni siti rifiutano gli indirizzi usa e getta: ci sono 16 domini, prova con il successivo. Gli allegati non si scaricano dall’app.', 'Dipende da quattro servizi gratuiti di altri: se uno chiude, i suoi indirizzi smettono di ricevere. Con GrabMail e InboxKitten una mail vera non è ancora stata provata.'],
   },
   {
-    slug: 'seccam', nome: 'SecCam', col: ['#e4e9ee', '#0b0f14', '#0a5cff'],
-    frase: 'La fotocamera del telefono diventa la webcam del PC.',
-    cosa: 'Usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser, in Wi-Fi o con il cavo USB. Si accende solo quando un programma la usa.',
-    sis: ['win', 'android'], pacchetti: ['seccam-win', 'seccam-apk'],
+    slug: 'iride', nome: 'Iride', col: ['#10142a', '#eef3ff', '#30d1bc'],
+    frase: 'Il telefono diventa la webcam del PC.',
+    cosa: 'Usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser, in Wi-Fi o con il cavo. Funziona anche con una camera USB collegata al telefono, come una sonda o un endoscopio. Si accende solo quando un programma la usa.',
+    sis: ['win', 'android'], pacchetti: ['iride-win', 'iride-apk'],
     primo: {
-      win: [FIRMA_WIN, 'Premi Attiva la webcam: Windows chiede il permesso una sola volta.', 'Nel programma che usi scegli la webcam chiamata SecCam.'],
-      android: [FONTE_APK, 'Apri SecCam e lasciala aperta: il PC la trova da solo.', 'Alla prima connessione tocca Consenti sul telefono.'],
+      win: [FIRMA_WIN, 'Il programma non si installa: si apre e basta. Premi Attiva e conferma, serve una volta sola per aggiungere la webcam a Windows.', 'Scegli il telefono nell’elenco: devono stare sulla stessa rete Wi-Fi. Se non compare, scrivi l’indirizzo che vedi nell’app.', 'Nel programma che usi scegli la webcam chiamata Iride. Se chiudi la finestra resta vicino all’orologio.'],
+      android: [FONTE_APK, 'Apri Iride e consenti la fotocamera.', 'Quando il PC si collega tocca Consenti: te lo chiede una volta per ogni computer.', 'Per una camera USB serve un adattatore OTG. Collegala, e Iride passa da sola alla voce USB.'],
     },
-    limiti: ['La webcam virtuale richiede Windows 11.', 'Il telefono deve avere un processore a 64 bit.', 'Passa solo il video, senza audio e non cifrato: evita le reti Wi-Fi pubbliche.', 'Provata in Wi-Fi fino a 1080p. Il cavo, le camere USB esterne e i singoli programmi, come Teams o Zoom, sono ancora da provare.'],
+    novita: { v: '1.1', voci: ['SecCam adesso si chiama Iride e ha un logo nuovo.', 'Vede anche le camere USB collegate al telefono, come sonde ed endoscopi: in orizzontale, con zoom fino a 8×, rotazione, risoluzioni e regolazioni.', 'La finestra sul PC si ridimensiona, con i comandi accanto al video. Con F11 o un doppio clic va a schermo intero.', 'Hai SecCam sul telefono? Installa Iride sopra: permessi e computer autorizzati restano.', 'Hai SecCam sul PC? Chiudila dall’icona vicino all’orologio, apri Iride ed elimina il file vecchio. Poi scegli di nuovo la webcam nei tuoi programmi.'] },
+    limiti: ['La webcam richiede Windows 11, il telefono Android 9 o successivo e un processore a 64 bit.', 'Passa solo il video, senza audio e non cifrato: evita le reti Wi-Fi pubbliche.', 'Un solo PC per volta. Una camera USB occupa la porta del telefono, quindi il PC si collega in Wi-Fi.', 'Le camere USB devono essere di tipo UVC, con video MJPEG o YUY2. Risoluzioni e regolazioni dipendono dalla camera.', 'Con il cavo tra telefono e PC serve il tethering USB, oppure il debug USB con adb installato sul PC.', 'Alcuni produttori, come Realme, non lasciano usare il grandangolo alle altre app.', 'Provata in Wi-Fi fino a 1080p e con una sonda USB vera, su un solo telefono e un solo PC. Da provare: il cavo tra telefono e PC, altre camere USB e i singoli programmi, come Teams, Zoom, OBS e i browser.'],
   },
   {
     slug: 'specchio', nome: 'Specchio', col: ['#0b0c0e', '#eef1f4', '#9fb4c8'],

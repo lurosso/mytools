@@ -59,17 +59,13 @@ export const manifesti = {
     cerchio(x, tx + 30 * k, ty + 35 * k, 13 * k, '#ff8a4c'); b(50, 30, 44, 10, '#2a1206'); b(17, 57, 76, 20, '#ececf1'); b(48, 83, 86, 20, '#ff8a4c'); b(17, 109, 92, 20, '#ececf1'); x.restore();
     scrivi(x, 'Easy', 'easyconnect', 900, 50, 814, 136, '#2a1206'); scrivi(x, 'Connect', 'easyconnect', 900, 50, 948, adatta(x, 'Connect', 'easyconnect', 900, 620), '#2a1206');
   },
-  seccam(x) {
-    x.fillStyle = '#e4e9ee'; x.fillRect(0, 0, L, A);
-    const cx = 455, cy = 625;
-    x.save(); x.shadowColor = 'rgba(10,20,40,.45)'; x.shadowBlur = 70; x.shadowOffsetY = 40; cerchio(x, cx, cy, 390, '#11161d'); x.restore();
-    [[390, '#1a212b'], [352, '#07090d'], [338, '#232c38'], [300, '#05070a']].forEach(([r, c]) => cerchio(x, cx, cy, r, c));
-    cerchio(x, cx, cy, 262, rad(x, cx - 60, cy + 90, 330, [[0, '#2f8bff'], [.45, '#0a5cff'], [.8, '#04256e'], [1, '#020a22']]));
-    cerchio(x, cx, cy, 128, '#01040c'); cerchio(x, cx - 6, cy + 6, 96, rad(x, cx, cy, 100, [[0, '#0a1c4a'], [1, '#01030a']]));
-    x.save(); x.globalAlpha = .85; x.beginPath(); x.ellipse(cx - 108, cy - 128, 74, 42, -.7, 0, 7); x.fillStyle = lin(x, cx - 170, cy - 180, cx - 60, cy - 90, [[0, '#fff'], [1, 'rgba(255,255,255,.05)']]); x.fill(); x.restore();
-    cerchio(x, cx + 96, cy + 122, 17, 'rgba(255,255,255,.55)');
-    for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283; linea(x, [[cx + Math.cos(a) * 362, cy + Math.sin(a) * 362], [cx + Math.cos(a) * (i % 5 ? 372 : 382), cy + Math.sin(a) * (i % 5 ? 372 : 382)]], 3, '#8fa0b3', 'butt'); }
-    scrivi(x, 'SecCam', 'seccam', 900, 42, 172, adatta(x, 'SecCam', 'seccam', 900, 716), '#0b0f14');
+  iride(x) {
+    x.fillStyle = '#10142a'; x.fillRect(0, 0, L, A);
+    // il diaframma del logo: sei lame tagliate dalle rette che chiudono l'esagono
+    const cx = 412, cy = 352, R = 316, d = R * .366, h = Math.sqrt(R * R - d * d), q = [0, 1, 2, 3, 4, 5].map(i => { const a = i * Math.PI / 3 + .12; return { a, n: [Math.cos(a), Math.sin(a)], b: a + Math.atan2(h, d) }; });
+    q.forEach((l, i) => { const p = q[(i + 5) % 6], v = d * Math.tan(Math.PI / 6); x.beginPath(); x.moveTo(cx + d * l.n[0] + v * l.n[1], cy + d * l.n[1] - v * l.n[0]); x.lineTo(cx + R * Math.cos(p.b), cy + R * Math.sin(p.b)); x.arc(cx, cy, R, p.b, l.b < p.b ? l.b + 2 * Math.PI : l.b); x.closePath(); x.fillStyle = ['#5e5ce6', '#0a84ff', '#32ade6', '#30d1bc', '#32ade6', '#0a84ff'][i]; x.fill(); });
+    q.forEach((l, i) => { const p = q[(i + 5) % 6], v = d * Math.tan(Math.PI / 6); linea(x, [[cx + d * l.n[0] + v * l.n[1], cy + d * l.n[1] - v * l.n[0]], [cx + (R + 9) * Math.cos(p.b), cy + (R + 9) * Math.sin(p.b)]], 15, '#10142a', 'butt'); });
+    scrivi(x, 'Iride', 'iride', 900, 46, 940, adatta(x, 'Iride', 'iride', 900, 640), '#eef3ff');
   },
   specchio(x) {
     x.fillStyle = '#0b0c0e'; x.fillRect(0, 0, L, A); x.fillStyle = lin(x, 0, 500, 0, A, [[0, '#dfe6ec'], [1, '#8ea2b5']]); x.fillRect(0, 500, L, 500);

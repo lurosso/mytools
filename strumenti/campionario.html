@@ -10,7 +10,7 @@ body{margin:0;background:#fff;color:#111;font:12px system-ui}
 </style>
 <div id="app"></div>
 <script>
-const nomi={mytools:'Ventuno strumenti',biscord:'Senza server',prendilo:'Prendilo e basta',easytransfer:'Posta aerea',easyconnect:'Tutto collegato',seccam:'Obiettivo',specchio:'Specchio',screencare:'Riempi la TV',remoteio:'Infrarossi',pockettv:'Monoscopio 7',rectask:'Registra F8',sint:'Sint 10 bande',voicerust:'Cambia voce',seccamera:'REC 03:12:48',foglio:'Foglio firmato',calco:'Calco dal vero',livella:'Livella 0,0°',penombra:'Penombra',taskmanager:'Task Manager',stipetto:'Stipetto €',cubaria:'Cubaria',autobuy:'AutoBuy EU'};
+const nomi={mytools:'Ventuno strumenti',biscord:'Senza server',prendilo:'Prendilo e basta',easytransfer:'Posta aerea',easyconnect:'Tutto collegato',iride:'Iride si apre',specchio:'Specchio',screencare:'Riempi la TV',remoteio:'Infrarossi',pockettv:'Monoscopio 7',rectask:'Registra F8',sint:'Sint 10 bande',voicerust:'Cambia voce',seccamera:'REC 03:12:48',foglio:'Foglio firmato',calco:'Calco dal vero',livella:'Livella 0,0°',penombra:'Penombra',taskmanager:'Task Manager',stipetto:'Stipetto €',cubaria:'Cubaria',autobuy:'AutoBuy EU'};
 const q=new URLSearchParams(location.search).get('v');
 const st=document.createElement('style');st.textContent=Object.keys(nomi).map(n=>`@font-face{font-family:"${n}";src:url(/__src/font/${n}.woff)}`).join('');document.head.append(st);
 document.getElementById('app').innerHTML=q?`<div id="uno" style="font-family:'${q}'">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 àèéìòùÈÉ .,:;!?'’“”-–—+=×/()%&€→°·…<div class="b">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 àèé &?!</div></div>`

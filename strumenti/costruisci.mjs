@@ -172,6 +172,12 @@ for (const a of app) {
   const viva = join(src, 'app', a.slug); if (existsSync(viva)) await cp(viva, join(docs, a.slug, 'app'), { recursive: true }); else if (a.file.some(f => f.url === './app/')) mancano.push(`${a.slug}/app`);
 }
 
+// app che hanno cambiato nome: il vecchio indirizzo porta alla pagina nuova
+for (const [vecchio, nuovo] of [['seccam', 'iride']]) {
+  const nome = app.find(a => a.slug === nuovo).nome;
+  await scrivi(`${vecchio}/index.html`, `<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${nome} · MyTools</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITO}${nuovo}/"><script>location.replace('../${nuovo}/' + location.search + location.hash)</script><meta http-equiv="refresh" content="0; url=../${nuovo}/"></head><body><p><a href="../${nuovo}/">Questa app ora si chiama ${nome}: vai alla sua pagina.</a></p></body></html>\n`);
+}
+
 // il gioco: la stessa pagina di Cubaria, con il carattere del sito al posto di quello di Google
 {
   const f = join(src, 'gioco', 'index.html');

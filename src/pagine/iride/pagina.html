@@ -1,0 +1,41 @@
+<section class="apertura banco" id="banco">
+  <div class="tit"><h1>La webcam ce l’hai in tasca.</h1><p>Iride usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser.</p></div>
+  <canvas id="diaframma" role="img" aria-label="Un diaframma a sei lame colorate: si apre e mostra la stanza che vede la webcam"></canvas>
+  <div class="cel uso"><button type="button" id="uso" aria-pressed="true"><b>In uso</b><span>Tocca per chiudere il diaframma</span></button></div>
+  <div class="cmd">
+    <div class="cel collega" role="group" aria-label="Collegamento"><span>Collegamento</span><div><button type="button" aria-pressed="true">Wi-Fi</button><button type="button" aria-pressed="false">Cavo</button></div></div>
+    <div class="cel qual" role="group" aria-label="Qualità"><span>Qualità</span><div><button type="button" aria-pressed="false">720p</button><button type="button" aria-pressed="true">1080p</button></div></div>
+    <label class="cel zoom"><span>Zoom <output id="volte">1×</output></span><input type="range" id="zoom" min="1" max="8" step=".1" value="1"></label>
+    <div class="cel luce"><button type="button" id="torcia" aria-pressed="false"><b>Torcia</b><i></i></button></div>
+  </div>
+</section>
+<section class="serve" id="serve"><div class="fisso">
+  <h2>Si accende solo quando serve.</h2>
+  <div class="atto">
+    <div class="finestra" id="finestra"><header><i></i><i></i><i></i></header><canvas id="volto" aria-hidden="true"></canvas></div>
+    <div class="cavo"><i></i></div>
+    <div class="tele" id="tele"><i class="occhio"></i><b class="spia"></b></div>
+  </div>
+  <ol id="passi"><li>Nessun programma chiede la webcam: la fotocamera del telefono è spenta.</li><li>Apri una videochiamata e scegli Iride: il telefono accende la fotocamera.</li><li>Chiudi la chiamata: si spegne da sola.</li></ol>
+</div></section>
+<section class="sonda" id="sonda">
+  <div class="so-t"><h2>Arriva dove l’occhio non passa.</h2><p>Collega al telefono una sonda, un endoscopio o una webcam USB: la vedi sul telefono e sul PC, in orizzontale, con lo zoom fino a 8×. Qui qualcuno ha perso un anello nel lavandino.</p>
+    <label class="spingi"><span>Spingi la sonda</span><input type="range" id="spinta" min="0" max="100" step=".5" value="0" aria-describedby="trovato"></label><p class="trovato" id="trovato" role="status">Per ora si vede solo il tubo.</p></div>
+  <svg class="tubo" viewBox="0 0 440 500" aria-hidden="true">
+    <path d="M34 30h352c0 74-62 112-140 122v26h-72v-26C96 142 34 104 34 30z" fill="#fff"/><path d="M34 30h352c0 9-1 17-3 25H37c-2-8-3-16-3-25z" fill="#d3f1ec"/>
+    <path id="via" d="M210 96V346A62 62 0 0 0 334 346V268A40 40 0 0 1 374 228H470" fill="none" stroke="#fff" stroke-width="70"/>
+    <path d="M210 150V346A62 62 0 0 0 334 346V268A40 40 0 0 1 374 228H470" fill="none" stroke="#062b27" stroke-width="50"/>
+    <path d="M210 330V346A62 62 0 0 0 334 346V330" fill="none" stroke="#1d7fae" stroke-width="50"/>
+    <g id="anello"><ellipse cx="0" cy="0" rx="13" ry="9" fill="none" stroke="#ffc53d" stroke-width="5"/><path d="M-5-14l5-6 5 6-5 5z" fill="#fff"/></g>
+    <path id="filo" d="M210 -20V346A62 62 0 0 0 334 346V268A40 40 0 0 1 374 228H470" fill="none" stroke="#5e5ce6" stroke-width="9" stroke-linecap="round"/>
+    <g id="testa"><circle r="30" fill="#fff6c9" opacity=".3"/><circle r="10" fill="#eef3ff"/><circle r="4" fill="#10142a"/></g>
+  </svg>
+  <button type="button" class="vetro" id="lente" aria-label="Lo schermo del telefono con la vista della sonda: tocca per ingrandire"><canvas id="vista" aria-hidden="true"></canvas><b>1×</b></button>
+</section>
+<section class="fatti">
+  <div class="f a"><h3>Solo i tuoi computer</h3><p>Al primo collegamento tocchi Consenti sul telefono. Gli altri restano fuori, e puoi dimenticarli tutti con un tocco.</p></div>
+  <div class="f b"><h3>Schermo nero dopo 30 secondi</h3><p>Il telefono scalda meno e consuma meno, mentre il video continua.</p></div>
+  <div class="f c"><h3>Tutti gli obiettivi</h3><p>Principale, grandangolo e frontale: li scegli dal telefono o dal PC.</p><svg viewBox="0 0 200 70" aria-hidden="true"><circle cx="36" cy="35" r="30"/><circle cx="104" cy="35" r="23"/><circle cx="162" cy="35" r="17"/></svg></div>
+  <div class="f e"><div><h3>La finestra si adatta</h3><p>Larga mette i comandi accanto al video, stretta li mette sotto. Con un doppio clic va a tutto schermo.</p><button type="button" class="btn" id="stringi">Stringi la finestra</button></div><div class="posto"><div class="fin2" id="fin2" aria-hidden="true"><div class="corpo"><i class="video"></i><div class="lato"><i></i><i></i><i></i></div></div></div></div></div>
+  <div class="f d"><h3>Se la rete rallenta</h3><p>Butta via i fotogrammi vecchi e abbassa la qualità, così il ritardo non si accumula.</p></div>
+</section>

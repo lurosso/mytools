@@ -111,25 +111,25 @@
   "peso": 135788,
   "sha256": "ec2841e041f27604a6dbd6f02a47d8b40ec8780d4b9a534bc0d62e3387f5cd79"
  },
- "seccam-win": {
-  "app": "seccam",
+ "iride-win": {
+  "app": "iride",
   "sis": "win",
-  "nome": "SecCam.exe",
-  "v": "1.0",
+  "nome": "Iride.exe",
+  "v": "1.1",
   "req": "Windows 11",
-  "tag": "seccam-1.0",
-  "peso": 768512,
-  "sha256": "76b3360bc4f327c7dfd41bcb501e2bcead572c680341aab61029d0ade24088ce"
+  "tag": "iride-1.1",
+  "peso": 825856,
+  "sha256": "5ae4f3f2c94249dbae9b468f7904202ef623a30e9f420555ede2cca308d18ef4"
  },
- "seccam-apk": {
-  "app": "seccam",
+ "iride-apk": {
+  "app": "iride",
   "sis": "android",
-  "nome": "SecCam.apk",
-  "v": "1.0",
+  "nome": "Iride.apk",
+  "v": "1.1",
   "req": "Android 9 o successivo, processore a 64 bit",
-  "tag": "seccam-1.0",
-  "peso": 652720,
-  "sha256": "96162a9d0cb130d28fdd0653e3fbe12a011c56635b87f34f05db695e4a7880a7"
+  "tag": "iride-1.1",
+  "peso": 673268,
+  "sha256": "dc8299c8031338adf4f25f7e40fae6414f116811db898c421ffaf1a122a2cf14"
  },
  "specchio-win": {
   "app": "specchio",

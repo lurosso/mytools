@@ -50,9 +50,9 @@ export const vetrine = {
     stile: 'arco', vf: '#080609', vi: '#f5f1ec', va: '#ff7a3d', v1: '#ff4a6b', v2: '#ffc48a', v3: '#ff7a3d', titolo: 'Il telefono, sotto esame.', dice: ESEMPIO,
     q: [['sistema', 'Sistema', 'Memoria, frequenza di ogni core, batteria. «Libera RAM» chiude le app ferme.'], ['processi', 'Processi', 'Le app aperte o in attesa, in ordine di memoria.'], ['batteria', 'Batteria', 'La capacità che le è rimasta, i cicli, la potenza di carica.'], ['risparmio', 'Risparmio', 'Undici impostazioni da controllare, con quanto conta ciascuna.']],
   },
-  seccam: {
-    stile: 'arco', vf: '#080b10', vi: '#e4e9ee', va: '#3f86ff', v1: '#0a5cff', v2: '#cfe6ff', v3: '#25c1ff', titolo: 'Prima chiede, poi trasmette.', dice: 'Schermate vere. La stanza è quella finta dell’emulatore, gatto compreso.',
-    q: [['inuso', 'In uso', 'In alto c’è scritto quale PC sta guardando.'], ['pc', 'Cosa arriva al PC', 'L’immagine della fotocamera, fino a 1080p.'], ['consenso', 'Il primo collegamento', 'Un computer nuovo deve avere il tuo sì, dal telefono.'], ['impostazioni', 'Tutto in chiaro', 'Qualità, collegamento e computer autorizzati, che puoi dimenticare.']],
+  iride: {
+    stile: 'arco', vf: '#090c18', vi: '#eef3ff', va: '#30d1bc', v1: '#5e5ce6', v2: '#30d1bc', v3: '#0a84ff', titolo: 'Prima chiede, poi trasmette.', dice: 'L’interfaccia è quella vera, le scene sono inventate: la stanza è quella finta dell’emulatore, gatto compreso, e il circuito è disegnato.',
+    q: [['inuso', 'In uso', 'In alto c’è scritto quale PC sta guardando.'], ['pc', 'La finestra sul PC', 'Fotocamera, qualità, zoom e torcia si cambiano da qui.'], ['usb', 'Una camera USB', 'In orizzontale, con lo zoom e le regolazioni che la camera offre.'], ['pcusb', 'La stessa camera, dal PC', 'Puoi anche ruotare l’immagine e specchiarla.'], ['consenso', 'Il primo collegamento', 'Un computer nuovo deve avere il tuo sì, dal telefono.'], ['impostazioni', 'Tutto in chiaro', 'Qualità, collegamento e computer autorizzati, che puoi dimenticare.']],
   },
 
   // ------------------------------------------------------------ sospeso

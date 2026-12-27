@@ -6,7 +6,7 @@ const p = (x, y, dentro) => `<g class="cr-p" style="--x:${x};--y:${y}">${dentro}
 
 export const temi = [
   {
-    id: 'insieme', nome: 'Telefono e PC', t: '#bfe0fb', ti: '#0b2447', app: 'easyconnect easytransfer remoteio ponte seccam | specchio',
+    id: 'insieme', nome: 'Telefono e PC', t: '#bfe0fb', ti: '#0b2447', app: 'easyconnect easytransfer remoteio ponte iride | specchio',
     disegno: p(-3, -2, '<path d="M4 8a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v22H4z" fill="#0b2447"/><path d="M8 9h30v17H8z" fill="#2f7de1"/><path d="M18 30h10l2 7H16z" fill="#0b2447"/>') + p(4, 3, '<rect x="41" y="14" width="19" height="31" rx="4" fill="#fff"/><path d="M44 19h13v18H44z" fill="#2f7de1"/>'),
   },
   {
@@ -14,7 +14,7 @@ export const temi = [
     disegno: p(0, -4, '<path d="M4 22L23 5l19 17z" fill="#e0662b"/>') + p(0, 1, '<path d="M9 22h28v21H9z" fill="#3c1607"/><path d="M19 29h8v14h-8z" fill="#ffc861"/>') + p(4, 2, '<path d="M39 24h22v15H39z" fill="#fff"/><path d="M42 27h16v9H42z" fill="#e0662b"/><path d="M45 39h10v4H45z" fill="#fff"/>'),
   },
   {
-    id: 'chat', nome: 'Chat e voce', t: '#cdbcf7', ti: '#1f1263', app: 'biscord voicerust | seccam',
+    id: 'chat', nome: 'Chat e voce', t: '#cdbcf7', ti: '#1f1263', app: 'biscord voicerust | iride',
     disegno: p(-3, -3, '<path d="M4 6h34v20H18l-8 8v-8H4z" fill="#5a3fd6"/><path d="M10 12h22v3H10zM10 18h14v3H10z" fill="#fff"/>') + p(4, 3, '<path d="M26 20h34v20h-6v7l-8-7H26z" fill="#1f1263"/><path d="M32 28h3v5h-3zM38 25h3v11h-3zM44 27h3v7h-3zM50 29h3v3h-3z" fill="#ffd9f1"/>'),
   },
   {
@@ -60,7 +60,7 @@ export const parole = {
   prendilo: 'scaricare video, scaricare musica, download, downloader, MP3, MP4, YouTube, TikTok, Instagram, Facebook, SoundCloud, canzoni, reel, salvare un video, 4K, link',
   easytransfer: 'passare file, inviare file, mandare foto, trasferire, spostare, condividere, copiare cartelle, senza cavo, Wi-Fi, come AirDrop, ricevere file, mandare file a un amico, a distanza',
   easyconnect: 'telefono sul computer, notifiche, SMS, schermo del telefono, controllare il telefono, appunti, copia e incolla, collegare, rispondere ai messaggi, duplicare lo schermo, app del telefono in finestra, telefono come webcam',
-  seccam: 'webcam, fotocamera, videochiamate, riunioni, Teams, Zoom, Meet, OBS, telefono come webcam, cavo USB, inquadrare',
+  iride: 'webcam, fotocamera, videochiamate, riunioni, Teams, Zoom, Meet, OBS, telefono come webcam, cavo USB, inquadrare, SecCam, camera USB, sonda, endoscopio, microscopio, ispezione, tubi',
   specchio: 'duplicare lo schermo, trasmettere lo schermo, proiettare, presentazione, mirroring, televisore, secondo schermo, streaming, monitor, senza cavo HDMI',
   mscleaner: 'pulire Windows, pulizia, liberare spazio, file inutili, PC lento, velocizzare, pubblicità di Windows, telemetria, app preinstallate, debloat, newsletter, posta, email, disiscriversi, consumi, risparmio energetico',
   screencare: 'telefono sulla TV, trasmettere alla TV, schermo intero, bande nere, 16:9, siti in TV, streaming, Android TV, Fire TV, cast, televisore',
