@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>VoiceRust</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1016">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VoiceRust">
+<meta name="description" content="Registra la voce, trasformala con le voci di VoiceRust e condividi il risultato. Tutto resta sul dispositivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icone/192.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header class="testata">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="sfumatura" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FF3D81"/></linearGradient></defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sfumatura)"/>
+    <g fill="#fff"><rect x="11.3" y="26" width="5.4" height="12" rx="2.7"/><rect x="20.3" y="20" width="5.4" height="24" rx="2.7"/><rect x="29.3" y="15" width="5.4" height="34" rx="2.7"/><rect x="38.3" y="22" width="5.4" height="20" rx="2.7"/><rect x="47.3" y="27" width="5.4" height="10" rx="2.7"/></g>
+  </svg>
+  <h1>VoiceRust</h1>
+</header>
+
+<main>
+  <p class="premessa">Su iPhone un'app non può cambiare la voce dentro le altre app o durante le chiamate. Qui registri la voce, la trasformi e condividi il risultato.</p>
+
+  <section class="scheda" aria-labelledby="titolo-registra">
+    <h2 id="titolo-registra"><span class="passo">1</span>Registra</h2>
+    <div class="registra" id="zona-registra">
+      <button id="registra" class="tondo" type="button" aria-label="Registra la voce"><span class="simbolo" aria-hidden="true"></span></button>
+      <div class="stato">
+        <p id="tempo" class="tempo" aria-live="off">0:00</p>
+        <p id="guida" class="guida">Tocca per registrare</p>
+        <div class="livello" aria-hidden="true"><span id="livello"></span></div>
+      </div>
+    </div>
+    <p id="niente-microfono" class="nota" hidden>Questo browser non permette di registrare dal microfono: scegli un file audio.</p>
+    <div class="riga">
+      <label class="bottone secondario" for="file">Scegli un file audio</label>
+      <input id="file" class="nascosto" type="file" accept="audio/*">
+    </div>
+    <div id="originale" hidden>
+      <canvas id="onda" class="onda" aria-hidden="true"></canvas>
+      <p class="etichetta">La tua voce, com'è</p>
+      <audio id="audio-originale" controls preload="metadata"></audio>
+    </div>
+  </section>
+
+  <section class="scheda" aria-labelledby="titolo-voci">
+    <h2 id="titolo-voci"><span class="passo">2</span>Scegli la voce</h2>
+    <p id="guida-voci" class="nota">Tocca una voce: dopo aver registrato la senti subito.</p>
+    <input id="cerca" class="campo" type="search" placeholder="Cerca una voce" autocomplete="off" aria-label="Cerca una voce">
+    <label class="spunta"><input id="rumore" type="checkbox"><span>Togli il rumore di fondo</span></label>
+    <div id="voci" class="voci"></div>
+    <p id="nessuna-voce" class="nota" hidden>Nessuna voce con questo nome.</p>
+  </section>
+
+  <section class="scheda" id="scheda-risultato" aria-labelledby="titolo-risultato" hidden>
+    <div class="intestazione">
+      <h2 id="titolo-risultato"><span class="passo">3</span>Ascolta e condividi</h2>
+      <p id="nome-risultato" class="etichetta"></p>
+    </div>
+    <audio id="audio-risultato" controls preload="metadata"></audio>
+    <div class="riga">
+      <button id="condividi" class="bottone primario" type="button">Condividi</button>
+      <button id="salva" class="bottone secondario" type="button">Salva</button>
+    </div>
+    <p id="niente-condivisione" class="nota" hidden>Questo browser non permette di condividere i file: usa Salva.</p>
+  </section>
+
+  <p id="home" class="nota fondo" hidden>Per usarla come un'app: tocca Condividi in Safari e poi «Aggiungi alla schermata Home».</p>
+  <p class="nota fondo">Niente account e niente rete: registrazioni e voci restano su questo dispositivo.</p>
+</main>
+
+<div id="attesa" class="attesa" role="status" hidden><span class="giro" aria-hidden="true"></span><span id="testo-attesa">Trasformo la voce…</span></div>
+<div id="messaggio" class="messaggio" role="alert" hidden></div>
+
+<script src="motore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

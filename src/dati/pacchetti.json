@@ -34,11 +34,11 @@
   "app": "easytransfer",
   "sis": "win",
   "nome": "EasyTransfer.exe",
-  "v": "1.2.1",
+  "v": "1.3.1",
   "req": "Windows 10 o 11 a 64 bit",
-  "tag": "easytransfer-1.2.1",
-  "peso": 1592832,
-  "sha256": "a0ed7a3e8d814f127a516e21c8573273d4301f2cbc2295b35a059562f4faad68"
+  "tag": "easytransfer-1.3.1",
+  "peso": 1723904,
+  "sha256": "65171f6a2308deae902941d8c20f00305bfd27a4df4ae90a3e263927cb3707b9"
  },
  "easytransfer-apk": {
   "app": "easytransfer",
@@ -115,31 +115,31 @@
   "app": "iride",
   "sis": "win",
   "nome": "Iride.exe",
-  "v": "1.1",
+  "v": "1.3",
   "req": "Windows 11",
-  "tag": "iride-1.1",
-  "peso": 825856,
-  "sha256": "5ae4f3f2c94249dbae9b468f7904202ef623a30e9f420555ede2cca308d18ef4"
+  "tag": "iride-1.3",
+  "peso": 1040896,
+  "sha256": "0f54da2ef3e67af29762e85cdb92ea4d8e17ffd6e310ba738f326a6e202b7c05"
  },
  "iride-apk": {
   "app": "iride",
   "sis": "android",
   "nome": "Iride.apk",
-  "v": "1.1",
+  "v": "1.3",
   "req": "Android 9 o successivo, processore a 64 bit",
-  "tag": "iride-1.1",
-  "peso": 673268,
-  "sha256": "dc8299c8031338adf4f25f7e40fae6414f116811db898c421ffaf1a122a2cf14"
+  "tag": "iride-1.3",
+  "peso": 677367,
+  "sha256": "61735c83052a1c31495357d0624ccbafe7b6f87a57e4cad3378527dcbb7073dc"
  },
  "specchio-win": {
   "app": "specchio",
   "sis": "win",
   "nome": "Specchio.exe",
-  "v": "0.1.1",
+  "v": "0.1.2",
   "req": "Windows 10 o 11",
-  "tag": "specchio-0.1.1",
-  "peso": 4336128,
-  "sha256": "048c94bb602b3bf2086e38a4392a1261a031dd0b910bd5fae81badbf2be468f2"
+  "tag": "specchio-0.1.2",
+  "peso": 4341760,
+  "sha256": "6c181a59bf91d570b1ccaad671c6a1b84a4b9c8ba64eafa503c4cdf912ffe8b1"
  },
  "screencare-apk": {
   "app": "screencare",
@@ -260,21 +260,21 @@
   "app": "seccamera",
   "sis": "win",
   "nome": "SecCamera.exe",
-  "v": "1.0.0",
+  "v": "1.1.1",
   "req": "Windows 10 o 11",
-  "tag": "seccamera-1.0.0",
-  "peso": 8692736,
-  "sha256": "9dfc4657fc6f87e1cad6c7eff4512813e6667416bf58ba271fccb11ed638880d"
+  "tag": "seccamera-1.1.1",
+  "peso": 8742912,
+  "sha256": "e03c5ad089bd59ce750111b332d3b435e747a07cd33ac7b4dad6dd59172a90b0"
  },
  "foglio-apk": {
   "app": "foglio",
   "sis": "android",
   "nome": "Foglio.apk",
-  "v": "1.1",
+  "v": "1.2",
   "req": "Android 10 o successivo",
-  "tag": "foglio-1.1",
-  "peso": 1499247,
-  "sha256": "70c80b53d4950d100e9030fee5e13415cb0a0d62f4234a4ccf8f5937c9f377fe"
+  "tag": "foglio-1.2",
+  "peso": 1502563,
+  "sha256": "9e1299e01c3b76b0155705bd6ed079397e9e7af51300a306f3d83a8b14e34a61"
  },
  "calco-apk": {
   "app": "calco",

@@ -1,0 +1,176 @@
+/* VoiceRust per iPhone e browser: stessi colori del programma per Windows. */
+:root {
+  --fondo: #0E1016;
+  --scheda: #171A23;
+  --riquadro: #20242F;
+  --riquadro-su: #2A2F3E;
+  --linea: #2E3343;
+  --testo: #F2F4F8;
+  --tenue: #A3ABBB;
+  --arancio: #FF7A3D;
+  --rosa: #FF3D81;
+  --vivo: #2EE6C5;
+  --rosso: #F04D5A;
+  --sfumatura: linear-gradient(135deg, var(--arancio), var(--rosa));
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(255, 61, 129, 0.13), transparent 60%),
+    radial-gradient(90% 50% at 0% 10%, rgba(255, 122, 61, 0.10), transparent 60%),
+    var(--fondo);
+  color: var(--testo);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Da bordo a bordo: i contenuti stanno fuori da orologio, tacca e barra in basso. */
+  padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+main, .testata { max-width: 620px; margin: 0 auto; }
+
+.testata { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.logo { width: 40px; height: 40px; flex: none; }
+h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+
+.premessa { margin: 0 0 14px; color: var(--tenue); font-size: 15px; }
+
+.scheda {
+  background: var(--scheda);
+  border: 1px solid var(--linea);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.passo {
+  display: inline-grid; place-items: center; flex: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--sfumatura); color: #fff; font-size: 14px; font-weight: 700;
+}
+
+.nota { margin: 8px 0; color: var(--tenue); font-size: 14px; }
+.nota.fondo { text-align: center; margin: 6px 8px; }
+.etichetta { margin: 12px 0 6px; color: var(--tenue); font-size: 14px; }
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- Registrazione */
+.registra { display: flex; align-items: center; gap: 16px; }
+
+.tondo {
+  flex: none; width: 84px; height: 84px; border-radius: 50%; border: 0; padding: 0;
+  background: var(--sfumatura); color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 28px rgba(255, 61, 129, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+.tondo:active { transform: scale(0.95); }
+.tondo:focus-visible, .bottone:focus-visible, .voce:focus-visible, .campo:focus-visible {
+  outline: 3px solid var(--vivo); outline-offset: 2px;
+}
+/* Il simbolo: un cerchio pieno (registra) che diventa un quadrato (ferma). */
+.simbolo { width: 30px; height: 30px; border-radius: 50%; background: #fff; transition: border-radius 0.18s ease, transform 0.18s ease; }
+.registra.in-corso .tondo { background: var(--rosso); box-shadow: 0 0 0 0 rgba(240, 77, 90, 0.6); animation: battito 1.4s ease-out infinite; }
+.registra.in-corso .simbolo { border-radius: 7px; transform: scale(0.86); }
+.tondo:disabled { opacity: 0.55; animation: none; }
+
+@keyframes battito {
+  0% { box-shadow: 0 0 0 0 rgba(240, 77, 90, 0.55); }
+  100% { box-shadow: 0 0 0 22px rgba(240, 77, 90, 0); }
+}
+
+.stato { flex: 1; min-width: 0; }
+.tempo { margin: 0; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.guida { margin: 2px 0 8px; color: var(--tenue); font-size: 14px; }
+.livello { height: 6px; border-radius: 3px; background: var(--riquadro); overflow: hidden; }
+.livello span { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--vivo), var(--arancio)); transition: width 0.08s linear; }
+
+.riga { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--linea);
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--testo); background: var(--riquadro);
+  cursor: pointer; flex: 1 1 140px; text-align: center;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.bottone:active { transform: scale(0.97); background: var(--riquadro-su); }
+.bottone.primario { border: 0; background: var(--sfumatura); color: #fff; }
+.bottone:disabled { opacity: 0.5; }
+
+/* Il campo vero resta raggiungibile da tastiera, ma si vede solo l'etichetta-bottone. */
+.nascosto { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.nascosto:focus-visible + .bottone, .riga:focus-within .bottone.secondario { outline: 3px solid var(--vivo); outline-offset: 2px; }
+
+.onda { display: block; width: 100%; height: 72px; margin-top: 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.32); }
+audio { display: block; width: 100%; height: 44px; }
+
+/* ---------------------------------------------------------------- Voci */
+.campo {
+  width: 100%; min-height: 46px; padding: 0 14px; margin: 4px 0 10px;
+  border-radius: 13px; border: 1px solid var(--linea); background: var(--riquadro);
+  color: var(--testo); font: inherit; font-size: 16px; /* sotto i 16 px iOS ingrandisce la pagina */
+  -webkit-appearance: none; appearance: none;
+}
+.campo::placeholder { color: var(--tenue); }
+
+.spunta { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 8px; font-size: 16px; cursor: pointer; }
+.spunta input { width: 22px; height: 22px; margin: 0; accent-color: var(--arancio); flex: none; }
+
+.voci { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+
+.voce {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 92px; padding: 10px 6px; border-radius: 15px; border: 1px solid var(--linea);
+  background: var(--riquadro); color: var(--testo); font: inherit; cursor: pointer; text-align: center;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.voce:active { transform: scale(0.96); }
+.voce .faccina { font-size: 30px; line-height: 1.15; }
+.voce .nome { font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.voce.scelta { border-color: transparent; background: linear-gradient(var(--riquadro-su), var(--riquadro-su)) padding-box, var(--sfumatura) border-box; border: 2px solid transparent; }
+.voce.scelta .nome { font-weight: 700; }
+
+/* ---------------------------------------------------------------- Risultato */
+/* Resta agganciato al bordo basso mentre si scorrono le voci: ascolto, condivisione e
+   salvataggio sono sempre a portata di dito. */
+#scheda-risultato {
+  position: sticky; bottom: calc(env(safe-area-inset-bottom) + 10px); z-index: 5;
+  padding: 12px 14px 14px; background: var(--riquadro-su); border-color: #3A4052;
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.55);
+}
+.intestazione { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.intestazione h2 { margin: 0; font-size: 16px; }
+.intestazione .etichetta { margin: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#scheda-risultato .riga { margin-top: 10px; }
+#scheda-risultato .nota { margin: 8px 0 0; }
+
+/* ---------------------------------------------------------------- Avvisi */
+.attesa, .messaggio {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  top: calc(env(safe-area-inset-top) + 12px);
+  max-width: min(92vw, 520px); padding: 12px 18px; border-radius: 14px;
+  background: var(--riquadro-su); border: 1px solid var(--linea); color: var(--testo);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); font-size: 15px; z-index: 10;
+}
+.attesa { display: flex; align-items: center; gap: 12px; }
+.messaggio { border-color: var(--rosso); }
+.giro { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--arancio); animation: gira 0.8s linear infinite; flex: none; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

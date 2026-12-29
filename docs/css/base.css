@@ -76,6 +76,7 @@ img { max-width: 100%; }
   display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 18px; padding: 18px 24px 18px 18px; border-radius: var(--rag);
   background: var(--ink); color: var(--fondo); text-decoration: none; position: relative; overflow: hidden; isolation: isolate; transition: transform .2s var(--esci);
 }
+button.file-b { width: 100%; text-align: left; }
 .file-b::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--acc); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--esci); }
 .file-b .ico { width: 52px; height: 52px; }
 .file-b b { display: block; font: 700 clamp(21px, 2vw, 29px)/1.1 var(--voce); }

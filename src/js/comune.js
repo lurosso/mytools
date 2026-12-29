@@ -29,7 +29,7 @@ const mostra = s => { if (!$(`[data-primo="${s}"]`)) return null; $$('[data-prim
 if (mio) mostra(mio) || (mio === 'ios' && mostra('web'));
 if (mela) { const p = $('.file .ip-posto'); p?.parentElement.prepend(p); }   // su iPhone gli altri file non servono: prima il posto per chiederla
 $$('[data-per]').forEach(b => b.addEventListener('click', () => mostra(b.dataset.per)));
-$$('a[data-file]').forEach(a => a.addEventListener('click', () => {
+$$('[data-file]').forEach(a => a.addEventListener('click', () => {
   a.classList.add('presa'); setTimeout(() => a.classList.remove('presa'), 2600);
   const p = mostra(a.dataset.sis); if (!p) return;
   p.classList.remove('acceso'); void p.offsetWidth; p.classList.add('acceso');

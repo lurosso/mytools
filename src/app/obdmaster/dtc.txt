@@ -1,0 +1,981 @@
+B0001|Airbag frontale guidatore, stadio 1
+B0002|Airbag frontale guidatore, stadio 2
+B0010|Airbag frontale passeggero, stadio 1
+B0011|Airbag frontale passeggero, stadio 2
+C0020|Pompa ABS: comando
+C0031|Sensore giri ruota anteriore sinistra
+C0034|Sensore giri ruota anteriore destra
+C0037|Sensore giri ruota posteriore sinistra
+C003A|Sensore giri ruota posteriore destra
+C0040|Interruttore pedale freno
+C0044|Sensore pressione freni
+C0051|Sensore posizione volante
+C0061|Sensore accelerazione laterale
+C0062|Sensore accelerazione longitudinale
+C0063|Sensore di imbardata
+P0001|Regolatore portata carburante: circuito interrotto
+P0002|Regolatore portata carburante: prestazioni fuori campo
+P0003|Regolatore portata carburante: segnale basso
+P0004|Regolatore portata carburante: segnale alto
+P0005|Elettrovalvola arresto carburante: circuito interrotto
+P0006|Elettrovalvola arresto carburante: segnale basso
+P0007|Elettrovalvola arresto carburante: segnale alto
+P0008|Fasatura motore: prestazioni banco 1
+P0009|Fasatura motore: prestazioni banco 2
+P0010|Attuatore albero a camme A banco 1: circuito
+P0011|Albero a camme A banco 1: fasatura troppo anticipata
+P0012|Albero a camme A banco 1: fasatura troppo ritardata
+P0013|Attuatore albero a camme B banco 1: circuito
+P0014|Albero a camme B banco 1: fasatura troppo anticipata
+P0015|Albero a camme B banco 1: fasatura troppo ritardata
+P0016|Albero motore e albero a camme non in fase (banco 1, sensore A)
+P0017|Albero motore e albero a camme non in fase (banco 1, sensore B)
+P0018|Albero motore e albero a camme non in fase (banco 2, sensore A)
+P0019|Albero motore e albero a camme non in fase (banco 2, sensore B)
+P0020|Attuatore albero a camme A banco 2: circuito
+P0021|Albero a camme A banco 2: fasatura troppo anticipata
+P0022|Albero a camme A banco 2: fasatura troppo ritardata
+P0023|Attuatore albero a camme B banco 2: circuito
+P0024|Albero a camme B banco 2: fasatura troppo anticipata
+P0025|Albero a camme B banco 2: fasatura troppo ritardata
+P0026|Elettrovalvola comando valvole di aspirazione banco 1: prestazioni
+P0027|Elettrovalvola comando valvole di scarico banco 1: prestazioni
+P0028|Elettrovalvola comando valvole di aspirazione banco 2: prestazioni
+P0029|Elettrovalvola comando valvole di scarico banco 2: prestazioni
+P0030|Riscaldamento sonda lambda banco 1 sonda 1: circuito
+P0031|Riscaldamento sonda lambda banco 1 sonda 1: segnale basso
+P0032|Riscaldamento sonda lambda banco 1 sonda 1: segnale alto
+P0033|Valvola di bypass del turbo: circuito
+P0034|Valvola di bypass del turbo: segnale basso
+P0035|Valvola di bypass del turbo: segnale alto
+P0036|Riscaldamento sonda lambda banco 1 sonda 2: circuito
+P0037|Riscaldamento sonda lambda banco 1 sonda 2: segnale basso
+P0038|Riscaldamento sonda lambda banco 1 sonda 2: segnale alto
+P0039|Valvola di bypass del turbo: prestazioni
+P0040|Segnali delle sonde lambda scambiati tra banco 1 e banco 2 (sonda 1)
+P0041|Segnali delle sonde lambda scambiati tra banco 1 e banco 2 (sonda 2)
+P0042|Riscaldamento sonda lambda banco 1 sonda 3: circuito
+P0043|Riscaldamento sonda lambda banco 1 sonda 3: segnale basso
+P0044|Riscaldamento sonda lambda banco 1 sonda 3: segnale alto
+P0045|Comando geometria del turbo: circuito interrotto
+P0046|Comando geometria del turbo: prestazioni fuori campo
+P0047|Comando geometria del turbo: segnale basso
+P0048|Comando geometria del turbo: segnale alto
+P0049|Turbina: velocità eccessiva
+P0050|Riscaldamento sonda lambda banco 2 sonda 1: circuito
+P0051|Riscaldamento sonda lambda banco 2 sonda 1: segnale basso
+P0052|Riscaldamento sonda lambda banco 2 sonda 1: segnale alto
+P0053|Resistenza riscaldamento sonda lambda banco 1 sonda 1
+P0054|Resistenza riscaldamento sonda lambda banco 1 sonda 2
+P0055|Resistenza riscaldamento sonda lambda banco 1 sonda 3
+P0056|Riscaldamento sonda lambda banco 2 sonda 2: circuito
+P0057|Riscaldamento sonda lambda banco 2 sonda 2: segnale basso
+P0058|Riscaldamento sonda lambda banco 2 sonda 2: segnale alto
+P0059|Resistenza riscaldamento sonda lambda banco 2 sonda 1
+P0060|Resistenza riscaldamento sonda lambda banco 2 sonda 2
+P0061|Resistenza riscaldamento sonda lambda banco 2 sonda 3
+P0062|Riscaldamento sonda lambda banco 2 sonda 3: circuito
+P0063|Riscaldamento sonda lambda banco 2 sonda 3: segnale basso
+P0064|Riscaldamento sonda lambda banco 2 sonda 3: segnale alto
+P0068|Pressione collettore o portata aria non coerente con la farfalla
+P0069|Pressione collettore e pressione atmosferica non coerenti
+P0070|Sensore temperatura esterna: circuito
+P0071|Sensore temperatura esterna: valore fuori campo
+P0072|Sensore temperatura esterna: segnale basso
+P0073|Sensore temperatura esterna: segnale alto
+P0074|Sensore temperatura esterna: segnale intermittente
+P0075|Elettrovalvola valvole di aspirazione banco 1: circuito
+P0076|Elettrovalvola valvole di aspirazione banco 1: segnale basso
+P0077|Elettrovalvola valvole di aspirazione banco 1: segnale alto
+P0078|Elettrovalvola valvole di scarico banco 1: circuito
+P0079|Elettrovalvola valvole di scarico banco 1: segnale basso
+P0080|Elettrovalvola valvole di scarico banco 1: segnale alto
+P0081|Elettrovalvola valvole di aspirazione banco 2: circuito
+P0082|Elettrovalvola valvole di aspirazione banco 2: segnale basso
+P0083|Elettrovalvola valvole di aspirazione banco 2: segnale alto
+P0084|Elettrovalvola valvole di scarico banco 2: circuito
+P0085|Elettrovalvola valvole di scarico banco 2: segnale basso
+P0086|Elettrovalvola valvole di scarico banco 2: segnale alto
+P0087|Pressione carburante nel rail troppo bassa
+P0088|Pressione carburante nel rail troppo alta
+P0089|Regolatore pressione carburante 1: prestazioni
+P0090|Regolatore pressione carburante 1: circuito
+P0091|Regolatore pressione carburante 1: segnale basso
+P0092|Regolatore pressione carburante 1: segnale alto
+P0093|Perdita di carburante rilevata: grande
+P0094|Perdita di carburante rilevata: piccola
+P0095|Sensore temperatura aria aspirata 2: circuito
+P0096|Sensore temperatura aria aspirata 2: valore fuori campo
+P0097|Sensore temperatura aria aspirata 2: segnale basso
+P0098|Sensore temperatura aria aspirata 2: segnale alto
+P0099|Sensore temperatura aria aspirata 2: segnale intermittente
+P0100|Debimetro (massa aria): circuito
+P0101|Debimetro (massa aria): valore fuori campo
+P0102|Debimetro (massa aria): segnale basso
+P0103|Debimetro (massa aria): segnale alto
+P0104|Debimetro (massa aria): segnale intermittente
+P0105|Sensore pressione collettore: circuito
+P0106|Sensore pressione collettore: valore fuori campo
+P0107|Sensore pressione collettore: segnale basso
+P0108|Sensore pressione collettore: segnale alto
+P0109|Sensore pressione collettore: segnale intermittente
+P0110|Sensore temperatura aria aspirata 1: circuito
+P0111|Sensore temperatura aria aspirata 1: valore fuori campo
+P0112|Sensore temperatura aria aspirata 1: segnale basso
+P0113|Sensore temperatura aria aspirata 1: segnale alto
+P0114|Sensore temperatura aria aspirata 1: segnale intermittente
+P0115|Sensore temperatura liquido 1: circuito
+P0116|Sensore temperatura liquido 1: valore fuori campo
+P0117|Sensore temperatura liquido 1: segnale basso
+P0118|Sensore temperatura liquido 1: segnale alto
+P0119|Sensore temperatura liquido 1: segnale intermittente
+P0120|Sensore farfalla o pedale A: circuito
+P0121|Sensore farfalla o pedale A: valore fuori campo
+P0122|Sensore farfalla o pedale A: segnale basso
+P0123|Sensore farfalla o pedale A: segnale alto
+P0124|Sensore farfalla o pedale A: segnale intermittente
+P0125|Temperatura liquido insufficiente per la regolazione lambda
+P0126|Temperatura liquido insufficiente per un funzionamento stabile
+P0127|Temperatura aria aspirata troppo alta
+P0128|Termostato: il liquido non raggiunge la temperatura prevista
+P0129|Pressione atmosferica troppo bassa
+P0130|Sonda lambda banco 1 sonda 1: circuito
+P0131|Sonda lambda banco 1 sonda 1: tensione bassa
+P0132|Sonda lambda banco 1 sonda 1: tensione alta
+P0133|Sonda lambda banco 1 sonda 1: risposta lenta
+P0134|Sonda lambda banco 1 sonda 1: nessuna attività
+P0135|Sonda lambda banco 1 sonda 1: circuito del riscaldamento
+P0136|Sonda lambda banco 1 sonda 2: circuito
+P0137|Sonda lambda banco 1 sonda 2: tensione bassa
+P0138|Sonda lambda banco 1 sonda 2: tensione alta
+P0139|Sonda lambda banco 1 sonda 2: risposta lenta
+P0140|Sonda lambda banco 1 sonda 2: nessuna attività
+P0141|Sonda lambda banco 1 sonda 2: circuito del riscaldamento
+P0142|Sonda lambda banco 1 sonda 3: circuito
+P0143|Sonda lambda banco 1 sonda 3: tensione bassa
+P0144|Sonda lambda banco 1 sonda 3: tensione alta
+P0145|Sonda lambda banco 1 sonda 3: risposta lenta
+P0146|Sonda lambda banco 1 sonda 3: nessuna attività
+P0147|Sonda lambda banco 1 sonda 3: circuito del riscaldamento
+P0150|Sonda lambda banco 2 sonda 1: circuito
+P0151|Sonda lambda banco 2 sonda 1: tensione bassa
+P0152|Sonda lambda banco 2 sonda 1: tensione alta
+P0153|Sonda lambda banco 2 sonda 1: risposta lenta
+P0154|Sonda lambda banco 2 sonda 1: nessuna attività
+P0155|Sonda lambda banco 2 sonda 1: circuito del riscaldamento
+P0156|Sonda lambda banco 2 sonda 2: circuito
+P0157|Sonda lambda banco 2 sonda 2: tensione bassa
+P0158|Sonda lambda banco 2 sonda 2: tensione alta
+P0159|Sonda lambda banco 2 sonda 2: risposta lenta
+P0160|Sonda lambda banco 2 sonda 2: nessuna attività
+P0161|Sonda lambda banco 2 sonda 2: circuito del riscaldamento
+P0162|Sonda lambda banco 2 sonda 3: circuito
+P0163|Sonda lambda banco 2 sonda 3: tensione bassa
+P0164|Sonda lambda banco 2 sonda 3: tensione alta
+P0165|Sonda lambda banco 2 sonda 3: risposta lenta
+P0166|Sonda lambda banco 2 sonda 3: nessuna attività
+P0167|Sonda lambda banco 2 sonda 3: circuito del riscaldamento
+P0170|Correzione carburante banco 1: malfunzionamento
+P0171|Miscela troppo magra, banco 1
+P0172|Miscela troppo ricca, banco 1
+P0173|Correzione carburante banco 2: malfunzionamento
+P0174|Miscela troppo magra, banco 2
+P0175|Miscela troppo ricca, banco 2
+P0176|Sensore composizione carburante: circuito
+P0177|Sensore composizione carburante: valore fuori campo
+P0178|Sensore composizione carburante: segnale basso
+P0179|Sensore composizione carburante: segnale alto
+P0180|Sensore temperatura carburante A: circuito
+P0181|Sensore temperatura carburante A: valore fuori campo
+P0182|Sensore temperatura carburante A: segnale basso
+P0183|Sensore temperatura carburante A: segnale alto
+P0184|Sensore temperatura carburante A: segnale intermittente
+P0185|Sensore temperatura carburante B: circuito
+P0186|Sensore temperatura carburante B: valore fuori campo
+P0187|Sensore temperatura carburante B: segnale basso
+P0188|Sensore temperatura carburante B: segnale alto
+P0189|Sensore temperatura carburante B: segnale intermittente
+P0190|Sensore pressione rail carburante: circuito
+P0191|Sensore pressione rail carburante: valore fuori campo
+P0192|Sensore pressione rail carburante: segnale basso
+P0193|Sensore pressione rail carburante: segnale alto
+P0194|Sensore pressione rail carburante: segnale intermittente
+P0195|Sensore temperatura olio motore: circuito
+P0196|Sensore temperatura olio motore: valore fuori campo
+P0197|Sensore temperatura olio motore: segnale basso
+P0198|Sensore temperatura olio motore: segnale alto
+P0199|Sensore temperatura olio motore: segnale intermittente
+P0200|Iniettori: circuito
+P0201|Iniettore cilindro 1: circuito
+P0202|Iniettore cilindro 2: circuito
+P0203|Iniettore cilindro 3: circuito
+P0204|Iniettore cilindro 4: circuito
+P0205|Iniettore cilindro 5: circuito
+P0206|Iniettore cilindro 6: circuito
+P0207|Iniettore cilindro 7: circuito
+P0208|Iniettore cilindro 8: circuito
+P0209|Iniettore cilindro 9: circuito
+P0210|Iniettore cilindro 10: circuito
+P0211|Iniettore cilindro 11: circuito
+P0212|Iniettore cilindro 12: circuito
+P0213|Iniettore avviamento a freddo 1: circuito
+P0214|Iniettore avviamento a freddo 2: circuito
+P0215|Elettrovalvola arresto motore: circuito
+P0216|Fasatura iniezione: circuito
+P0217|Surriscaldamento motore
+P0218|Surriscaldamento cambio
+P0219|Fuorigiri motore
+P0220|Sensore farfalla o pedale B: circuito
+P0221|Sensore farfalla o pedale B: valore fuori campo
+P0222|Sensore farfalla o pedale B: segnale basso
+P0223|Sensore farfalla o pedale B: segnale alto
+P0224|Sensore farfalla o pedale B: segnale intermittente
+P0225|Sensore farfalla o pedale C: circuito
+P0226|Sensore farfalla o pedale C: valore fuori campo
+P0227|Sensore farfalla o pedale C: segnale basso
+P0228|Sensore farfalla o pedale C: segnale alto
+P0229|Sensore farfalla o pedale C: segnale intermittente
+P0230|Pompa carburante: circuito primario
+P0231|Pompa carburante, circuito secondario: segnale basso
+P0232|Pompa carburante, circuito secondario: segnale alto
+P0233|Pompa carburante, circuito secondario: segnale intermittente
+P0234|Sovralimentazione eccessiva
+P0235|Sensore pressione turbo A: circuito
+P0236|Sensore pressione turbo A: valore fuori campo
+P0237|Sensore pressione turbo A: segnale basso
+P0238|Sensore pressione turbo A: segnale alto
+P0239|Sensore pressione turbo B: circuito
+P0240|Sensore pressione turbo B: valore fuori campo
+P0241|Sensore pressione turbo B: segnale basso
+P0242|Sensore pressione turbo B: segnale alto
+P0243|Elettrovalvola wastegate A: circuito
+P0244|Elettrovalvola wastegate A: prestazioni fuori campo
+P0245|Elettrovalvola wastegate A: segnale basso
+P0246|Elettrovalvola wastegate A: segnale alto
+P0247|Elettrovalvola wastegate B: circuito
+P0248|Elettrovalvola wastegate B: prestazioni fuori campo
+P0249|Elettrovalvola wastegate B: segnale basso
+P0250|Elettrovalvola wastegate B: segnale alto
+P0251|Dosaggio pompa di iniezione A: circuito
+P0252|Dosaggio pompa di iniezione A: valore fuori campo
+P0253|Dosaggio pompa di iniezione A: segnale basso
+P0254|Dosaggio pompa di iniezione A: segnale alto
+P0255|Dosaggio pompa di iniezione A: segnale intermittente
+P0256|Dosaggio pompa di iniezione B: circuito
+P0257|Dosaggio pompa di iniezione B: valore fuori campo
+P0258|Dosaggio pompa di iniezione B: segnale basso
+P0259|Dosaggio pompa di iniezione B: segnale alto
+P0260|Dosaggio pompa di iniezione B: segnale intermittente
+P0261|Iniettore cilindro 1: segnale basso
+P0262|Iniettore cilindro 1: segnale alto
+P0263|Cilindro 1: contributo o bilanciamento anomalo
+P0264|Iniettore cilindro 2: segnale basso
+P0265|Iniettore cilindro 2: segnale alto
+P0266|Cilindro 2: contributo o bilanciamento anomalo
+P0267|Iniettore cilindro 3: segnale basso
+P0268|Iniettore cilindro 3: segnale alto
+P0269|Cilindro 3: contributo o bilanciamento anomalo
+P0270|Iniettore cilindro 4: segnale basso
+P0271|Iniettore cilindro 4: segnale alto
+P0272|Cilindro 4: contributo o bilanciamento anomalo
+P0273|Iniettore cilindro 5: segnale basso
+P0274|Iniettore cilindro 5: segnale alto
+P0275|Cilindro 5: contributo o bilanciamento anomalo
+P0276|Iniettore cilindro 6: segnale basso
+P0277|Iniettore cilindro 6: segnale alto
+P0278|Cilindro 6: contributo o bilanciamento anomalo
+P0279|Iniettore cilindro 7: segnale basso
+P0280|Iniettore cilindro 7: segnale alto
+P0281|Cilindro 7: contributo o bilanciamento anomalo
+P0282|Iniettore cilindro 8: segnale basso
+P0283|Iniettore cilindro 8: segnale alto
+P0284|Cilindro 8: contributo o bilanciamento anomalo
+P0285|Iniettore cilindro 9: segnale basso
+P0286|Iniettore cilindro 9: segnale alto
+P0287|Cilindro 9: contributo o bilanciamento anomalo
+P0288|Iniettore cilindro 10: segnale basso
+P0289|Iniettore cilindro 10: segnale alto
+P0290|Cilindro 10: contributo o bilanciamento anomalo
+P0291|Iniettore cilindro 11: segnale basso
+P0292|Iniettore cilindro 11: segnale alto
+P0293|Cilindro 11: contributo o bilanciamento anomalo
+P0294|Iniettore cilindro 12: segnale basso
+P0295|Iniettore cilindro 12: segnale alto
+P0296|Cilindro 12: contributo o bilanciamento anomalo
+P0298|Surriscaldamento olio motore
+P0299|Sovralimentazione insufficiente
+P0300|Mancate accensioni su più cilindri
+P0301|Mancata accensione, cilindro 1
+P0302|Mancata accensione, cilindro 2
+P0303|Mancata accensione, cilindro 3
+P0304|Mancata accensione, cilindro 4
+P0305|Mancata accensione, cilindro 5
+P0306|Mancata accensione, cilindro 6
+P0307|Mancata accensione, cilindro 7
+P0308|Mancata accensione, cilindro 8
+P0309|Mancata accensione, cilindro 9
+P0310|Mancata accensione, cilindro 10
+P0311|Mancata accensione, cilindro 11
+P0312|Mancata accensione, cilindro 12
+P0313|Mancate accensioni con poco carburante
+P0314|Mancata accensione su un cilindro non identificato
+P0315|Variazione dell'albero motore non appresa
+P0316|Mancate accensioni all'avviamento
+P0320|Segnale giri dal distributore: circuito
+P0321|Segnale giri dal distributore: valore fuori campo
+P0322|Segnale giri dal distributore: nessun segnale
+P0323|Segnale giri dal distributore: segnale intermittente
+P0324|Controllo del battito in testa: errore
+P0325|Sensore di battito 1: circuito
+P0326|Sensore di battito 1: valore fuori campo
+P0327|Sensore di battito 1: segnale basso
+P0328|Sensore di battito 1: segnale alto
+P0329|Sensore di battito 1: segnale intermittente
+P0330|Sensore di battito 2: circuito
+P0331|Sensore di battito 2: valore fuori campo
+P0332|Sensore di battito 2: segnale basso
+P0333|Sensore di battito 2: segnale alto
+P0334|Sensore di battito 2: segnale intermittente
+P0335|Sensore giri albero motore A: circuito
+P0336|Sensore giri albero motore A: valore fuori campo
+P0337|Sensore giri albero motore A: segnale basso
+P0338|Sensore giri albero motore A: segnale alto
+P0339|Sensore giri albero motore A: segnale intermittente
+P0340|Sensore albero a camme A banco 1: circuito
+P0341|Sensore albero a camme A banco 1: valore fuori campo
+P0342|Sensore albero a camme A banco 1: segnale basso
+P0343|Sensore albero a camme A banco 1: segnale alto
+P0344|Sensore albero a camme A banco 1: segnale intermittente
+P0345|Sensore albero a camme A banco 2: circuito
+P0346|Sensore albero a camme A banco 2: valore fuori campo
+P0347|Sensore albero a camme A banco 2: segnale basso
+P0348|Sensore albero a camme A banco 2: segnale alto
+P0349|Sensore albero a camme A banco 2: segnale intermittente
+P0350|Bobine di accensione: circuito
+P0351|Bobina di accensione A: circuito
+P0352|Bobina di accensione B: circuito
+P0353|Bobina di accensione C: circuito
+P0354|Bobina di accensione D: circuito
+P0355|Bobina di accensione E: circuito
+P0356|Bobina di accensione F: circuito
+P0357|Bobina di accensione G: circuito
+P0358|Bobina di accensione H: circuito
+P0359|Bobina di accensione I: circuito
+P0360|Bobina di accensione J: circuito
+P0361|Bobina di accensione K: circuito
+P0362|Bobina di accensione L: circuito
+P0363|Mancata accensione: iniezione disattivata
+P0365|Sensore albero a camme B banco 1: circuito
+P0366|Sensore albero a camme B banco 1: valore fuori campo
+P0367|Sensore albero a camme B banco 1: segnale basso
+P0368|Sensore albero a camme B banco 1: segnale alto
+P0369|Sensore albero a camme B banco 1: segnale intermittente
+P0380|Candelette, circuito A
+P0381|Spia candelette: circuito
+P0382|Candelette, circuito B
+P0385|Sensore giri albero motore B: circuito
+P0386|Sensore giri albero motore B: valore fuori campo
+P0387|Sensore giri albero motore B: segnale basso
+P0388|Sensore giri albero motore B: segnale alto
+P0389|Sensore giri albero motore B: segnale intermittente
+P0390|Sensore albero a camme B banco 2: circuito
+P0391|Sensore albero a camme B banco 2: valore fuori campo
+P0392|Sensore albero a camme B banco 2: segnale basso
+P0393|Sensore albero a camme B banco 2: segnale alto
+P0394|Sensore albero a camme B banco 2: segnale intermittente
+P0400|Ricircolo gas (EGR): portata anomala
+P0401|Ricircolo gas (EGR): portata insufficiente
+P0402|Ricircolo gas (EGR): portata eccessiva
+P0403|Valvola EGR: circuito di comando
+P0404|Valvola EGR: prestazioni fuori campo
+P0405|Sensore EGR A: segnale basso
+P0406|Sensore EGR A: segnale alto
+P0407|Sensore EGR B: segnale basso
+P0408|Sensore EGR B: segnale alto
+P0409|Sensore EGR A: circuito
+P0410|Aria secondaria: malfunzionamento
+P0411|Aria secondaria: portata errata
+P0412|Aria secondaria, valvola A: circuito
+P0413|Aria secondaria, valvola A: circuito interrotto
+P0414|Aria secondaria, valvola A: cortocircuito
+P0415|Aria secondaria, valvola B: circuito
+P0416|Aria secondaria, valvola B: circuito interrotto
+P0417|Aria secondaria, valvola B: cortocircuito
+P0418|Aria secondaria, relè A: circuito
+P0419|Aria secondaria, relè B: circuito
+P0420|Efficienza del catalizzatore sotto la soglia, banco 1
+P0421|Efficienza del catalizzatore in riscaldamento sotto la soglia, banco 1
+P0422|Efficienza del catalizzatore principale sotto la soglia, banco 1
+P0423|Efficienza del catalizzatore riscaldato sotto la soglia, banco 1
+P0424|Temperatura del catalizzatore riscaldato sotto la soglia, banco 1
+P0425|Sensore temperatura catalizzatore banco 1: circuito
+P0426|Sensore temperatura catalizzatore banco 1: valore fuori campo
+P0427|Sensore temperatura catalizzatore banco 1: segnale basso
+P0428|Sensore temperatura catalizzatore banco 1: segnale alto
+P0429|Riscaldamento catalizzatore banco 1: circuito
+P0430|Efficienza del catalizzatore sotto la soglia, banco 2
+P0431|Efficienza del catalizzatore in riscaldamento sotto la soglia, banco 2
+P0432|Efficienza del catalizzatore principale sotto la soglia, banco 2
+P0433|Efficienza del catalizzatore riscaldato sotto la soglia, banco 2
+P0434|Temperatura del catalizzatore riscaldato sotto la soglia, banco 2
+P0435|Sensore temperatura catalizzatore banco 2: circuito
+P0436|Sensore temperatura catalizzatore banco 2: valore fuori campo
+P0437|Sensore temperatura catalizzatore banco 2: segnale basso
+P0438|Sensore temperatura catalizzatore banco 2: segnale alto
+P0440|Vapori carburante (EVAP): malfunzionamento
+P0441|Vapori carburante: portata di spurgo errata
+P0442|Vapori carburante: piccola perdita
+P0443|Valvola di spurgo vapori: circuito
+P0444|Valvola di spurgo vapori: circuito interrotto
+P0445|Valvola di spurgo vapori: cortocircuito
+P0446|Sfiato vapori carburante: circuito
+P0447|Sfiato vapori carburante: circuito interrotto
+P0448|Sfiato vapori carburante: cortocircuito
+P0449|Valvola di sfiato vapori: circuito
+P0450|Sensore pressione vapori carburante: circuito
+P0451|Sensore pressione vapori carburante: valore fuori campo
+P0452|Sensore pressione vapori carburante: segnale basso
+P0453|Sensore pressione vapori carburante: segnale alto
+P0454|Sensore pressione vapori carburante: segnale intermittente
+P0455|Vapori carburante: grande perdita
+P0456|Vapori carburante: perdita molto piccola
+P0457|Vapori carburante: perdita, controlla il tappo del serbatoio
+P0458|Valvola di spurgo vapori: segnale basso
+P0459|Valvola di spurgo vapori: segnale alto
+P0460|Sensore livello carburante A: circuito
+P0461|Sensore livello carburante A: valore fuori campo
+P0462|Sensore livello carburante A: segnale basso
+P0463|Sensore livello carburante A: segnale alto
+P0464|Sensore livello carburante A: segnale intermittente
+P0470|Sensore pressione gas di scarico A: circuito
+P0471|Sensore pressione gas di scarico A: valore fuori campo
+P0472|Sensore pressione gas di scarico A: segnale basso
+P0473|Sensore pressione gas di scarico A: segnale alto
+P0474|Sensore pressione gas di scarico A: segnale intermittente
+P0475|Valvola pressione gas di scarico: circuito
+P0476|Valvola pressione gas di scarico: valore fuori campo
+P0477|Valvola pressione gas di scarico: segnale basso
+P0478|Valvola pressione gas di scarico: segnale alto
+P0479|Valvola pressione gas di scarico: segnale intermittente
+P0480|Ventola di raffreddamento 1: circuito
+P0481|Ventola di raffreddamento 2: circuito
+P0482|Ventola di raffreddamento 3: circuito
+P0483|Ventola di raffreddamento: prestazioni
+P0484|Ventola di raffreddamento: corrente eccessiva
+P0485|Ventola di raffreddamento: alimentazione o massa
+P0486|Sensore EGR B: circuito
+P0487|EGR, farfalla di controllo: circuito
+P0488|EGR, farfalla di controllo: prestazioni
+P0489|Valvola EGR: segnale basso
+P0490|Valvola EGR: segnale alto
+P0491|Aria secondaria: portata insufficiente, banco 1
+P0492|Aria secondaria: portata insufficiente, banco 2
+P0493|Ventola di raffreddamento: velocità eccessiva
+P0494|Ventola di raffreddamento: velocità bassa
+P0495|Ventola di raffreddamento: velocità alta
+P0496|Vapori carburante: spurgo eccessivo
+P0497|Vapori carburante: spurgo insufficiente
+P0498|Sfiato vapori carburante: segnale basso
+P0499|Sfiato vapori carburante: segnale alto
+P0500|Sensore velocità veicolo: malfunzionamento
+P0501|Sensore velocità veicolo: valore fuori campo
+P0502|Sensore velocità veicolo: segnale basso
+P0503|Sensore velocità veicolo: segnale intermittente o alto
+P0504|Interruttori del freno A e B non coerenti
+P0505|Regolazione del minimo: malfunzionamento
+P0506|Regime minimo troppo basso
+P0507|Regime minimo troppo alto
+P0508|Regolazione del minimo: segnale basso
+P0509|Regolazione del minimo: segnale alto
+P0510|Interruttore farfalla chiusa: circuito
+P0511|Regolazione del minimo: circuito
+P0512|Richiesta di avviamento: circuito
+P0513|Chiave dell'immobilizer errata
+P0514|Sensore temperatura batteria: valore fuori campo
+P0515|Sensore temperatura batteria: circuito
+P0516|Sensore temperatura batteria: segnale basso
+P0517|Sensore temperatura batteria: segnale alto
+P0520|Sensore pressione olio motore: circuito
+P0521|Sensore pressione olio motore: valore fuori campo
+P0522|Sensore pressione olio motore: segnale basso
+P0523|Sensore pressione olio motore: segnale alto
+P0524|Pressione olio motore troppo bassa
+P0526|Sensore velocità ventola: circuito
+P0530|Sensore pressione climatizzatore: circuito
+P0531|Sensore pressione climatizzatore: valore fuori campo
+P0532|Sensore pressione climatizzatore: segnale basso
+P0533|Sensore pressione climatizzatore: segnale alto
+P0534|Climatizzatore: perdita di refrigerante
+P0540|Riscaldatore aria aspirata A: circuito
+P0541|Riscaldatore aria aspirata A: segnale basso
+P0542|Riscaldatore aria aspirata A: segnale alto
+P0544|Sensore temperatura gas di scarico banco 1 sensore 1: circuito
+P0545|Sensore temperatura gas di scarico banco 1 sensore 1: segnale basso
+P0546|Sensore temperatura gas di scarico banco 1 sensore 1: segnale alto
+P0547|Sensore temperatura gas di scarico banco 2 sensore 1: circuito
+P0548|Sensore temperatura gas di scarico banco 2 sensore 1: segnale basso
+P0549|Sensore temperatura gas di scarico banco 2 sensore 1: segnale alto
+P0550|Sensore pressione servosterzo: circuito
+P0551|Sensore pressione servosterzo: valore fuori campo
+P0552|Sensore pressione servosterzo: segnale basso
+P0553|Sensore pressione servosterzo: segnale alto
+P0560|Tensione di bordo: malfunzionamento
+P0561|Tensione di bordo instabile
+P0562|Tensione di bordo troppo bassa
+P0563|Tensione di bordo troppo alta
+P0564|Comandi cruise control: circuito
+P0565|Cruise control, segnale di accensione
+P0566|Cruise control, segnale di spegnimento
+P0567|Cruise control, segnale di ripristino
+P0568|Cruise control, segnale di impostazione
+P0569|Cruise control, segnale di decelerazione
+P0570|Cruise control, segnale di accelerazione
+P0571|Interruttore del freno A: circuito
+P0572|Interruttore del freno A: segnale basso
+P0573|Interruttore del freno A: segnale alto
+P0574|Cruise control: velocità troppo alta
+P0575|Cruise control: circuito di ingresso
+P0600|Comunicazione seriale tra centraline
+P0601|Centralina motore: errore di checksum
+P0602|Centralina motore: errore di programmazione
+P0603|Centralina motore: errore della memoria permanente
+P0604|Centralina motore: errore della memoria RAM
+P0605|Centralina motore: errore della memoria ROM
+P0606|Centralina motore: guasto del processore
+P0607|Centralina motore: prestazioni
+P0610|Centralina motore: opzioni del veicolo non corrette
+P0611|Centralina iniettori: prestazioni
+P0613|Centralina cambio: guasto del processore
+P0615|Relè del motorino di avviamento: circuito
+P0616|Relè del motorino di avviamento: segnale basso
+P0617|Relè del motorino di avviamento: segnale alto
+P0620|Alternatore: controllo
+P0621|Alternatore: spia
+P0622|Alternatore: comando di campo
+P0625|Alternatore, campo: segnale basso
+P0626|Alternatore, campo: segnale alto
+P0627|Comando pompa carburante A: circuito
+P0628|Comando pompa carburante A: segnale basso
+P0629|Comando pompa carburante A: segnale alto
+P0630|Numero di telaio non programmato o errato nella centralina motore
+P0633|Chiave dell'immobilizer non programmata
+P0638|Attuatore farfalla banco 1: prestazioni
+P0639|Attuatore farfalla banco 2: prestazioni
+P0641|Tensione di riferimento sensori A: circuito interrotto
+P0642|Tensione di riferimento sensori A: bassa
+P0643|Tensione di riferimento sensori A: alta
+P0645|Relè frizione climatizzatore: circuito
+P0646|Relè frizione climatizzatore: segnale basso
+P0647|Relè frizione climatizzatore: segnale alto
+P0650|Spia motore: circuito
+P0651|Tensione di riferimento sensori B: circuito interrotto
+P0652|Tensione di riferimento sensori B: bassa
+P0653|Tensione di riferimento sensori B: alta
+P0654|Uscita giri motore: circuito
+P0657|Alimentazione attuatori A: circuito interrotto
+P0658|Alimentazione attuatori A: segnale basso
+P0659|Alimentazione attuatori A: segnale alto
+P0660|Valvola collettore di aspirazione banco 1: circuito
+P0661|Valvola collettore di aspirazione banco 1: segnale basso
+P0662|Valvola collettore di aspirazione banco 1: segnale alto
+P0663|Valvola collettore di aspirazione banco 2: circuito
+P0664|Valvola collettore di aspirazione banco 2: segnale basso
+P0665|Valvola collettore di aspirazione banco 2: segnale alto
+P0670|Modulo candelette: circuito
+P0671|Candeletta cilindro 1: circuito
+P0672|Candeletta cilindro 2: circuito
+P0673|Candeletta cilindro 3: circuito
+P0674|Candeletta cilindro 4: circuito
+P0675|Candeletta cilindro 5: circuito
+P0676|Candeletta cilindro 6: circuito
+P0677|Candeletta cilindro 7: circuito
+P0678|Candeletta cilindro 8: circuito
+P0679|Candeletta cilindro 9: circuito
+P0680|Candeletta cilindro 10: circuito
+P0681|Candeletta cilindro 11: circuito
+P0682|Candeletta cilindro 12: circuito
+P0683|Modulo candelette: comunicazione
+P0684|Modulo candelette: prestazioni
+P0685|Relè alimentazione centralina: circuito interrotto
+P0686|Relè alimentazione centralina: segnale basso
+P0687|Relè alimentazione centralina: segnale alto
+P0688|Relè alimentazione centralina: tensione non rilevata
+P0689|Relè alimentazione centralina: tensione bassa
+P0690|Relè alimentazione centralina: tensione alta
+P0691|Ventola di raffreddamento 1: segnale basso
+P0692|Ventola di raffreddamento 1: segnale alto
+P0693|Ventola di raffreddamento 2: segnale basso
+P0694|Ventola di raffreddamento 2: segnale alto
+P0697|Tensione di riferimento sensori C: circuito interrotto
+P0698|Tensione di riferimento sensori C: bassa
+P0699|Tensione di riferimento sensori C: alta
+P0700|Il cambio chiede di accendere la spia
+P0701|Cambio: prestazioni
+P0702|Cambio: guasto elettrico
+P0703|Interruttore del freno B: circuito
+P0704|Interruttore frizione: circuito
+P0705|Sensore posizione selettore: circuito
+P0706|Sensore posizione selettore: valore fuori campo
+P0707|Sensore posizione selettore: segnale basso
+P0708|Sensore posizione selettore: segnale alto
+P0709|Sensore posizione selettore: segnale intermittente
+P0710|Sensore temperatura olio cambio: circuito
+P0711|Sensore temperatura olio cambio: valore fuori campo
+P0712|Sensore temperatura olio cambio: segnale basso
+P0713|Sensore temperatura olio cambio: segnale alto
+P0714|Sensore temperatura olio cambio: segnale intermittente
+P0715|Sensore giri ingresso cambio: circuito
+P0716|Sensore giri ingresso cambio: valore fuori campo
+P0717|Sensore giri ingresso cambio: nessun segnale
+P0718|Sensore giri ingresso cambio: segnale intermittente
+P0720|Sensore giri uscita cambio: circuito
+P0721|Sensore giri uscita cambio: valore fuori campo
+P0722|Sensore giri uscita cambio: nessun segnale
+P0723|Sensore giri uscita cambio: segnale intermittente
+P0725|Segnale giri motore al cambio: circuito
+P0726|Segnale giri motore al cambio: valore fuori campo
+P0727|Segnale giri motore al cambio: nessun segnale
+P0728|Segnale giri motore al cambio: segnale intermittente
+P0729|Rapporto errato in sesta
+P0730|Rapporto del cambio errato
+P0731|Rapporto errato in prima
+P0732|Rapporto errato in seconda
+P0733|Rapporto errato in terza
+P0734|Rapporto errato in quarta
+P0735|Rapporto errato in quinta
+P0736|Rapporto errato in retromarcia
+P0740|Frizione del convertitore: circuito
+P0741|Frizione del convertitore: prestazioni o bloccato spento
+P0742|Frizione del convertitore: bloccato acceso
+P0743|Frizione del convertitore: guasto elettrico
+P0744|Frizione del convertitore: intermittente
+P0745|Solenoide pressione cambio A: circuito
+P0746|Solenoide pressione cambio A: prestazioni o bloccato spento
+P0747|Solenoide pressione cambio A: bloccato acceso
+P0748|Solenoide pressione cambio A: guasto elettrico
+P0749|Solenoide pressione cambio A: intermittente
+P0750|Solenoide cambio A: circuito
+P0751|Solenoide cambio A: prestazioni o bloccato spento
+P0752|Solenoide cambio A: bloccato acceso
+P0753|Solenoide cambio A: guasto elettrico
+P0754|Solenoide cambio A: intermittente
+P0755|Solenoide cambio B: circuito
+P0756|Solenoide cambio B: prestazioni o bloccato spento
+P0757|Solenoide cambio B: bloccato acceso
+P0758|Solenoide cambio B: guasto elettrico
+P0759|Solenoide cambio B: intermittente
+P0760|Solenoide cambio C: circuito
+P0761|Solenoide cambio C: prestazioni o bloccato spento
+P0762|Solenoide cambio C: bloccato acceso
+P0763|Solenoide cambio C: guasto elettrico
+P0764|Solenoide cambio C: intermittente
+P0765|Solenoide cambio D: circuito
+P0766|Solenoide cambio D: prestazioni o bloccato spento
+P0767|Solenoide cambio D: bloccato acceso
+P0768|Solenoide cambio D: guasto elettrico
+P0769|Solenoide cambio D: intermittente
+P0770|Solenoide cambio E: circuito
+P0771|Solenoide cambio E: prestazioni o bloccato spento
+P0772|Solenoide cambio E: bloccato acceso
+P0773|Solenoide cambio E: guasto elettrico
+P0774|Solenoide cambio E: intermittente
+P0775|Solenoide pressione cambio B: circuito
+P0776|Solenoide pressione cambio B: prestazioni o bloccato spento
+P0777|Solenoide pressione cambio B: bloccato acceso
+P0778|Solenoide pressione cambio B: guasto elettrico
+P0779|Solenoide pressione cambio B: intermittente
+P0780|Cambio marcia: malfunzionamento
+P0781|Cambio marcia 1-2: malfunzionamento
+P0782|Cambio marcia 2-3: malfunzionamento
+P0783|Cambio marcia 3-4: malfunzionamento
+P0784|Cambio marcia 4-5: malfunzionamento
+P0791|Sensore giri albero intermedio: circuito
+P0792|Sensore giri albero intermedio: valore fuori campo
+P0793|Sensore giri albero intermedio: nessun segnale
+P0794|Sensore giri albero intermedio: segnale intermittente
+P0795|Solenoide pressione cambio C: circuito
+P0796|Solenoide pressione cambio C: prestazioni o bloccato spento
+P0797|Solenoide pressione cambio C: bloccato acceso
+P0798|Solenoide pressione cambio C: guasto elettrico
+P0799|Solenoide pressione cambio C: intermittente
+P0810|Posizione frizione: errore
+P0811|Slittamento eccessivo della frizione
+P0840|Sensore pressione olio cambio A: circuito
+P0841|Sensore pressione olio cambio A: valore fuori campo
+P0842|Sensore pressione olio cambio A: segnale basso
+P0843|Sensore pressione olio cambio A: segnale alto
+P0844|Sensore pressione olio cambio A: segnale intermittente
+P0845|Sensore pressione olio cambio B: circuito
+P0846|Sensore pressione olio cambio B: valore fuori campo
+P0847|Sensore pressione olio cambio B: segnale basso
+P0848|Sensore pressione olio cambio B: segnale alto
+P0849|Sensore pressione olio cambio B: segnale intermittente
+P0868|Pressione olio cambio bassa
+P0869|Pressione olio cambio alta
+P0882|Alimentazione cambio: segnale basso
+P0883|Alimentazione cambio: segnale alto
+P0894|Cambio: componente che slitta
+P0A0F|Motore termico non avviato
+P0A7F|Batteria ibrida deteriorata
+P0A80|Batteria ibrida da sostituire
+P0A94|Convertitore DC/DC: prestazioni
+P0AA6|Perdita di isolamento nell'alta tensione
+P2000|Efficienza della trappola NOx sotto la soglia, banco 1
+P2001|Efficienza della trappola NOx sotto la soglia, banco 2
+P2002|Efficienza del filtro antiparticolato sotto la soglia, banco 1
+P2003|Efficienza del filtro antiparticolato sotto la soglia, banco 2
+P2004|Farfalle del collettore bloccate aperte, banco 1
+P2005|Farfalle del collettore bloccate aperte, banco 2
+P2006|Farfalle del collettore bloccate chiuse, banco 1
+P2007|Farfalle del collettore bloccate chiuse, banco 2
+P2008|Comando farfalle del collettore banco 1: circuito interrotto
+P2009|Comando farfalle del collettore banco 1: segnale basso
+P2010|Comando farfalle del collettore banco 1: segnale alto
+P2014|Sensore posizione farfalle del collettore banco 1: circuito
+P2015|Sensore posizione farfalle del collettore banco 1: valore fuori campo
+P2016|Sensore posizione farfalle del collettore banco 1: segnale basso
+P2017|Sensore posizione farfalle del collettore banco 1: segnale alto
+P2018|Sensore posizione farfalle del collettore banco 1: segnale intermittente
+P2019|Sensore posizione farfalle del collettore banco 2: circuito
+P2020|Sensore posizione farfalle del collettore banco 2: valore fuori campo
+P2021|Sensore posizione farfalle del collettore banco 2: segnale basso
+P2022|Sensore posizione farfalle del collettore banco 2: segnale alto
+P2023|Sensore posizione farfalle del collettore banco 2: segnale intermittente
+P2031|Sensore temperatura gas di scarico banco 1 sensore 2: circuito
+P2032|Sensore temperatura gas di scarico banco 1 sensore 2: segnale basso
+P2033|Sensore temperatura gas di scarico banco 1 sensore 2: segnale alto
+P203A|Sensore livello AdBlue: circuito
+P203B|Sensore livello AdBlue: valore fuori campo
+P203F|Livello AdBlue basso
+P2047|Iniettore AdBlue: circuito interrotto
+P2048|Iniettore AdBlue: segnale basso
+P2049|Iniettore AdBlue: segnale alto
+P204F|Sistema AdBlue: prestazioni
+P207F|Qualità dell'AdBlue non valida
+P2080|Sensore temperatura gas di scarico banco 1 sensore 1: valore fuori campo
+P2084|Sensore temperatura gas di scarico banco 1 sensore 2: valore fuori campo
+P208A|Pompa AdBlue: circuito
+P2096|Miscela troppo magra dopo il catalizzatore, banco 1
+P2097|Miscela troppo ricca dopo il catalizzatore, banco 1
+P2098|Miscela troppo magra dopo il catalizzatore, banco 2
+P2099|Miscela troppo ricca dopo il catalizzatore, banco 2
+P20E8|Pressione AdBlue troppo bassa
+P20E9|Pressione AdBlue troppo alta
+P20EE|Efficienza del catalizzatore SCR sotto la soglia
+P2100|Motorino della farfalla: circuito interrotto
+P2101|Motorino della farfalla: prestazioni fuori campo
+P2102|Motorino della farfalla: segnale basso
+P2103|Motorino della farfalla: segnale alto
+P2104|Farfalla elettronica: minimo forzato
+P2105|Farfalla elettronica: spegnimento forzato
+P2106|Farfalla elettronica: potenza limitata
+P2107|Farfalla elettronica: processore
+P2108|Farfalla elettronica: prestazioni
+P2111|Farfalla bloccata aperta
+P2112|Farfalla bloccata chiusa
+P2119|Corpo farfallato: prestazioni fuori campo
+P2120|Sensore pedale acceleratore D: circuito
+P2121|Sensore pedale acceleratore D: valore fuori campo
+P2122|Sensore pedale acceleratore D: segnale basso
+P2123|Sensore pedale acceleratore D: segnale alto
+P2124|Sensore pedale acceleratore D: segnale intermittente
+P2125|Sensore pedale acceleratore E: circuito
+P2126|Sensore pedale acceleratore E: valore fuori campo
+P2127|Sensore pedale acceleratore E: segnale basso
+P2128|Sensore pedale acceleratore E: segnale alto
+P2129|Sensore pedale acceleratore E: segnale intermittente
+P2135|Sensori della farfalla A e B non coerenti
+P2138|Sensori del pedale D ed E non coerenti
+P2146|Alimentazione iniettori gruppo A: circuito interrotto
+P2149|Alimentazione iniettori gruppo B: circuito interrotto
+P2177|Miscela troppo magra a regime, banco 1
+P2178|Miscela troppo ricca a regime, banco 1
+P2179|Miscela troppo magra a regime, banco 2
+P2180|Miscela troppo ricca a regime, banco 2
+P2181|Sistema di raffreddamento: prestazioni
+P2182|Sensore temperatura liquido 2: circuito
+P2183|Sensore temperatura liquido 2: valore fuori campo
+P2184|Sensore temperatura liquido 2: segnale basso
+P2185|Sensore temperatura liquido 2: segnale alto
+P2186|Sensore temperatura liquido 2: segnale intermittente
+P2187|Miscela troppo magra al minimo, banco 1
+P2188|Miscela troppo ricca al minimo, banco 1
+P2189|Miscela troppo magra al minimo, banco 2
+P2190|Miscela troppo ricca al minimo, banco 2
+P2195|Sonda lambda banco 1 sonda 1 bloccata su magro
+P2196|Sonda lambda banco 1 sonda 1 bloccata su ricco
+P2197|Sonda lambda banco 2 sonda 1 bloccata su magro
+P2198|Sonda lambda banco 2 sonda 1 bloccata su ricco
+P2200|Sensore NOx banco 1: circuito
+P2201|Sensore NOx banco 1: valore fuori campo
+P2202|Sensore NOx banco 1: segnale basso
+P2203|Sensore NOx banco 1: segnale alto
+P2204|Sensore NOx banco 1: segnale intermittente
+P2226|Sensore pressione atmosferica: circuito
+P2227|Sensore pressione atmosferica: valore fuori campo
+P2228|Sensore pressione atmosferica: segnale basso
+P2229|Sensore pressione atmosferica: segnale alto
+P2230|Sensore pressione atmosferica: segnale intermittente
+P2237|Sonda lambda banco 1 sonda 1, corrente di pompa: circuito interrotto
+P2243|Sonda lambda banco 1 sonda 1, riferimento: circuito interrotto
+P2251|Sonda lambda banco 1 sonda 1, massa: circuito interrotto
+P2261|Valvola di bypass del turbo: guasto meccanico
+P2262|Sovralimentazione non rilevata: guasto meccanico
+P2263|Sovralimentazione: prestazioni
+P2270|Sonda lambda banco 1 sonda 2 bloccata su magro
+P2271|Sonda lambda banco 1 sonda 2 bloccata su ricco
+P2272|Sonda lambda banco 2 sonda 2 bloccata su magro
+P2273|Sonda lambda banco 2 sonda 2 bloccata su ricco
+P2279|Perdita d'aria in aspirazione
+P2293|Regolatore pressione carburante 2: prestazioni
+P2294|Regolatore pressione carburante 2: circuito
+P2295|Regolatore pressione carburante 2: segnale basso
+P2296|Regolatore pressione carburante 2: segnale alto
+P2299|Freno e acceleratore premuti insieme
+P229E|Sensore NOx dopo il catalizzatore: circuito
+P229F|Sensore NOx dopo il catalizzatore: valore fuori campo
+P2300|Bobina A, primario: segnale basso
+P2301|Bobina A, primario: segnale alto
+P2303|Bobina B, primario: segnale basso
+P2304|Bobina B, primario: segnale alto
+P2306|Bobina C, primario: segnale basso
+P2307|Bobina C, primario: segnale alto
+P2309|Bobina D, primario: segnale basso
+P2310|Bobina D, primario: segnale alto
+P2312|Bobina E, primario: segnale basso
+P2313|Bobina E, primario: segnale alto
+P2315|Bobina F, primario: segnale basso
+P2316|Bobina F, primario: segnale alto
+P2413|Ricircolo gas (EGR): prestazioni
+P242F|Filtro antiparticolato: ceneri accumulate
+P244A|Filtro antiparticolato: pressione differenziale troppo bassa
+P244B|Filtro antiparticolato: pressione differenziale troppo alta
+P2452|Sensore pressione differenziale filtro antiparticolato: circuito
+P2453|Sensore pressione differenziale filtro antiparticolato: valore fuori campo
+P2454|Sensore pressione differenziale filtro antiparticolato: segnale basso
+P2455|Sensore pressione differenziale filtro antiparticolato: segnale alto
+P2456|Sensore pressione differenziale filtro antiparticolato: segnale intermittente
+P2457|Raffreddatore EGR: prestazioni
+P2458|Filtro antiparticolato: rigenerazione troppo lunga
+P2459|Filtro antiparticolato: rigenerazioni troppo frequenti
+P2463|Filtro antiparticolato: accumulo di fuliggine
+P2503|Tensione di carica bassa
+P2504|Tensione di carica alta
+P2540|Sensore bassa pressione carburante: valore fuori campo
+P2541|Sensore bassa pressione carburante: segnale basso
+P2542|Sensore bassa pressione carburante: segnale alto
+P2562|Sensore posizione geometria del turbo: circuito
+P2563|Sensore posizione geometria del turbo: valore fuori campo
+P2564|Sensore posizione geometria del turbo: segnale basso
+P2565|Sensore posizione geometria del turbo: segnale alto
+P2566|Sensore posizione geometria del turbo: segnale intermittente
+P2600|Pompa del liquido di raffreddamento: circuito
+P2601|Pompa del liquido di raffreddamento: prestazioni fuori campo
+P2602|Pompa del liquido di raffreddamento: segnale basso
+P2603|Pompa del liquido di raffreddamento: segnale alto
+P2610|Timer a motore spento: errore
+P2646|Alzata variabile delle valvole: bloccata spenta, banco 1
+P2647|Alzata variabile delle valvole: bloccata accesa, banco 1
+U0001|Bus CAN ad alta velocità
+U0002|Bus CAN ad alta velocità: prestazioni
+U0073|Bus di comunicazione A spento
+U0100|Nessuna comunicazione con la centralina motore
+U0101|Nessuna comunicazione con la centralina cambio
+U0102|Nessuna comunicazione con il ripartitore
+U0103|Nessuna comunicazione con il selettore del cambio
+U0104|Nessuna comunicazione con il cruise control
+U0105|Nessuna comunicazione con la centralina iniettori
+U0106|Nessuna comunicazione con il modulo candelette
+U0107|Nessuna comunicazione con la farfalla elettronica
+U0109|Nessuna comunicazione con la pompa carburante
+U0121|Nessuna comunicazione con la centralina ABS
+U0122|Nessuna comunicazione con il controllo di stabilità
+U0126|Nessuna comunicazione con il sensore angolo di sterzata
+U0128|Nessuna comunicazione con il freno di stazionamento
+U0129|Nessuna comunicazione con il controllo dei freni
+U0131|Nessuna comunicazione con il servosterzo
+U0132|Nessuna comunicazione con le sospensioni
+U0140|Nessuna comunicazione con l'elettronica centrale
+U0141|Nessuna comunicazione con l'elettronica di carrozzeria A
+U0146|Nessuna comunicazione con il gateway
+U0151|Nessuna comunicazione con l'airbag
+U0155|Nessuna comunicazione con il quadro strumenti
+U0159|Nessuna comunicazione con l'assistente al parcheggio
+U0164|Nessuna comunicazione con il climatizzatore
+U0167|Nessuna comunicazione con l'immobilizer
+U0184|Nessuna comunicazione con la radio
+U0198|Nessuna comunicazione con la telematica
+U0199|Nessuna comunicazione con la porta A
+U0200|Nessuna comunicazione con la porta B
+U0201|Nessuna comunicazione con la porta C
+U0202|Nessuna comunicazione con la porta D
+U0208|Nessuna comunicazione con il sedile A
+U0212|Nessuna comunicazione con l'elettronica del volante
+U0230|Nessuna comunicazione con il portellone
+U0235|Nessuna comunicazione con il radar anteriore
+U0293|Nessuna comunicazione con il sistema ibrido
+U0300|Software incompatibile tra le centraline
+U0301|Software incompatibile con la centralina motore
+U0302|Software incompatibile con la centralina cambio
+U0401|Dati non validi dalla centralina motore
+U0402|Dati non validi dalla centralina cambio
+U0415|Dati non validi dalla centralina ABS
+U0416|Dati non validi dal controllo di stabilità
+U0420|Dati non validi dal servosterzo
+U0422|Dati non validi dall'elettronica centrale
+U0423|Dati non validi dal quadro strumenti
+U0424|Dati non validi dal climatizzatore
+U0426|Dati non validi dall'immobilizer
+U0428|Dati non validi dal sensore angolo di sterzata
+U0452|Dati non validi dall'airbag
+VW:00281|Sensore velocità veicolo (G68)
+VW:00283|Sensore giri ruota anteriore sinistra (G47)
+VW:00285|Sensore giri ruota anteriore destra (G45)
+VW:00287|Sensore giri ruota posteriore destra (G44)
+VW:00290|Sensore giri ruota posteriore sinistra (G46)
+VW:00301|Pompa di ritorno ABS (V39)
+VW:00522|Sensore temperatura liquido (G62)
+VW:00526|Interruttore luci freno (F)
+VW:00532|Tensione di alimentazione
+VW:00668|Tensione di bordo, morsetto 30
+VW:00778|Sensore angolo di sterzata (G85)
+VW:00779|Sensore temperatura esterna (G17)
+VW:00785|Sensore temperatura abitacolo (G56)
+VW:00819|Sensore alta pressione clima (G65)
+VW:00907|Gestione del carico elettrico
+VW:00928|Serratura porta conducente (F220)
+VW:00929|Serratura porta passeggero (F221)
+VW:00930|Serratura porta posteriore sinistra (F222)
+VW:00931|Serratura porta posteriore destra (F223)
+VW:01042|Centralina non codificata
+VW:01044|Centralina codificata in modo errato
+VW:01217|Detonatore airbag laterale guidatore (N199)
+VW:01218|Detonatore airbag laterale passeggero (N200)
+VW:01276|Pompa idraulica ABS (V64)
+VW:01299|Interfaccia diagnosi del bus dati (J533)
+VW:01304|Radio
+VW:01312|Bus dati trazione
+VW:01314|Centralina motore
+VW:01315|Centralina cambio
+VW:01316|Centralina ABS
+VW:01317|Centralina nel quadro strumenti (J285)
+VW:01320|Centralina climatizzatore (J255)
+VW:01321|Centralina airbag (J234)
+VW:01325|Centralina pressione pneumatici (J502)
+VW:01329|Bus dati infotainment su un solo filo
+VW:01330|Centralina comfort (J393)
+VW:01331|Centralina porta conducente (J386)
+VW:01332|Centralina porta passeggero (J387)
+VW:01333|Centralina porta posteriore sinistra (J388)
+VW:01334|Centralina porta posteriore destra (J389)
+VW:01336|Bus dati comfort
+VW:01423|Sensore accelerazione laterale (G200)
+VW:01435|Sensore pressione freni (G201)
+VW:01486|Test di sistema attivato
+VW:65535|Centralina: guasto interno della memoria
+VW:U1013|Centralina non codificata
+VW:U1014|Centralina codificata in modo errato
+VW:U1111|Funzione limitata: messaggio mancante sul bus
+VW:U1113|Funzione limitata: valore di errore ricevuto dal bus
+VW:U1121|Messaggio mancante sul bus dati
+VW:U1123|Valore di errore ricevuto dal bus dati

@@ -9,6 +9,7 @@ const FONTE_APK = 'Apri il file scaricato. Se Android lo chiede, consenti l’in
 /** Le versioni per iPhone si aprono con Safari e si aggiungono alla schermata Home. */
 const CASA = 'Apri questa pagina con Safari dall’iPhone e tocca il pulsante per iPhone. Poi Condividi, Aggiungi alla schermata Home: da lì si apre come un’app.';
 const IPHONE_FINTO = 'La versione per iPhone è provata solo su un telefono simulato, non ancora su uno vero.';
+const IN_HOME = 'Per ritrovarla tocca Condividi, Aggiungi alla schermata Home. Se l’indirizzo del PC cambia, l’icona va rifatta.';
 
 export const app = [
   {
@@ -47,13 +48,15 @@ export const app = [
     slug: 'easytransfer', nome: 'EasyTransfer', col: ['#e9f2fb', '#0b2a5b', '#e23a3a'],
     frase: 'File da un dispositivo all’altro, senza Internet.',
     cosa: 'Manda file e cartelle tra PC e telefono sulla rete di casa. Passano direttamente da uno all’altro, cifrati, senza server e senza account. In prova c’è anche l’invio da lontano, che si accende solo se lo vuoi.',
-    sis: ['win', 'android'], pacchetti: ['easytransfer-win', 'easytransfer-apk'],
+    sis: ['win', 'android', 'ios'], pacchetti: ['easytransfer-win', 'easytransfer-apk'],
+    file: [{ sis: 'ios', nome: 'Si apre dal PC, con un codice', dalpc: true, req: 'Con Safari, sulla stessa rete Wi-Fi del PC. Non si installa niente' }],
     primo: {
       win: [FIRMA_WIN, 'Quando Windows chiede l’accesso alla rete, scegli le reti private.', 'Apri EasyTransfer anche sull’altro dispositivo e controlla che il codice sia uguale.', 'I file arrivano in Download, cartella EasyTransfer.'],
       android: [FONTE_APK, 'Per cominciare, telefono e PC devono stare sulla stessa rete Wi-Fi.', 'La prima volta confronta il codice a sei cifre sui due schermi, poi scegli: è un mio dispositivo, oppure è un amico.'],
+      ios: ['Sul PC apri EasyTransfer e scegli «Collega un iPhone…».', 'Inquadra il codice con la fotocamera: si apre la pagina per mandare e ricevere foto e file.', IN_HOME],
     },
-    novita: { v: '1.2', voci: ['Invio da lontano, in prova: sul PC accendi «Raggiungibile da internet» e i dispositivi che hai già aggiunto lo ritrovano anche da fuori casa.', 'Per un amico lontano crei un invito da mandargli: vale una volta sola, per 24 ore.', 'Se un FRITZ!Box rifiuta di aprire la porta, l’app spiega dove dare il permesso.'] },
-    limiti: ['Di norma i due dispositivi stanno sulla stessa rete: va bene anche l’hotspot di un telefono.', 'Da lontano serve un PC acceso con l’app aperta, dietro un router con UPnP e un indirizzo IP pubblico. Due telefoni in rete mobile non si collegano tra loro.', 'Con un FRITZ!Box va dato un permesso al PC: Internet, Abilitazioni, Abilitazioni porte.', 'L’invio da lontano è sperimentale: ha funzionato in simulazione, ma non è ancora riuscito attraverso un router vero.', 'Sulla rete di casa è provata tra PC e telefono con file da 315 MB nei due sensi. La parte degli amici è provata solo su emulatore; Windows 10 e altre marche di telefono sono da provare.'],
+    novita: { v: '1.3.1', voci: ['Anche con un iPhone: sul PC scegli «Collega un iPhone…», inquadri il codice e scambi foto e file nei due sensi.', 'Cambia solo il programma per Windows. Su Android resta la 1.2.0, che va bene così.'] },
+    limiti: ['L’iPhone scambia file solo con il PC, in casa. Con Safari quelli oltre 300 MB passano senza cifratura, e la pagina avvisa prima. Provato con il motore di Safari su un computer, non ancora su un iPhone vero.', 'Di norma i due dispositivi stanno sulla stessa rete: va bene anche l’hotspot di un telefono.', 'Da lontano serve un PC acceso con l’app aperta, dietro un router con UPnP e un indirizzo IP pubblico. Due telefoni in rete mobile non si collegano tra loro.', 'Con un FRITZ!Box va dato un permesso al PC: Internet, Abilitazioni, Abilitazioni porte.', 'L’invio da lontano è sperimentale: ha funzionato in simulazione, ma non è ancora riuscito attraverso un router vero.', 'Sulla rete di casa è provata tra PC e telefono con file da 315 MB nei due sensi. La parte degli amici è provata solo su emulatore; Windows 10 e altre marche di telefono sono da provare.'],
   },
   {
     slug: 'easyconnect', nome: 'EasyConnect', col: ['#ff8a4c', '#2a1206', '#ffffff'],
@@ -83,25 +86,30 @@ export const app = [
   {
     slug: 'iride', nome: 'Iride', col: ['#10142a', '#eef3ff', '#30d1bc'],
     frase: 'Il telefono diventa la webcam del PC.',
-    cosa: 'Usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser, in Wi-Fi o con il cavo. Funziona anche con una camera USB collegata al telefono, come una sonda o un endoscopio. Si accende solo quando un programma la usa.',
-    sis: ['win', 'android'], pacchetti: ['iride-win', 'iride-apk'],
+    cosa: 'Usa la fotocamera del telefono come webcam in Teams, Zoom o nel browser, in Wi-Fi o con il cavo. Funziona anche con una camera USB collegata al telefono, come una sonda o un endoscopio, e ne salva foto e video. Si accende solo quando un programma la usa.',
+    sis: ['win', 'android', 'ios'], pacchetti: ['iride-win', 'iride-apk'],
+    file: [{ sis: 'ios', nome: 'Si apre dal PC, con un codice', dalpc: true, req: 'Con Safari, da iOS 16.4, sulla stessa rete Wi-Fi del PC. Non si installa niente' }],
     primo: {
       win: [FIRMA_WIN, 'Il programma non si installa: si apre e basta. Premi Attiva e conferma, serve una volta sola per aggiungere la webcam a Windows.', 'Scegli il telefono nell’elenco: devono stare sulla stessa rete Wi-Fi. Se non compare, scrivi l’indirizzo che vedi nell’app.', 'Nel programma che usi scegli la webcam chiamata Iride. Se chiudi la finestra resta vicino all’orologio.'],
       android: [FONTE_APK, 'Apri Iride e consenti la fotocamera.', 'Quando il PC si collega tocca Consenti: te lo chiede una volta per ogni computer.', 'Per una camera USB serve un adattatore OTG. Collegala, e Iride passa da sola alla voce USB.'],
+      ios: ['Sul PC, alla voce iPhone, premi Codice. Se Windows chiede di Iride nel firewall, accetta.', 'Inquadra il codice con la fotocamera. Contiene una chiave: non mostrarlo ad altri.', 'Safari avvisa che il certificato non è riconosciuto, perché lo crea il tuo PC: tocca Mostra dettagli, poi Visita questo sito web.', 'Tocca Attiva la fotocamera e lascia la pagina aperta.'],
     },
-    novita: { v: '1.1', voci: ['SecCam adesso si chiama Iride e ha un logo nuovo.', 'Vede anche le camere USB collegate al telefono, come sonde ed endoscopi: in orizzontale, con zoom fino a 8×, rotazione, risoluzioni e regolazioni.', 'La finestra sul PC si ridimensiona, con i comandi accanto al video. Con F11 o un doppio clic va a schermo intero.', 'Hai SecCam sul telefono? Installa Iride sopra: permessi e computer autorizzati restano.', 'Hai SecCam sul PC? Chiudila dall’icona vicino all’orologio, apri Iride ed elimina il file vecchio. Poi scegli di nuovo la webcam nei tuoi programmi.'] },
-    limiti: ['La webcam richiede Windows 11, il telefono Android 9 o successivo e un processore a 64 bit.', 'Passa solo il video, senza audio e non cifrato: evita le reti Wi-Fi pubbliche.', 'Un solo PC per volta. Una camera USB occupa la porta del telefono, quindi il PC si collega in Wi-Fi.', 'Le camere USB devono essere di tipo UVC, con video MJPEG o YUY2. Risoluzioni e regolazioni dipendono dalla camera.', 'Con il cavo tra telefono e PC serve il tethering USB, oppure il debug USB con adb installato sul PC.', 'Alcuni produttori, come Realme, non lasciano usare il grandangolo alle altre app.', 'Provata in Wi-Fi fino a 1080p e con una sonda USB vera, su un solo telefono e un solo PC. Da provare: il cavo tra telefono e PC, altre camere USB e i singoli programmi, come Teams, Zoom, OBS e i browser.'],
+    novita: { v: '1.3', voci: ['Dalle camere USB si scattano foto e si registra: sul telefono finiscono nella galleria, sul PC in Immagini e Video, sempre nella cartella Iride.', 'Anche l’iPhone fa da webcam: inquadri un codice sul PC e si apre Safari.', 'La finestra del PC si legge bene anche quando è molto stretta.', 'Per aggiornare: sul telefono installa sopra; sul PC esci dall’icona vicino all’orologio e sostituisci il file. Permessi, computer autorizzati e webcam restano.', 'Hai ancora SecCam sul PC? Chiudila, apri Iride, elimina il file vecchio e scegli di nuovo la webcam nei tuoi programmi.'] },
+    limiti: ['La webcam richiede Windows 11, il telefono Android 9 o successivo e un processore a 64 bit.', 'Solo video, senza audio, anche nelle registrazioni. Da Android non è cifrato: evita le reti Wi-Fi pubbliche.', 'Su iPhone, a schermo spento o cambiando app la fotocamera si ferma e riparte quando torni. Le camere USB lì non si possono usare.', 'Un solo PC per volta. Una camera USB occupa la porta del telefono, quindi il PC si collega in Wi-Fi.', 'Le camere USB devono essere di tipo UVC, con video MJPEG o YUY2. Risoluzioni e regolazioni dipendono dalla camera.', 'Con il cavo tra telefono e PC serve il tethering USB, oppure il debug USB con adb installato sul PC.', 'Alcuni produttori, come Realme, non lasciano usare il grandangolo alle altre app.', 'Provata in Wi-Fi fino a 1080p e con una sonda USB vera, su un solo telefono Android e un solo PC. Da provare: un iPhone vero, foto e registrazioni con una camera USB vera, il cavo tra telefono e PC e i singoli programmi, come Teams, Zoom, OBS e i browser.'],
   },
   {
     slug: 'specchio', nome: 'Specchio', col: ['#0b0c0e', '#eef1f4', '#9fb4c8'],
     frase: 'Lo schermo del PC su qualsiasi altro schermo.',
     cosa: 'Trasmette lo schermo di Windows nella rete di casa. Chi guarda apre un indirizzo nel browser: televisore, telefono, tablet, console o un altro computer.',
-    sis: ['win', 'web'], pacchetti: ['specchio-win'],
+    sis: ['win', 'web', 'ios'], pacchetti: ['specchio-win'],
+    file: [{ sis: 'ios', nome: 'Si apre dal PC, con il QR', dalpc: true, req: 'Con Safari, sulla stessa rete Wi-Fi del PC. Non si installa niente' }],
     primo: {
       win: [FIRMA_WIN, 'Premi Trasmetti e consenti l’accesso alla rete.', 'Chi guarda inquadra il QR oppure scrive indirizzo e codice di quattro cifre.'],
+      ios: ['Sul PC premi Trasmetti: compare il QR.', 'Inquadralo con la fotocamera e tocca Guarda.', 'Per vederlo a schermo intero tocca Condividi, Aggiungi alla schermata Home. Se l’indirizzo del PC cambia, l’icona va rifatta.'],
     },
+    novita: { v: '0.1.2', voci: ['Chi guarda dal telefono può mettere la pagina nella schermata Home e vedere il PC a schermo intero, anche su iPhone.'] },
     terzi: ['Contiene i crate cssparser, selectors, dtoa-short e option-ext, con licenza MPL-2.0, non modificati: il loro codice è su crates.io.'],
-    limiti: ['Trasmette solo da Windows; riceve da ogni dispositivo con un browser recente.', 'È solo visione: mouse e tastiera non tornano indietro.', 'I contenuti protetti, come Netflix, appaiono neri.', 'Usalo in reti di cui ti fidi: la pagina passa in HTTP semplice.', 'Provato finora con due copie sullo stesso PC: con telefoni e TV è da provare. Se lo usi, raccontaci com’è andata.'],
+    limiti: ['Trasmette solo da Windows; riceve da ogni dispositivo con un browser recente.', 'È solo visione: mouse e tastiera non tornano indietro. Lo schermo di un iPhone non si può trasmettere.', 'I contenuti protetti, come Netflix, appaiono neri.', 'Usalo in reti di cui ti fidi: la pagina passa in HTTP semplice.', 'Provato finora con due copie sullo stesso PC: con telefoni e TV è da provare. Se lo usi, raccontaci com’è andata.'],
   },
   {
     slug: 'mscleaner', nome: 'MsCleaner', col: ['#ffe85e', '#17191f', '#ffe85e'],
@@ -162,13 +170,15 @@ export const app = [
     slug: 'obdmaster', nome: 'OBD Master', col: ['#ffb000', '#17110a', '#d4180f'],
     frase: 'La spia è accesa. Ora scopri perché.',
     cosa: 'Diagnosi dell’auto dal telefono, con un adattatore OBD generico: legge gli errori delle centraline, li spiega e mostra i dati del motore dal vivo. Pesa meno di una foto.',
-    sis: ['android'], pacchetti: ['obdmaster-apk'],
+    sis: ['android', 'ios'], pacchetti: ['obdmaster-apk'],
+    file: [{ sis: 'ios', nome: 'Apri su iPhone', url: './app/', req: 'Con Safari. Spiega i codici di errore e fa provare tre auto simulate: non si collega alla tua', pagina: true }],
     primo: {
       android: [FONTE_APK, 'Inserisci l’adattatore nella presa OBD e accendi il quadro, a motore spento.', 'Tocca Collega adattatore e consenti il Bluetooth. Senza auto puoi provare quella dimostrativa.', 'Tocca Scansiona tutte le centraline: legge soltanto, non modifica nulla. In Cosa puoi fare vedi che cosa permettono la tua auto e il tuo adattatore.'],
+      ios: [CASA, 'Scrivi un codice di errore, per esempio P0301, oppure incolla un rapporto: l’app spiega che cosa vuol dire. Funziona anche senza rete.', 'Le auto che vedi sono simulate. Per leggere la tua serve la versione Android.'],
     },
     attenzione: ['Mai provata su un’auto vera.', 'E nemmeno con un adattatore vero: finora solo auto simulate. Se la provi tu per primo, fai solo la scansione: quadro acceso, motore spento, auto ferma. Lascia spente le modifiche, perché una scrittura sbagliata può mettere fuori servizio una centralina. Poi raccontaci com’è andata.'],
     novita: { v: '1.0.2', voci: ['Venti centraline delicate, come motore, cambio e fari, spiegano il rischio preciso prima di farti scrivere.', 'Per confermare trascini un cursore fino in fondo: un tocco per sbaglio non fa nulla.', 'La stessa conferma vale per le prove degli attuatori e per cancellare gli errori di airbag, freni e sterzo.'] },
-    limiti: ['Gli errori del motore si leggono su quasi tutte le auto. Quelli di ogni centralina sul gruppo Volkswagen dal 2004 in poi, e sulle altre marche che usano lo standard UDS.', 'Cancellare gli errori è sempre possibile, anche con le modifiche spente: su airbag, freni e sterzo chiede di scorrere per confermare. Non si annulla, e azzera le prove sulle emissioni: non farlo poco prima di una revisione.', 'Le modifiche partono spente e valgono solo per Volkswagen, Audi, Seat e Škoda dal 2010 circa. Dal 2020 circa la protezione SFD ne blocca molte.', 'Airbag, freni, sterzo, cruise adattivo, immobilizer, avviamento e alta tensione non si possono modificare. Motore, cambio, trazione, fari, telecamera anteriore, chiamata di emergenza, tachigrafo e altre centraline delicate sì: l’app spiega il rischio e chiede di scorrere per confermare. Lasciale stare, se non sai esattamente cosa fai.', 'Durante una modifica: batteria carica, adattatore fermo, app aperta. Se compare «Esito incerto», spegni e riaccendi il quadro e ricontrolla il valore.', 'Codifiche e adattamenti si annullano da Cronologia, ma i valori di prima stanno solo sul telefono: disinstallando l’app si perdono. Le prove degli attuatori non si annullano.', 'Ogni modifica lascia una data nella centralina, anche se poi la annulli: può contare per la garanzia.', 'Cronologia e registro contengono il numero di telaio: attenzione a chi li mandi.', 'Eseguita finora solo su Android 14 e 16. Non è collegata a Volkswagen, OBDeleven o Elm Electronics.'],
+    limiti: ['Da iPhone non legge l’auto: Safari non può parlare con gli adattatori. Provata solo su un telefono simulato.', 'Gli errori del motore si leggono su quasi tutte le auto. Quelli di ogni centralina sul gruppo Volkswagen dal 2004 in poi, e sulle altre marche che usano lo standard UDS.', 'Cancellare gli errori è sempre possibile, anche con le modifiche spente: su airbag, freni e sterzo chiede di scorrere per confermare. Non si annulla, e azzera le prove sulle emissioni: non farlo poco prima di una revisione.', 'Le modifiche partono spente e valgono solo per Volkswagen, Audi, Seat e Škoda dal 2010 circa. Dal 2020 circa la protezione SFD ne blocca molte.', 'Airbag, freni, sterzo, cruise adattivo, immobilizer, avviamento e alta tensione non si possono modificare. Motore, cambio, trazione, fari, telecamera anteriore, chiamata di emergenza, tachigrafo e altre centraline delicate sì: l’app spiega il rischio e chiede di scorrere per confermare. Lasciale stare, se non sai esattamente cosa fai.', 'Durante una modifica: batteria carica, adattatore fermo, app aperta. Se compare «Esito incerto», spegni e riaccendi il quadro e ricontrolla il valore.', 'Codifiche e adattamenti si annullano da Cronologia, ma i valori di prima stanno solo sul telefono: disinstallando l’app si perdono. Le prove degli attuatori non si annullano.', 'Ogni modifica lascia una data nella centralina, anche se poi la annulli: può contare per la garanzia.', 'Cronologia e registro contengono il numero di telaio: attenzione a chi li mandi.', 'Eseguita finora solo su Android 14 e 16. Non è collegata a Volkswagen, OBDeleven o Elm Electronics.'],
   },
   {
     slug: 'rectask', nome: 'RecTask', col: ['#15171c', '#eceef2', '#e5484d'],
@@ -201,34 +211,41 @@ export const app = [
   {
     slug: 'voicerust', nome: 'VoiceRust', col: ['#ff6a3d', '#1a0a06', '#2ee6c5'],
     frase: 'Trentanove voci e una soundboard in un solo file.',
-    cosa: 'Cambia la voce in tempo reale e suona gli effetti con le scorciatoie, anche con un gioco in primo piano. Nessun account e nessuna telemetria.',
-    sis: ['win'], pacchetti: ['voicerust-win'],
+    cosa: 'Cambia la voce in tempo reale e suona gli effetti con le scorciatoie, anche con un gioco in primo piano. Nessun account e nessuna telemetria. Su iPhone cambia la voce alle registrazioni.',
+    sis: ['win', 'ios'], pacchetti: ['voicerust-win'],
+    file: [{ sis: 'ios', nome: 'Apri su iPhone', url: './app/', req: 'Con Safari. Registri, scegli una delle 39 voci e condividi', pagina: true }],
     primo: {
       win: [FIRMA_WIN, 'Per farti sentire su Discord o in gioco serve un microfono virtuale: VoiceRust lo installa per te da Impostazioni, scaricando VB-CABLE dal sito ufficiale.', 'Nel programma che usi scegli il microfono chiamato VoiceRust.', 'Se chiudi la finestra continua a funzionare vicino all’orologio: per spegnerlo, tasto destro sull’icona, poi Esci.'],
+      ios: [CASA, 'Tocca il cerchio e registra, al massimo due minuti, oppure scegli un file audio.', 'Tocca una voce: la senti subito, poi la condividi o salvi il file.'],
     },
     terzi: ['Contiene i crate symphonia e option-ext, con licenza MPL-2.0, non modificati: il loro codice è su crates.io.'],
-    limiti: ['Le voci che cambiano il tono aggiungono circa 30 millesimi di secondo di ritardo.', 'Niente clonazione di voci: solo effetti sul segnale.', 'L’icona vicino all’orologio, i suoni di conferma e l’editor dei suoni sono appena arrivati: se qualcosa non va, segnalacelo.'],
+    limiti: ['Su iPhone niente tempo reale: il sistema non lascia cambiare la voce nelle chiamate o dentro altre app. Provata solo su un telefono simulato, non ancora su uno vero.', 'Le voci che cambiano il tono aggiungono circa 30 millesimi di secondo di ritardo.', 'Niente clonazione di voci: solo effetti sul segnale.', 'L’icona vicino all’orologio, i suoni di conferma e l’editor dei suoni sono appena arrivati: se qualcosa non va, segnalacelo.'],
   },
   {
     slug: 'seccamera', nome: 'SecCamera', col: ['#0c110e', '#d7e6d2', '#ff4b3e'],
     frase: 'Il registratore delle tue telecamere, in casa tua.',
     cosa: 'Registra in continuo le telecamere di casa su un mini PC e le mostra nel browser. Tiene gli ultimi giorni e sovrascrive i più vecchi.',
-    sis: ['win', 'web'], pacchetti: ['seccamera-win'],
+    sis: ['win', 'web', 'ios'], pacchetti: ['seccamera-win'],
+    file: [{ sis: 'ios', nome: 'Si apre dal PC, con la password', dalpc: true, req: 'Con Safari. Il video dal vivo vuole iOS 17.1: con uno più vecchio vedi un’immagine ogni due secondi' }],
     primo: {
       win: [FIRMA_WIN, 'Doppio clic e si apre una pagina nel browser. Premi Scopri camere, oppure Aggiungi e incolla l’indirizzo RTSP.', 'Lascia aperta la finestra nera: se la chiudi, smette di registrare.', 'Serve ffmpeg: se manca, la pagina spiega come installarlo e non scarica niente da sola.', 'Di serie la vedi solo da quel PC. Per aprirla dal telefono imposta una password.'],
+      ios: ['Sul PC apri Impostazioni, attiva «Consenti l’accesso dalla rete di casa» e scegli una password.', 'Con Safari apri l’indirizzo del PC seguito da :8099, per esempio http://192.168.1.20:8099, ed entra con la password.', 'Tocca Condividi, Aggiungi alla schermata Home: da lì si apre come un’app.'],
     },
-    limiti: ['Funziona con telecamere RTSP e ONVIF, cioè quasi tutte quelle da rete.', 'Registra solo il video, senza audio.', 'Provata con un flusso RTSP di prova, non ancora con una telecamera vera.'],
+    novita: { v: '1.1.1', voci: ['Le registrazioni restano leggibili anche se il PC si spegne di colpo: prima si perdeva il pezzo in corso, fino a dieci minuti.', 'Dal telefono si entra con la password scritta nella pagina, che ora si può mettere nella schermata Home, anche su iPhone.'] },
+    limiti: ['Funziona con telecamere RTSP e ONVIF, cioè quasi tutte quelle da rete.', 'Registra solo il video, senza audio.', 'Il collegamento dal telefono non è cifrato: usalo solo in casa, o con una VPN.', 'Provata con un flusso RTSP di prova, non ancora con una telecamera vera né su un iPhone vero.'],
   },
   {
     slug: 'foglio', nome: 'Foglio', col: ['#0a62f0', '#ffffff', '#b9d6ff'],
     frase: 'Inquadri un foglio, esce un PDF firmato.',
-    cosa: 'Scanner per Android: trova i bordi del foglio, lo raddrizza, toglie ombre e dita, legge il testo, lo firma e crea il PDF.',
-    sis: ['android'], pacchetti: ['foglio-apk'],
+    cosa: 'Scanner per Android e iPhone: trova i bordi del foglio, lo raddrizza, toglie ombre e dita, lo firma e crea il PDF. Su Android legge anche il testo.',
+    sis: ['android', 'ios'], pacchetti: ['foglio-apk'],
+    file: [{ sis: 'ios', nome: 'Apri su iPhone', url: './app/', req: 'Con Safari, da iOS 16.4. Poi si aggiunge alla schermata Home', pagina: true }],
     primo: {
       android: [FONTE_APK, 'Inquadra il documento: quando i bordi sono sicuri scatta da solo.', 'Il riconoscimento del testo scarica il suo modello da Google Play Services la prima volta.'],
+      ios: [CASA, 'Fallo prima di scansionare: fuori dalla Home, Safari cancella i documenti se non apri la pagina per una settimana.', 'Inquadra il documento: quando i bordi sono sicuri scatta da solo. Per tenere il PDF tocca Condividi, poi Salva su File.'],
     },
-    novita: { v: '1.1', voci: ['Il foglio si riconosce anche dal colore, non solo dai bordi: su un tavolo chiaro il ritaglio viene molto meglio.', 'Vale mentre inquadri, allo scatto, sulle foto importate e con il pulsante Rileva.'] },
-    limiti: ['Il testo ricercabile e lo scanner preciso usano Google Play Services.', 'Con ombre forti, o con un foglio quasi del colore del tavolo, un lato può venire storto: si sistema a mano trascinando gli angoli.', 'Il nuovo riconoscimento è provato su foto salvate, non ancora con la fotocamera dal vivo.'],
+    novita: { v: '1.2', voci: ['Le dita che tengono il foglio, e la loro ombra, spariscono senza lasciare sbavature, con ogni carnagione.', 'Su 48 casi di prova ne escono puliti 47: con la 1.1 erano 11.', 'C’è anche per iPhone, da Safari.'] },
+    limiti: [IPHONE_FINTO, 'Su iPhone mancano il riconoscimento del testo, l’importazione dei PDF e il blocco con Face ID.', 'Quello che un dito copre non si può ricostruire: può mancare qualche lettera proprio lì accanto.', 'Su Android il testo ricercabile e lo scanner preciso usano Google Play Services.', 'Con ombre forti, o con un foglio quasi del colore del tavolo, un lato può venire storto: si sistema a mano trascinando gli angoli.', 'Il ritaglio e la rimozione delle dita sono provati su foto salvate, non ancora con la fotocamera dal vivo.'],
   },
   {
     slug: 'lume', nome: 'Lume', col: ['#0d1d21', '#fff1d6', '#ffb45c'],
@@ -267,12 +284,14 @@ export const app = [
   {
     slug: 'livella', nome: 'Livella', col: ['#17181a', '#f4f6ee', '#c8f04a'],
     frase: 'Venti strumenti di misura in un’app minuscola.',
-    cosa: 'Livella, righello, bussola, fonometro, accordatore, metronomo, torcia e altri strumenti in un’unica app Android scritta senza librerie.',
-    sis: ['android'], pacchetti: ['livella-apk'],
+    cosa: 'Livella, righello, bussola, fonometro, accordatore, metronomo, torcia e altri strumenti in un’unica app, scritta senza librerie.',
+    sis: ['android', 'ios'], pacchetti: ['livella-apk'],
+    file: [{ sis: 'ios', nome: 'Apri su iPhone', url: './app/', req: 'Con Safari. Sedici strumenti, anche senza rete', pagina: true }],
     primo: {
       android: [FONTE_APK, 'Tieni premuta l’icona per aprire subito Livella, Bussola, Torcia o Righello.'],
+      ios: [CASA, 'Quando uno strumento chiede movimento, microfono o posizione, consenti: servono solo a lui.'],
     },
-    limiti: ['Barometro, luxmetro e metal detector dipendono dai sensori del tuo telefono.', 'Sono strumenti comodi, non certificati: per misure legali o di sicurezza usa quelli veri.'],
+    limiti: [IPHONE_FINTO, 'Su iPhone mancano barometro, luxmetro, metal detector e contapassi. Al posto della torcia c’è lo schermo bianco, e il timer suona solo con l’app aperta.', 'Su Android barometro, luxmetro e metal detector dipendono dai sensori del tuo telefono.', 'Sono strumenti comodi, non certificati: per misure legali o di sicurezza usa quelli veri.'],
   },
   {
     slug: 'penombra', nome: 'Penombra', col: ['#0b1022', '#e3dcc8', '#c59b4f'],
