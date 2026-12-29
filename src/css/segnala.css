@@ -16,7 +16,7 @@
 .campi { padding: 34px clamp(20px, 3.4vw, 40px) 30px; display: grid; gap: 18px; }
 .campi h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 900; padding-right: 44px; }
 .campi label > span, .campi legend { display: block; font-weight: 700; margin-bottom: 7px; padding: 0; }
-.campi .due { display: grid; grid-template-columns: 1fr 130px; gap: 14px; }
+.campi .sg-due { display: grid; grid-template-columns: 1fr 130px; gap: 14px; }
 .campi input:not([type=radio]), .campi select, .campi textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid var(--riga); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s; }
 .campi textarea { min-height: 108px; resize: vertical; display: block; }
 .campi textarea.corta { min-height: 70px; }
@@ -29,8 +29,13 @@
 .campi .tipi span { display: flex; align-items: center; min-height: 42px; padding: 0 15px; margin: 0; border-radius: 99px; background: var(--velo); font-weight: 650; font-size: 15.5px; transition: background-color .18s, color .18s; }
 .tipi input:checked + span { background: var(--ink); color: var(--fondo); }
 .tipi input:focus-visible + span { outline: 2.5px solid var(--acc); outline-offset: 2px; }
-.campi .dopo { font-size: 14.5px; color: var(--tenue); max-width: 62ch; }
+.campi .sg-dopo { font-size: 14.5px; color: var(--tenue); max-width: 62ch; }
 .campi .azioni { display: flex; flex-wrap: wrap; gap: 10px; }
 .campi .avviso { min-height: 1.5em; font-weight: 650; color: #0c5f43; }
 .campi .avviso:empty { display: none; }
+/* La richiesta per iPhone usa lo stesso modulo, più corto */
+.campi .d-mela, .per-mela :is(.l-ver, .l-passi, .d-solita) { display: none; }
+.per-mela .d-mela { display: block; }
+.sg-diretta fieldset { display: none; }
+.per-mela .sg-due { grid-template-columns: 1fr; }
 @media (max-width: 780px) { .modulo { grid-template-columns: 1fr; } .teca { padding: 14px 14px 20px; grid-template-columns: 116px 1fr; align-items: center; } .teca canvas { height: 128px; } .cartellino { margin: 0 8px 0 0; padding: 10px 12px; font-size: 13px; } .cartellino .c-dove { display: none; } .segnala .chiudi { background: #fbf8ec; } }

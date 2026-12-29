@@ -128,7 +128,7 @@ export function monta(r, { alCambio, scorri } = {}) {
       $('p', carta).textContent = `${n} app`;
     }
     nulla.hidden = !!n; if (!n) $('.cr-nulla b', r).textContent = s.q ? `Niente per «${s.q.trim()}»` : 'Niente con questi filtri';
-    conta.textContent = `${n} app`; r.classList.toggle('scrive', !!s.q);
+    conta.textContent = `${n} app${s.sis === 'ios' && n ? '. Le altre si possono chiedere dalla loro pagina' : ''}`; r.classList.toggle('scrive', !!s.q);
     tessere.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === s.tema))); quadri.classList.toggle('scelto', !!s.tema);
     sis.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === s.sis)));
     gett.hidden = !scelto; if (scelto) { $('span', gett).textContent = scelto.nome; gett.style.setProperty('--t', scelto.t); gett.style.setProperty('--ti', scelto.ti); }

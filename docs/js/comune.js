@@ -1,5 +1,5 @@
 // Parti presenti in ogni pagina: elenco delle app, primo avvio dopo lo scaricamento, passaggio alla pagina successiva.
-import { $, $$, tela, ciclo, fermo, dito, appena, poi } from './nucleo.js';
+import { $, $$, tela, ciclo, fermo, dito, mela, appena, poi } from './nucleo.js';
 import { Coleottero } from './coleottero.js';
 
 // il catalogo e il fondo della pagina si impaginano uno alla volta, quando il browser è libero
@@ -24,9 +24,10 @@ if (quieto) {
 }
 
 // sistema del visitatore: apre subito le istruzioni giuste
-const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /iPhone|iPad/.test(ua) ? 'ios' : '';
+const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : mela ? 'ios' : '';
 const mostra = s => { if (!$(`[data-primo="${s}"]`)) return null; $$('[data-primo]').forEach(p => { p.hidden = p.dataset.primo !== s; }); $$('[data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === s))); return $(`[data-primo="${s}"]`); };
 if (mio) mostra(mio) || (mio === 'ios' && mostra('web'));
+if (mela) { const p = $('.file .ip-posto'); p?.parentElement.prepend(p); }   // su iPhone gli altri file non servono: prima il posto per chiederla
 $$('[data-per]').forEach(b => b.addEventListener('click', () => mostra(b.dataset.per)));
 $$('a[data-file]').forEach(a => a.addEventListener('click', () => {
   a.classList.add('presa'); setTimeout(() => a.classList.remove('presa'), 2600);

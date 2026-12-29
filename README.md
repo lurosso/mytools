@@ -2,7 +2,7 @@
 
 Ventotto app fatte in casa per Android, Windows, TV e browser, ognuna con la sua pagina.
 
-**[lurosso.github.io/mytools](https://lurosso.github.io/mytools/)** · [Segnala un problema](https://lurosso.github.io/mytools/segnala/) · [Tutti i download](https://github.com/lurosso/mytools/releases)
+**[lurosso.github.io/mytools](https://lurosso.github.io/mytools/)** · [Segnala un problema](https://lurosso.github.io/mytools/segnala/) · [Richieste per iPhone](https://github.com/lurosso/mytools/issues?q=is%3Aissue+label%3Aiphone) · [Tutti i download](https://github.com/lurosso/mytools/releases)
 
 Il sito è statico e senza librerie: HTML, CSS e JavaScript, con WebGL scritto a mano. Non usa cookie né statistiche. Anche i caratteri dei titoli sono generati da un programma: un solo alfabeto parametrico, una voce variabile per ogni app.
 
@@ -65,6 +65,12 @@ Tutto passa da un ciclo solo, in `src/js/nucleo.js`, e ogni pagina segue le stes
 Il sito non segue `prefers-reduced-motion`: in Windows gli effetti di animazione si spengono spesso solo per avere un PC più scattante, e le pagine ferme sembravano rotte. Quindi niente regole legate a quella preferenza. Chi vuole davvero fermare tutto usa il pulsante nel piede: la scelta resta nel browser, `html` prende la classe `quieto` e in `nucleo.js` la costante `fermo` diventa vera, quindi ogni scena deve restare leggibile anche così.
 
 Con quell’impostazione il browser scorre a scatti, cento punti per tacca di rotella: le scene legate allo scorrimento usano `corsa()`, che diluisce il salto, e mai la posizione della pagina presa a mano.
+
+### Le versioni per iPhone si fanno su richiesta
+
+Ogni pagina ha un posto per iPhone nella lista dei file: vuoto se la versione non c'è, un collegamento sotto il file se c'è e va aggiornata. Apre lo stesso modulo delle segnalazioni (`src/js/segnala.js`), che su GitHub compila `.github/ISSUE_TEMPLATE/iphone.yml`: le richieste hanno tutte l'etichetta `iphone`. Quando un'app ha la sua versione per iPhone basta aggiungere `ios` a `sis` in `app.mjs`, e il posto vuoto sparisce.
+
+Le classi del modulo cominciano con `sg-` e quelle del posto con `ip-`: le pagine hanno nomi loro, e due nomi uguali si pestano i piedi.
 
 ## Licenze
 

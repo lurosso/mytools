@@ -15,6 +15,8 @@ export const dolce = t => t * t * (3 - 2 * t);
 export const frena = t => 1 - Math.pow(1 - t, 4);
 export const fermo = document.documentElement.classList.contains('quieto');
 export const dito = matchMedia('(hover: none)').matches;
+/** iPhone o iPad. L'iPad si presenta come un Mac: lo tradiscono le dita. */
+export const mela = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 export const caso = seme => () => (seme = (seme * 16807) % 2147483647) / 2147483647;
 export const EASE = 'cubic-bezier(.23,1,.32,1)';
 

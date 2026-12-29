@@ -38,31 +38,40 @@ const elenco = base => `<dialog class="elenco" id="elenco" aria-label="Cerca un�
 
 // la versione da proporre nelle segnalazioni: solo di file che si scaricano, e a parte quella Android quando è diversa
 const versione = (a, s) => a.file.find(f => f.v && f.url && (!s || f.sis === s))?.v || '';
-const versioni = a => { const v = versione(a), va = versione(a, 'android'); return ` data-v="${v}"${va && va !== v ? ` data-va="${va}"` : ''}`; };
+const luce = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const stacco = (a, b) => { const [x, y] = [luce(a), luce(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+// data-ios: c'è già per iPhone, quindi si chiede un aggiornamento. data-c e data-f: i colori del telefono nella teca
+const versioni = a => { const v = versione(a), va = versione(a, 'android'); return ` data-v="${v}"${va && va !== v ? ` data-va="${va}"` : ''}${a.sis.includes('ios') ? ' data-ios' : ''} data-c="${a.col[2]}" data-f="${stacco(a.col[0], a.col[2]) > stacco(a.col[1], a.col[2]) ? a.col[0] : a.col[1]}"`; };
+/** Il collegamento che apre il modulo già pronto per chiedere un'app su iPhone. Senza JavaScript porta alla pagina del modulo. */
+const chiedi = a => `href="../segnala/?app=${a.slug}&amp;tipo=iphone" data-segnala="${a.slug}" data-iphone`;
+const sagoma = '<svg class="ico ip-sagoma" viewBox="0 0 52 52" aria-hidden="true"><rect x="14" y="3.500" width="24" height="45" rx="6.500"/><path d="M23 9.500h6M22 43.500h8"/></svg>';
 const modulo = (h = 'h2') => `<div class="modulo">
   <div class="teca" aria-hidden="true"><canvas></canvas><div class="cartellino"><b class="c-nome">App</b><span class="c-tipo"></span><span class="c-testo"></span><span class="c-dove"></span></div></div>
   <div class="campi"><${h} id="sg-t">Segnala un problema</${h}>
-    <div class="due"><label><span>App</span><select name="app">${app.map(a => `<option value="${a.slug}"${versioni(a)}>${a.nome}</option>`).join('')}<option value="sito">Questo sito</option></select></label>
-      <label><span>Versione</span><input name="versione" autocomplete="off" maxlength="20"></label></div>
-    <fieldset><legend>Che tipo di problema è?</legend><div class="tipi">${['Si blocca o si chiude', 'Non fa quello che dovrebbe', 'Si vede male', 'Non si scarica o non si installa', 'Ho un’idea'].map((t, i) => `<label><input type="radio" name="tipo" value="${t}"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
-    <label><span>Cosa è successo?</span><textarea name="cosa" maxlength="3500" required placeholder="Per esempio: premo Esporta e la schermata resta bianca."></textarea></label>
-    <label><span>Come si fa a rifarlo? (facoltativo)</span><textarea name="passi" class="corta" maxlength="1500" placeholder="Apro un documento, tocco Condividi, scelgo PDF."></textarea></label>
-    <label><span>Dispositivo</span><input name="ambiente" autocomplete="off" maxlength="160"></label>
-    <p class="dopo">Il dispositivo lo compila il browser: se il problema è su un altro, correggilo. Su GitHub la segnalazione è pubblica, quindi non scrivere password o dati personali.</p>
+    <div class="sg-due"><label><span>App</span><select name="app">${app.map(a => `<option value="${a.slug}"${versioni(a)}>${a.nome}</option>`).join('')}<option value="sito">Questo sito</option></select></label>
+      <label class="l-ver"><span>Versione</span><input name="versione" autocomplete="off" maxlength="20"></label></div>
+    <fieldset><legend>Che tipo di problema è?</legend><div class="tipi">${['Si blocca o si chiude', 'Non fa quello che dovrebbe', 'Si vede male', 'Non si scarica o non si installa', 'Ho un’idea'].map((t, i) => `<label><input type="radio" name="tipo" value="${t}"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}<label><input type="radio" name="tipo" value="iPhone"><span>La vorrei per iPhone</span></label></div></fieldset>
+    <label class="l-cosa"><span>Cosa è successo?</span><textarea name="cosa" maxlength="3500" required placeholder="Per esempio: premo Esporta e la schermata resta bianca."></textarea></label>
+    <label class="l-passi"><span>Come si fa a rifarlo? (facoltativo)</span><textarea name="passi" class="corta" maxlength="1500" placeholder="Apro un documento, tocco Condividi, scelgo PDF."></textarea></label>
+    <label class="l-amb"><span>Dispositivo</span><input name="ambiente" autocomplete="off" maxlength="160"></label>
+    <p class="sg-dopo d-solita">Il dispositivo lo compila il browser: se il problema è su un altro, correggilo. Su GitHub la segnalazione è pubblica, quindi non scrivere password o dati personali.</p>
+    <p class="sg-dopo d-mela">Se qualcuno la chiede, la prepariamo. Su iPhone non tutto si può fare: in quel caso la risposta lo spiega. La richiesta è pubblica, quindi non scrivere dati personali. <a href="https://github.com/lurosso/mytools/issues?q=is%3Aissue+label%3Aiphone" target="_blank" rel="noopener">Guarda le richieste già fatte</a>.</p>
     <div class="azioni"><button type="button" class="btn manda">Continua su GitHub</button><button type="button" class="btn chiaro copia">Copia il testo</button></div>
     <p class="avviso" role="status"></p>
-    <p class="dopo">GitHub chiede un account gratuito. Se non ce l’hai, copia il testo e mandalo a chi ti ha passato l’app.</p></div></div>`;
+    <p class="sg-dopo">GitHub chiede un account gratuito. Se non ce l’hai, copia il testo e mandalo a chi ti ha passato l’app.</p></div></div>`;
 
 function scarica(a) {
   const f = a.file, conSis = Object.keys(a.primo || {}).filter(s => a.primo[s]);
   const voce = (x, i) => x.url
-    ? `<li><a class="file-b${x.pagina ? ' pag' : ''}" href="${e(x.url)}"${x.pagina ? '' : ` data-file="${e(x.nome)}" data-sis="${x.guida || x.sis}"`}>${icona(a.slug, 's' + i)}<span><b>${x.pagina ? e(x.nome) : `${x.etichetta || sistemi[x.sis]}`}</b><small>${x.pagina ? sistemi[x.sis] + (x.peso ? ` · ${peso(x.peso)}` : '') : `${e(x.nome)} · ${peso(x.peso)}${x.v ? ` · versione ${x.v}` : ''}`}</small></span>${(x.gioca ? segni.gioca : x.pagina ? segni.dx : segni.giu).replace('<svg', '<svg class="fr"')}</a><p>${e(x.req)}</p>${x.sha256 ? `<details><summary>Impronta SHA-256 per verificare il file</summary><code>${x.sha256}</code></details>` : ''}</li>`
+    ? `<li><a class="file-b${x.pagina ? ' pag' : ''}" href="${e(x.url)}"${x.pagina ? '' : ` data-file="${e(x.nome)}" data-sis="${x.guida || x.sis}"`}>${icona(a.slug, 's' + i)}<span><b>${x.pagina ? e(x.nome) : `${x.etichetta || sistemi[x.sis]}`}</b><small>${x.pagina ? sistemi[x.sis] + (x.peso ? ` · ${peso(x.peso)}` : '') : `${e(x.nome)} · ${peso(x.peso)}${x.v ? ` · versione ${x.v}` : ''}`}</small></span>${(x.gioca ? segni.gioca : x.pagina ? segni.dx : segni.giu).replace('<svg', '<svg class="fr"')}</a><p>${e(x.req)}</p>${x.sha256 ? `<details><summary>Impronta SHA-256 per verificare il file</summary><code>${x.sha256}</code></details>` : ''}${x.sis === 'ios' ? `<a class="ip-chiedi" ${chiedi(a)}>Chiedi un aggiornamento per iPhone</a>` : ''}</li>`
     : `<li><div class="file-b attesa" aria-disabled="true">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>In arrivo</small></span></div><p>${e(x.req)}</p></li>`;
   const qr = f.some(x => x.sis === 'android' && x.url) ? `<li class="qr">${qrSvg(`${SITO}${a.slug}/#scarica`)}<p>Sei al computer? Inquadra il codice per aprire questa pagina sul telefono.</p></li>` : '';
+  // il posto vuoto per iPhone: chi la vuole la chiede da qui
+  const posto = a.sis.includes('ios') ? '' : `<li class="ip-posto"><a class="file-b ip-vuoto" ${chiedi(a)}>${sagoma}<span><b>iPhone</b><small>Non c’è ancora: chiedila</small></span>${segni.dx.replace('<svg', '<svg class="fr"')}</a><p>Se qualcuno la chiede, la prepariamo. Su iPhone non tutto si può fare: in quel caso la risposta lo spiega.</p></li>`;
   const nov = a.novita && f.some(x => x.url) ? `<div class="novita"><h3>Novità della ${e(a.novita.v)}</h3><ul>${a.novita.voci.map(v => `<li>${e(v)}</li>`).join('')}</ul></div>` : '';
   const att = a.attenzione && f.some(x => x.url) ? `<div class="attenzione" role="note"><h3>${e(a.attenzione[0])}</h3><p>${e(a.attenzione[1])}</p></div>` : '';
   return `<section class="scarica${nov ? ' con-novita' : ''}${att ? ' con-attenzione' : ''}" id="scarica" aria-labelledby="sc-t"><h2 id="sc-t">${a.privata ? 'Solo da guardare' : a.file.some(x => x.gioca) ? 'Entra a giocare' : f.some(x => x.url) ? `Scarica ${a.nome}` : `${a.nome} è in arrivo`}</h2>
-  ${att}${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${qr}</ul>`}${nov}
+  ${att}${a.privata ? `<p class="privata">${e(a.privata)}</p>` : `<ul class="file">${f.map(voce).join('')}${posto}${qr}</ul>`}${nov}
   <div class="note">${conSis.length ? `<div class="primo"><h3>La prima volta</h3>${conSis.length > 1 ? `<div class="sistemi" role="group" aria-label="Sistema">${conSis.map((s, i) => `<button type="button" data-per="${s}" aria-pressed="${!i}">${sistemi[s]}</button>`).join('')}</div>` : ''}${conSis.map((s, i) => `<div data-primo="${s}"${i ? ' hidden' : ''}><ol>${a.primo[s].map(p => `<li>${e(p)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
   <div class="limiti"><h3>Da sapere prima</h3><ul>${a.limiti.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>${a.codice ? `<p class="codice"><a href="${a.codice}">${a.codiceTesto || 'Il codice è aperto su GitHub'}</a></p>` : ''}</div></section>`;
 }
@@ -165,7 +174,7 @@ for (const a of app) {
   if (!existsSync(join(dir, 'pagina.html'))) { mancano.push(a.slug); continue; }
   const corpo = (await readFile(join(dir, 'pagina.html'), 'utf8')).replace(/\{\{icona\}\}/g, icona(a.slug, 'h')).replace(/\{\{segno:(\w+)\}\}/g, (_, k) => segni[k]).replace(/\{\{qr:([^}]*)\}\}/g, (_, k) => qrSvg(SITO + k));
   await scrivi(`${a.slug}/index.html`, pagina({ slug: a.slug, cartella: a.slug, titolo: `${a.nome} · MyTools`, descr: a.cosa, base: '../', tema: a.col[0], og: `img/og/${a.slug}.jpg`,
-    corpo: `${corpo}\n${await vetrina(a)}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></section>`,
+    corpo: `${corpo}\n${await vetrina(a)}\n${scarica(a)}\n<section class="aiuto"><canvas class="insetto" aria-hidden="true"></canvas><p>Qualcosa non funziona in ${a.nome}? Raccontalo: la segnalazione arriva direttamente a chi l’ha creata.</p><div class="ip-due">${a.privata ? `<a class="btn chiaro" ${chiedi(a)}>${a.sis.includes('ios') ? 'Aggiornala' : 'Chiedila'} per iPhone</a>` : ''}<button type="button" class="btn" data-segnala="${a.slug}">Segnala un problema</button></div></section>`,
     testata: (vetrine[a.slug] ? '<a class="largo" href="#vetrina">Anteprime</a>' : '') + (a.privata ? '' : `<a class="giu" href="#scarica">${a.slug === 'cubaria' ? 'Gioca' : a.file.some(f => f.url) ? 'Scarica' : 'In arrivo'}</a>`), dopo: prossima(a, '../') }));
   for (const f of await readdir(dir)) if (f !== 'pagina.html') await cp(join(dir, f), join(docs, a.slug, f), { recursive: true });
   // le app che girano nel browser stanno in src/app/<slug>/, cosi' come le produce il loro progetto

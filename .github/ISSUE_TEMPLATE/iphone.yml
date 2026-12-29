@@ -1,0 +1,35 @@
+name: Chiedi una app per iPhone
+description: Una delle app non c'è ancora per iPhone, oppure la versione per iPhone va aggiornata
+title: "[App] Versione per iPhone"
+labels:
+  - iphone
+assignees:
+  - lurosso
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie. Questa richiesta è pubblica: non scrivere password, dati personali o indirizzi.
+        Se arrivi dal sito, i campi sono già compilati: controllali e premi **Create**.
+  - type: input
+    id: app
+    attributes:
+      label: "App"
+      placeholder: "Calco"
+    validations:
+      required: true
+  - type: input
+    id: richiesta
+    attributes:
+      label: "Cosa chiedi"
+      placeholder: "La versione per iPhone, oppure un aggiornamento"
+  - type: textarea
+    id: note
+    attributes:
+      label: "A cosa ti serve, o cosa manca"
+      placeholder: "La userei soprattutto in viaggio, senza rete."
+  - type: input
+    id: dispositivo
+    attributes:
+      label: "Il tuo iPhone o iPad"
+      placeholder: "iPhone 15, iOS 27"

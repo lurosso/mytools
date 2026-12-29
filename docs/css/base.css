@@ -153,5 +153,13 @@ html.quieto, html.quieto *, html.quieto *::before, html.quieto *::after { animat
 html.quieto::view-transition-group(*), html.quieto::view-transition-old(*), html.quieto::view-transition-new(*) { animation: none !important; }
 .apertura { view-transition-name: manifesto; position: relative; }
 .privata { font-size: 21px; max-width: 44ch; }
+/* Il posto per iPhone: vuoto e tratteggiato finché nessuno la chiede. Sotto il dito la sagoma si chiude */
+.file-b.ip-vuoto { background: none; color: var(--ink); outline: 2px dashed var(--tenue); outline-color: color-mix(in oklab, var(--ink) 42%, transparent); outline-offset: -2px; transition: transform .2s var(--esci), color .25s, outline-color .25s; }
+.ip-sagoma { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.ip-sagoma rect { stroke-dasharray: 4 5; transition: stroke-dasharray .45s var(--esci); }
+.file-b.ip-vuoto:active .ip-sagoma rect { stroke-dasharray: 9 0; }
+@media (hover: hover) and (pointer: fine) { .file-b.ip-vuoto:hover { color: var(--fondo); outline-color: transparent; } .file-b.ip-vuoto:hover .ip-sagoma rect { stroke-dasharray: 9 0; } .file-b.ip-vuoto:hover .fr { transform: translateX(4px); } }
+.ip-chiedi { display: inline-flex; align-items: center; min-height: 44px; margin-left: 18px; font-size: 15px; font-weight: 650; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.ip-due { display: flex; flex-wrap: wrap; gap: 10px; }
 .file-b.attesa { opacity: .62; }
 .file-b.attesa::before { display: none; }
