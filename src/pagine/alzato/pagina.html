@@ -3,6 +3,14 @@
   <div class="sa-t"><h1>Alza i&nbsp;muri.</h1><p>Disegni la pianta e la casa viene su da sola, con i mobili e la luce giusta. Trascina la quota.</p><button type="button" class="btn" id="entra-b">Entra in casa</button></div>
   <div class="quota" id="quota" role="slider" tabindex="0" aria-label="Altezza dei muri" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="270" aria-valuenow="0"><i class="asta"></i><span class="tacca" style="--q:0">pavimento</span><span class="tacca" style="--q:.333">davanzale</span><span class="tacca" style="--q:.778">porta</span><span class="tacca" style="--q:1">soffitto</span><b class="cursore"><span>0,00 m</span></b></div>
 </section>
+<section class="lettura" id="lettura">
+  <canvas id="banco" role="img" aria-label="Un foglio con la pianta di un appartamento inventato, storto su un tappetino da taglio. Sotto la luce della lampada diventa la pianta riconosciuta da Alzato, poi la casa arredata"></canvas>
+  <div class="le-t"><h2>Hai già la&nbsp;pianta?</h2><p>Dai ad Alzato la foto di un foglio, uno screenshot o il PDF del catasto. Trova la pianta, la raddrizza e la legge da solo, sul tuo dispositivo. Passa tu la luce.</p>
+    <dl class="le-n" id="le-n"><div><dt>Stanze</dt><dd>0</dd></div><div><dt>Porte</dt><dd>0</dd></div><div><dt>Finestre</dt><dd>0</dd></div><div><dt>Soffitto</dt><dd>–</dd></div></dl>
+    <div class="le-p" id="le-p" role="group" aria-label="Passaggi"><button type="button" aria-pressed="true">Il foglio</button><button type="button" aria-pressed="false">La lettura</button><button type="button" aria-pressed="false">La casa</button></div><p class="le-d" id="le-d"></p>
+    <p class="nota">Foglio e appartamento sono inventati. La lettura e la casa le ha fatte l’app, riprese dallo stesso punto della foto.</p></div>
+  <div class="le-c" id="le-c"><div id="targhe" aria-hidden="true"></div><div class="lampada" id="lampada" role="slider" tabindex="0" aria-label="Lampada che legge il foglio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M20 13l-9 9 9 9M40 13l9 9-9 9" fill="none" stroke="#0f2a22" stroke-width="3.200" stroke-linecap="square"/><path d="M28.500 9h3v26h-3z" fill="#0f2a22"/></svg></i></div></div>
+</section>
 <section class="regia" id="entra">
   <canvas id="stanze" tabindex="0" role="img" aria-label="L’interno del trilocale, ripreso da una regia automatica oppure percorso in prima persona"></canvas><div class="velo" id="velo" aria-hidden="true"></div>
   <div class="didascalia" id="didascalia"><b>Dal disegno</b><span></span></div>
@@ -33,5 +41,5 @@
 </section>
 <section class="cartiglio">
   <h2>Cosa entra, cosa esce.</h2>
-  <dl><div><dt>Parti da</dt><dd>Un disegno fatto lì, la foto di una pianta, una scansione, un giro a 360° della stanza con il telefono.</dd></div><div><dt>Oppure</dt><dd>Quattro case già arredate, dal monolocale alla villetta su due piani.</dd></div><div><dt>Dentro e fuori</dt><dd>Cento arredi, i materiali veri, il giardino che si dispone da solo, il sole del mese e dell’ora che vuoi.</dd></div><div><dt>Porti via</dt><dd>L’immagine del render, un video, un giro a 360° da aprire nel browser, la pianta in SVG o DXF per i programmi CAD, il modello GLB per Blender e i visori.</dd></div><div class="firma"><dt>Server usati</dt><dd>Zero</dd></div></dl>
+  <dl><div><dt>Parti da</dt><dd>Un disegno fatto lì, la planimetria in foto o in PDF, un giro a 360° della stanza con il telefono.</dd></div><div><dt>Oppure</dt><dd>Quattro case già arredate, dal monolocale alla villetta su due piani.</dd></div><div><dt>Dentro e fuori</dt><dd>Cento arredi, i materiali veri, il giardino che si dispone da solo, il sole del mese e dell’ora che vuoi.</dd></div><div><dt>Porti via</dt><dd>L’immagine del render, un video, un giro a 360° da aprire nel browser, la pianta in SVG o DXF per i programmi CAD, il modello GLB per Blender e i visori.</dd></div><div class="firma"><dt>Server usati</dt><dd>Zero</dd></div></dl>
 </section>

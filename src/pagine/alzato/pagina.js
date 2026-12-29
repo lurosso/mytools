@@ -1,5 +1,6 @@
 import { $, $$, ciclo, punta, finestra, limita, mix, tratto, dolce, fermo, Molla, appena, poi } from '../js/nucleo.js';
 import { creaCasa, norma, ALT, CARTA } from './casa.js';
+import './lettura.js';
 import './regia.js';
 
 // ------------------------------------------------------------------ alza i muri: la casa sale dal foglio con la quota
