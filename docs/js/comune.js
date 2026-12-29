@@ -27,7 +27,8 @@ if (quieto) {
 const ua = navigator.userAgent, mio = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : mela ? 'ios' : '';
 const mostra = s => { if (!$(`[data-primo="${s}"]`)) return null; $$('[data-primo]').forEach(p => { p.hidden = p.dataset.primo !== s; }); $$('[data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === s))); return $(`[data-primo="${s}"]`); };
 if (mio) mostra(mio) || (mio === 'ios' && mostra('web'));
-if (mela) { const p = $('.file .ip-posto'); p?.parentElement.prepend(p); }   // su iPhone gli altri file non servono: prima il posto per chiederla
+// chi arriva da un telefono trova per primo quello che può usare lì: il file, la pagina o il posto per chiederla
+if (mio === 'ios' || mio === 'android') $('.file')?.prepend(...$$(`.file > [data-di="${mio}"]`));
 $$('[data-per]').forEach(b => b.addEventListener('click', () => mostra(b.dataset.per)));
 $$('[data-file]').forEach(a => a.addEventListener('click', () => {
   a.classList.add('presa'); setTimeout(() => a.classList.remove('presa'), 2600);
