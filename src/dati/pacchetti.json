@@ -105,11 +105,11 @@
   "app": "obdmaster",
   "sis": "android",
   "nome": "OBDMaster.apk",
-  "v": "1.0.2",
+  "v": "1.0.3",
   "req": "Android 8 o successivo, con un adattatore OBD Bluetooth o Wi-Fi",
-  "tag": "obdmaster-1.0.2",
-  "peso": 135788,
-  "sha256": "ec2841e041f27604a6dbd6f02a47d8b40ec8780d4b9a534bc0d62e3387f5cd79"
+  "tag": "obdmaster-1.0.3",
+  "peso": 139884,
+  "sha256": "4e62bae09d00f28e53325f4034ffb079e3a6cb9398594e621fbba7ac1b1877f9"
  },
  "iride-win": {
   "app": "iride",
