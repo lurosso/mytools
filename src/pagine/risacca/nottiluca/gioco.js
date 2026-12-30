@@ -9,7 +9,7 @@ import { copertina } from './copertine.js';
 import { Film } from './film.js';
 
 /** I due pezzi che hanno un livello, in secondi: da dove a dove girano, dove comincia la salita, dove esplodono. */
-const PLANCTON = { da: .25, a: 31.21774, salita: 9.92742, botto: 15.73387, file: 'drop' }, SUMMER = { da: 58.3975, a: 80.8975, salita: 58.3975, botto: 62.1475, file: 'summer', video: 'ebXbLfLACGM', battuta: 1.875 };
+const PLANCTON = { da: .25, a: 31.21774, salita: 9.92742, botto: 15.73387, file: 'drop' }, SUMMER = { da: 55.585, a: 76.21, salita: 55.585, botto: 61.21, file: 'summer', video: 'ebXbLfLACGM', battuta: 1.875 };
 const VIAGGIO = 2.26, PRESTO = .016, TIPO = { tap: 0, hold: 1, flick: 2 }, MARI = ['Calma', 'Mossa', 'Burrasca'], ONDE = [[1, 2.2], [2, 3.4], [3, 4.6]], VOTO = 'mytools-nottiluca-muto', FERMA = 4.47; // ferma: quanto dopo l'esplosione è l'istante che si vede con le animazioni ferme. viaggio: quanto ci mette un tasto ad arrivare. presto: ciò che si disegna adesso si vede tra un attimo
 
 export function avvia(sez, mare) {
