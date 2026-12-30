@@ -97,7 +97,7 @@ async function vetrina(a) {
 
 const prossima = (a, base) => { const n = app[(app.indexOf(a) + 1) % app.length]; return `<a class="prossima" data-app="${n.slug}" href="${base}${n.slug}/" style="--pc:${n.col[0]};--pi:${n.col[1]};--pf:'${n.slug}'"><img src="${base}img/manifesti/${n.slug}.webp" alt="" width="800" height="1000" loading="lazy" data-manifesto><span><b>${n.nome}</b><span>${e(n.frase)}</span></span></a>`; };
 
-const piede = base => `<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
+const piede = base => `<footer class="piede"><span class="grande" aria-hidden="true">MyTools</span><div><p>App fatte per uso personale e poi condivise. Gratis, senza pubblicità. Questo sito non usa cookie né statistiche e non carica niente da altri siti: solo il lettore di YouTube nella pagina di Risacca, e solo se lo fai partire tu. Perfino i caratteri dei titoli sono disegnati apposta, uno per app.</p>
 <nav aria-label="Piede"><a href="${base}">Galleria</a><a href="${base}#catalogo">Catalogo</a><a href="${base}segnala/">Segnala un problema</a><a href="https://github.com/lurosso/mytools">Codice del sito</a><button type="button" data-quieto>Ferma le animazioni</button></nav></div></footer>`;
 
 /** I moduli che servono a una pagina, anche quelli importati da altri: dichiarati subito, il browser li scarica insieme e non uno dopo l'altro. */

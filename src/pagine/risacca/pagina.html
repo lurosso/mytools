@@ -5,6 +5,22 @@
   <div class="ma-t"><p>Un lettore musicale per Android e Windows, con le onde al posto delle barre. Qui il mare suona davvero: ogni onda è uno strumento.</p><button type="button" class="btn" id="suona">Suona il mare</button></div>
   <div class="onde" id="onde" role="group" aria-label="Strumenti"><button type="button" aria-pressed="false">Mare</button><button type="button" aria-pressed="false">Accordi</button><button type="button" aria-pressed="false">Gocce</button><button type="button" aria-pressed="false">Basso</button><button type="button" aria-pressed="false">Battito</button></div>
 </section>
+<section class="nl" id="nottiluca" aria-labelledby="nl-t">
+  <div class="nl-palco">
+    <img class="nl-ferma" src="../img/vetrine/risacca/pista-scura.webp" width="1030" height="2230" alt="La pista di Nottiluca: un nastro scuro con quattro corsie, da cui scendono tasti verde acqua e blu" loading="lazy" decoding="async">
+    <canvas class="nl-tela" aria-hidden="true"></canvas>
+    <div class="nl-tocco"></div>
+    <div class="nl-lettere" aria-hidden="true"><b>D</b><b>F</b><b>J</b><b>K</b></div>
+    <div class="nl-testo"><h2 id="nl-t">Nottiluca</h2><p>La nottiluca è il plancton che si accende dove lo tocchi. Nel gioco dentro Risacca si accende la musica: ogni canzone diventa un livello.</p></div>
+    <div class="nl-punti" aria-hidden="true"><div class="nl-segna"><div class="nl-cifre nl-score"></div><div class="nl-stelle"><i></i><i></i><i></i><i></i><i></i></div><small class="nl-meglio"></small></div><div class="nl-fila"><div class="nl-cifre nl-serie"></div><small></small></div></div>
+    <button type="button" class="nl-invito" hidden><i></i><span>Tocca per sentire</span></button>
+    <div class="nl-canzoni" role="group" aria-label="Scegli una canzone" hidden><button type="button" class="nl-tondo nl-prec" aria-label="Canzone precedente">{{segno:dx}}</button><p aria-live="polite"><b></b><small></small></p><button type="button" class="nl-tondo nl-succ" aria-label="Canzone successiva">{{segno:dx}}</button><button type="button" class="nl-tasto nl-via">Fatto</button></div>
+    <div class="nl-mari" role="group" aria-label="Quanto è mosso il mare" hidden><button type="button" aria-pressed="false"><b>Calma</b><small>Per cominciare</small></button><button type="button" aria-pressed="true"><b>Mossa</b><small>Con più ritmo</small></button><button type="button" aria-pressed="false"><b>Burrasca</b><small>Tutta la canzone</small></button></div>
+    <div class="nl-estate"><button type="button" class="nl-tasto nl-summer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg><span><b>«Summer», Calvin Harris</b><small>con il lettore ufficiale di YouTube</small></span></button><div class="nl-film" hidden></div><button type="button" class="nl-tasto nl-torna" hidden>Torna a Plancton</button></div>
+    <div class="nl-comandi" role="group" aria-label="Comandi di Nottiluca"><button type="button" class="nl-tasto nl-brano" aria-expanded="false"><canvas width="88" height="88" aria-hidden="true"></canvas><span><small>Canzone</small><b>Plancton</b></span></button><button type="button" class="nl-tasto nl-mare" aria-expanded="false"><svg viewBox="0 0 40 24" aria-hidden="true"><path/></svg><span><small>Mare</small><b>Mossa</b></span></button><button type="button" class="nl-tasto nl-suono" aria-pressed="false" aria-label="Togli il suono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+    <p class="nl-stato" role="status"></p>
+  </div>
+</section>
 <section class="rive" id="rive">
   <div class="ri-t"><h2>Una playlist, due rive.</h2><p>Quello che ascolti sul telefono lo ritrovi sul PC. In mezzo non c’è un’azienda: c’è un piccolo server che accendi tu, in casa tua.</p></div>
   <div class="corrente" role="img" aria-label="Un brano aggiunto sul telefono arriva al computer sull’onda, e viceversa">

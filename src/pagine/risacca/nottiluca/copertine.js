@@ -1,0 +1,23 @@
+// Le copertine dei cinque brani. Quella di Plancton è la copertina che ha nel gioco; le altre quattro sono disegnate per questa pagina, con le stesse tinte piatte.
+const COL = ['#8fd3c9', '#3fa598', '#cfe9e5', '#9db3e6'], PL = [183,102,5,0,203,137,7,1,85,205,3,2,181,197,3,3,214,214,7,0,369,164,9,1,255,71,3,2,31,175,3,3,103,280,4,0,20,281,5,1,380,253,3,2,133,258,3,3,297,173,5,0,326,69,9,1,96,346,3,2,155,220,7,3,301,92,4,0,50,194,3,1,108,370,3,2,40,253,7,3,181,174,3,0,116,294,7,1,179,267,4,2,230,151,4,3,321,182,9,0,268,200,5,1,238,124,3,2,368,215,3,3,211,186,3,0,349,191,9,1,368,270,5,2,284,140,4,3,346,156,5,0,332,105,5,1,47,158,5,2,159,115,9,3,249,183,3,0,158,194,3,1,199,160,3,2,157,161,9,3,119,208,4,0,25,262,3,1];
+const tondo = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }, via = (g, d, c, w) => { const p = new Path2D(d); if (w) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(p); } else { g.fillStyle = c; g.fill(p); } };
+const onde = (g, y, a, l, c) => { let d = `M-20 ${y}`; for (let x = -20, s = -1; x < 420; x += l, s = -s) d += `Q${x + l / 2} ${y + a * 2 * s} ${x + l} ${y}`; via(g, d + 'V420H-20Z', c); };
+/** Ognuna su un quadrato di 400. */
+const DISEGNI = [
+  g => { g.fillStyle = '#46525a'; g.fillRect(0, 0, 400, 400); via(g, 'M0 250Q91 330 182 250T400 220V400H0Z', '#3b464d'); for (let i = 0; i < PL.length; i += 4) tondo(g, PL[i], PL[i + 1], PL[i + 2], COL[PL[i + 3]]); },
+  g => { // un granchio che va di lato, e le sue orme
+    g.fillStyle = '#f0dcc0'; g.fillRect(0, 0, 400, 400); onde(g, 330, 12, 66, '#e2b98a'); for (let i = 0; i < 6; i++) for (const y of [262, 286]) tondo(g, 34 + i * 34 + (y > 270 ? 12 : 0), y, 5, '#d9a873');
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) via(g, `M${262 + s * 44} ${206 + i * 12}l${s * (30 - i * 5)} ${10 + i * 12}l${s * 8} ${20 + i * 4}`, '#c95a55', 9); via(g, 'M208 158q-34 -6 -40 -44M316 158q34 -6 40 -44', '#c95a55', 11);
+    for (const [x, s] of [[164, 1], [360, -1]]) { tondo(g, x, 98, 25, '#e06d5f'); via(g, `M${x} 98l${-9 * s} -34l${22 * s} 6Z`, '#f0dcc0'); } via(g, 'M190 190Q190 140 262 140T334 190T262 244T190 190Z', '#e06d5f'); via(g, 'M242 142v-20M282 142v-20', '#c95a55', 7); tondo(g, 242, 116, 9, '#27343b'); tondo(g, 282, 116, 9, '#27343b'); },
+  g => { // la luna e l'acqua che sta per salire
+    g.fillStyle = '#34465c'; g.fillRect(0, 0, 400, 400); tondo(g, 200, 168, 92, '#ece4cf'); tondo(g, 232, 142, 15, '#ddd3b8'); tondo(g, 168, 190, 22, '#ddd3b8'); tondo(g, 214, 214, 9, '#ddd3b8'); onde(g, 216, 7, 100, '#4a6582'); onde(g, 262, 9, 80, '#5b7cc9'); onde(g, 314, 11, 100, '#46639f'); for (const [x, y, w] of [[150, 246, 100], [168, 292, 64], [182, 344, 36]]) via(g, `M${x} ${y}h${w}`, '#ece4cf', 7); for (const [x, y] of [[60, 60], [110, 112], [330, 74], [352, 146], [44, 168]]) tondo(g, x, y, 3.5, '#ece4cf'); },
+  g => { // sempre più giù
+    ['#8fd3c9', '#5fb3b3', '#3fa598', '#2c7f86', '#145561', '#0a3844', '#06222b'].forEach((c, i) => onde(g, i ? 14 + i * 56 : -40, 8, 80, c)); via(g, 'M200 -10V286', '#fff3e2', 3); tondo(g, 200, 306, 20, '#ffb08c'); tondo(g, 200, 306, 9, '#fff3e2'); for (const [x, y, r] of [[236, 262, 6], [226, 226, 4], [244, 196, 8], [230, 150, 5], [250, 112, 9]]) { g.strokeStyle = '#cfe9e5'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } },
+  g => { // la rincorsa, il salto, l'acqua
+    g.fillStyle = '#cfe4e1'; g.fillRect(0, 0, 400, 400); via(g, 'M-10 196H112V240H-10Z', '#e2a062'); g.setLineDash([2, 22]); via(g, 'M24 172H100C160 172 150 60 214 60S280 150 284 226', '#27343b', 8); g.setLineDash([]); onde(g, 300, 10, 66, '#3fa598'); onde(g, 340, 12, 80, '#2c7f86'); for (const [a, l] of [[-150, 60], [-122, 92], [-90, 112], [-58, 92], [-30, 60]]) { const q = a * Math.PI / 180; via(g, `M${284 + Math.cos(q) * 30} ${292 + Math.sin(q) * 24}L${284 + Math.cos(q) * l} ${292 + Math.sin(q) * l}`, '#fff', 11); } tondo(g, 214, 60, 21, '#ff8a6b'); },
+];
+export const copertina = (i, c, lato = c.width) => { c.width = c.height = lato; const g = c.getContext('2d'); g.scale(lato / 400, lato / 400); g.beginPath(); g.rect(0, 0, 400, 400); g.clip(); DISEGNI[i](g); return c; };
+/** Tutte su una tela sola: tre per riga. */
+export function atlante(lato = 512) { const c = document.createElement('canvas'), g = c.getContext('2d'), t = document.createElement('canvas'); c.width = lato * 3; c.height = lato * 2; DISEGNI.forEach((_, i) => g.drawImage(copertina(i, t, lato), i % 3 * lato, Math.floor(i / 3) * lato)); return c; }
+/** Dove sta ognuna, nella trama (che ha lo zero in basso): x, y, larghezza, altezza. */
+export const posto = i => [i % 3 / 3 + .001, (1 - Math.floor(i / 3)) / 2 + .001, 1 / 3 - .002, .5 - .002];

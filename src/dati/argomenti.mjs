@@ -82,7 +82,7 @@ export const parole = {
   mailmaker: 'email temporanea, mail usa e getta, posta temporanea, indirizzo finto, casella temporanea, anonima, spam, codice di verifica, OTP, iscrizione, registrarsi, newsletter, privacy, disposable',
   alzato: 'planimetria, planimetria catastale, catasto, piantina, pianta della casa, importa pianta, progettare casa, tetto, facciata, giardino, villetta, esterno, arredare, arredamento, mobili, render, rendering, 3D, stanza, muri, architetto, interior design, casa in 3D, DXF, AutoCAD, preventivo, ristrutturare',
   obdmaster: 'auto, automobile, diagnosi auto, OBD, OBD2, ELM327, spia motore, spia accesa, errori centralina, centraline, macchina, motore, codici errore, contagiri, Volkswagen, Audi, Skoda, Seat, codifica, meccanico, officina, revisione',
-  risacca: 'musica, lettore musicale, ascoltare, canzoni, brani, playlist, radio, album, artisti, MP3, importare da Spotify, testi delle canzoni, streaming, player',
+  risacca: 'musica, lettore musicale, ascoltare, canzoni, brani, playlist, radio, album, artisti, MP3, importare da Spotify, testi delle canzoni, streaming, player, Nottiluca, gioco musicale, gioco di ritmo, ritmo, suonare a tempo',
   autobuy: 'comprare, Amazon, offerte, sconti, prezzo, prodotto esaurito, tornato disponibile, bot, ordine, carrello, shopping, acquisto automatico',
 };
 

@@ -66,6 +66,12 @@ Il sito non segue `prefers-reduced-motion`: in Windows gli effetti di animazione
 
 Con quell’impostazione il browser scorre a scatti, cento punti per tacca di rotella: le scene legate allo scorrimento usano `corsa()`, che diluisce il salto, e mai la posizione della pagina presa a mano.
 
+### Nottiluca, il gioco dentro la pagina di Risacca
+
+Sta in `src/pagine/risacca/nottiluca/`: `gioco.js` tiene insieme tempo, messa in scena, menu e gesti; `suono.js` i brani e le dissolvenze; `pista.js` il disegno; `regole.js` la partita; `film.js` il lettore di YouTube, che si carica solo se qualcuno lo fa partire. Musiche, suoni e livelli sono originali e vengono dal progetto del gioco.
+
+La musica parte da sola quando la sezione prende lo schermo, sempre tre battute prima dell'esplosione. L'orologio è quello del suono: chi cambia qualcosa controlli che immagine e suono restino entro venti millesimi, e che il mare e il gioco non si sentano mai insieme.
+
 ### Le versioni per iPhone si fanno su richiesta
 
 Ogni pagina ha un posto per iPhone nella lista dei file: vuoto se la versione non c'è, un collegamento sotto il file se c'è e va aggiornata. Apre lo stesso modulo delle segnalazioni (`src/js/segnala.js`), che su GitHub compila `.github/ISSUE_TEMPLATE/iphone.yml`: le richieste hanno tutte l'etichetta `iphone`. Quando un'app ha la sua versione per iPhone basta aggiungere `ios` a `sis` in `app.mjs`, e il posto vuoto sparisce.
