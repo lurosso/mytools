@@ -1,12 +1,9 @@
 // Il suono di Nottiluca: i brani che girano in tondo e si dissolvono uno nell'altro, la coda quando si va via, i menu che lo abbassano, i colpi
 // intonati alla canzone. L'orologio, i colpi e il ronzio dei nastri vengono dal gioco (progetto di Risacca, web/nottiluca/js/sound.js), i volumi da suoni.json. I file dei colpi sono gli stessi, compressi senza perdere niente (flac).
 import { audio } from '../../js/nucleo.js';
+import { BRANI, scheda } from './brani.js';
 const QUI = new URL('./suoni/', import.meta.url), APERTO = 20000, VOLUME = .7, COLPI = .343; // sul sito la musica parte da sola: sta tre decibel sotto a quella del gioco
 
-/** giro: da dove a dove si ripete, in secondi. vol: tutti alla stessa forza (misurata). */
-export const BRANI = [
-  { file: 'drop.mp3', titolo: 'Plancton', bpm: 124, giro: [.25, 31.21774], vol: 1 }, { file: 'anteprima1.mp3', titolo: 'Passo di Granchio', bpm: 120, giro: [.25, 16.25], vol: .98 }, { file: 'anteprima2.mp3', titolo: 'Quasi Marea', bpm: 72, giro: [.25, 13.583333], vol: 1.03 },
-  { file: 'anteprima3.mp3', titolo: 'Quaranta Metri', bpm: 132, giro: [.25, 14.795458], vol: .92 }, { file: 'anteprima4.mp3', titolo: 'Tuffo di Rincorsa', bpm: 126, giro: [.25, 15.488104], vol: .87 }];
 const FATTI = { onda: [['onda1', 'onda2', 'onda3'], .8, 74], piena: [['piena'], .43, 74], buio: [['buio'], .89], guizzo: [['guizzo'], .83, 74], gemelle: [['gemelle'], .86, 74], presa: [['presa'], .74, 74], rilascio: [['rilascio'], .72, 74], perla: [['perla'], 1.27, 86], fioritura1: [['fioritura1.mp3'], .35, 74], fioritura2: [['fioritura2.mp3'], .33, 74], fioritura3: [['fioritura3.mp3'], .4, 74],
   spento: [['spento'], .52, 74], tocco: [['tocco'], .85], scorri: [['scorri'], 1.03], apri: [['apri'], .35], chiudi: [['chiudi'], .4], conferma: [['conferma.mp3'], .49] };
 
@@ -21,6 +18,15 @@ class Rampa {
   vai(v, t, dura) { const da = this.adesso(t); this.p.cancelScheduledValues(t); this.p.setValueAtTime(da, t); this.e ? this.p.exponentialRampToValueAtTime(v, t + dura) : this.p.linearRampToValueAtTime(v, t + dura); Object.assign(this, { v0: da, v1: v, t0: t, t1: t + dura }); }
 }
 const apri = async (a, f) => { const r = await fetch(new URL(f, QUI)); if (!r.ok) throw new Error('manca ' + f); const b = await r.arrayBuffer(); return new Promise((si, no) => { a.decodeAudioData(b, si, no)?.then?.(si, no); }); };
+
+/** Quanto è forte un brano, come lo sente l'orecchio (meno i bassi, di più gli acuti): così stanno tutti alla stessa altezza di Plancton, che misura -12. I conti pesanti li fa il browser per conto suo. */
+async function pari(b) {
+  try {
+    const o = new OfflineAudioContext(2, b.length, b.sampleRate), s = o.createBufferSource(), alti = o.createBiquadFilter(), bassi = o.createBiquadFilter(); s.buffer = b; alti.type = 'highshelf'; alti.frequency.value = 1680; alti.gain.value = 4; bassi.type = 'highpass'; bassi.frequency.value = 38; bassi.Q.value = -6; s.connect(alti).connect(bassi).connect(o.destination); s.start();
+    const r = await o.startRendering(), x = r.getChannelData(0), y = r.numberOfChannels > 1 ? r.getChannelData(1) : x, passo = Math.round(b.sampleRate * .4), pezzi = []; for (let i = 0; i + passo <= x.length; i += passo) { let q = 0; for (let k = i; k < i + passo; k += 2) q += x[k] * x[k] + y[k] * y[k]; pezzi.push(q * 2 / passo); }
+    const media = v => v.reduce((a, c) => a + c, 0) / v.length, soglia = media(pezzi.filter(v => v > 1e-7)) / 10, lufs = 10 * Math.log10(media(pezzi.filter(v => v > soglia))) - .691; return Math.min(1.6, Math.max(.5, 10 ** ((-12 - lufs) / 20)));
+  } catch { return 1; }
+}
 
 export class Suono {
   #scarto = null; #file = new Map(); #colpi = new Map(); #voluto = null; #ultima = -9; #attesa = 0;
@@ -41,7 +47,7 @@ export class Suono {
   /** Scarica e apre un brano, una volta sola. */
   carica(i) {
     if (!this.esiste) return Promise.reject(new Error('niente suono'));
-    if (!this.#file.has(i)) this.#file.set(i, apri(this.prepara(), BRANI[i].file).then(b => { const { giro } = BRANI[i]; return this.pronti[i] = { b, salto: b.duration - giro[1] - .25 > .012 ? 1105 / 48000 : 0 }; }).catch(e => { this.#file.delete(i); throw e; })); // salto: c'è chi lascia in testa il silenzio aggiunto dall'mp3
+    if (!this.#file.has(i)) this.#file.set(i, Promise.all([scheda(i), apri(this.prepara(), BRANI[i].file + '.mp3')]).then(async ([s, b]) => this.pronti[i] = { b, giro: [s.da, s.a], ascolto: s.ascolto, vol: i ? await pari(b) : 1, salto: b.duration - s.a - .25 > .012 ? 1105 / 48000 : 0 }).catch(e => { this.#file.delete(i); throw e; })); // salto: c'è chi lascia in testa il silenzio aggiunto dall'mp3
     return this.#file.get(i);
   }
   caricaColpi(quali = Object.keys(FATTI)) { const a = this.prepara(); if (!a) return Promise.resolve(); return Promise.all([...quali.filter(n => !this.#colpi.has(n)).map(async n => { const [f, gain, nota] = FATTI[n], c = { gain, nota, b: [] }; this.#colpi.set(n, c); c.b = await Promise.all(f.map(x => apri(a, x.includes('.') ? x : x + '.flac'))).catch(() => { this.#colpi.delete(n); return []; }); }), quali.includes('presa') && !this.ronzio ? apri(a, 'corrente.mp3').then(b => { this.ronzio = b; }).catch(() => {}) : 0]); }
@@ -58,7 +64,7 @@ export class Suono {
 
   // ---- i brani
   #una(i, da, t) {
-    const { a, e } = this, { b, salto } = this.pronti[i], { giro: [x, y], vol } = BRANI[i], s = a.createBufferSource(), entra = a.createGain(), riserve = Array.from({ length: 5 }, () => a.createGain()); s.buffer = b; s.loop = true; s.loopStart = x + salto; s.loopEnd = y + salto;
+    const { a, e } = this, { b, salto, vol, giro: [x, y] } = this.pronti[i], s = a.createBufferSource(), entra = a.createGain(), riserve = Array.from({ length: 5 }, () => a.createGain()); s.buffer = b; s.loop = true; s.loopStart = x + salto; s.loopEnd = y + salto;
     entra.gain.value = 0; const forza = a.createGain(); forza.gain.value = vol; [forza, entra, ...riserve, e.entra].reduce((p, q) => (p.connect(q), q), s); s.start(t, (da < y ? da : x + (da - x) % (y - x)) + salto); s.onended = () => riserve.at(-1).disconnect(); const v = { i, s, entra, riserve, usate: 0, zero: t - da }; e.voci.push(v); return v;
   }
   /** Comincia da un punto. da è un numero, oppure una funzione che per un istante della pagina dice a che punto è lo spettacolo: così il suono entra già a tempo. */
@@ -70,13 +76,14 @@ export class Suono {
   /**
    * Da un brano all'altro, a potenza costante. Chi scorre in fretta interrompe dissolvenze a metà: ogni voce ha le sue vie di riserva, e a ogni cambio
    * tutte quelle di prima scendono insieme lungo una nuova. Così la somma resta la stessa, qualunque sia il punto in cui le si interrompe.
+   * Senza da si comincia poco prima dell'esplosione; con daccapo si riparte anche se è già lei a suonare.
    */
-  passa(i, da = BRANI[i].giro[0]) {
+  passa(i, da, daccapo) {
     this.#voluto = i; clearTimeout(this.#attesa); if (!this.e || !this.sveglio) return Promise.resolve(false);
     return new Promise(fatto => { const via = async () => {
-      if (!this.pronti[i]) await this.carica(i).catch(() => {}); if (this.#voluto !== i || !this.pronti[i] || !this.e || !this.sveglio) return fatto(false); if (this.voce?.i === i && !this.voce.muore) return fatto(true); const { a, e } = this, manca = this.#ultima + RESPIRO - a.currentTime; if (manca > 0) { this.#attesa = setTimeout(via, manca * 1000 + 4); return; }
+      if (!this.pronti[i]) { await new Promise(r => setTimeout(r, 90)); if (this.#voluto === i) await this.carica(i).catch(() => {}); } if (this.#voluto !== i || !this.pronti[i] || !this.e || !this.sveglio) return fatto(false); if (!daccapo && this.voce?.i === i && !this.voce.muore) return fatto(true); const { a, e } = this, manca = this.#ultima + RESPIRO - a.currentTime; if (manca > 0) { this.#attesa = setTimeout(via, manca * 1000 + 4); return; }
       const t = a.currentTime + .012; for (const v of e.voci) { const g = v.riserve[v.usate++]; if (!g) continue; g.gain.setValueCurveAtTime(SCENDE, t, DISSOLVE); if (!v.muore) { v.muore = t + DISSOLVE; v.s.stop(v.muore + .03); } } e.voci = e.voci.filter(v => v.muore > a.currentTime);
-      this.voce = this.#una(i, da, t); this.voce.entra.gain.setValueCurveAtTime(SALE, t, DISSOLVE); this.#ultima = t; fatto(true); }; via(); });
+      this.voce = this.#una(i, da ?? this.pronti[i].ascolto, t); this.voce.entra.gain.setValueCurveAtTime(SALE, t, DISSOLVE); this.#ultima = t; fatto(true); }; via(); });
   }
   /** Si va via: la musica si dissolve in un secondo e due decimi, scendendo sott'acqua. */
   svanisci(dura = FINE) { const { a, e } = this; this.#voluto = null; clearTimeout(this.#attesa); if (!e || e.via) return; const t = a.currentTime; e.via = true; e.coda.gain.setValueCurveAtTime(CODA, t, dura); e.f.frequency.setValueAtTime(APERTO, t); e.f.frequency.exponentialRampToValueAtTime(240, t + dura); for (const v of e.voci) if (!v.muore) v.s.stop(t + dura + .03); clearTimeout(this.dopo); this.dopo = setTimeout(() => { if (this.e === e) this.e = this.voce = null; }, dura * 1000 + 60); }

@@ -146,7 +146,7 @@ export const ULTIMO = `
 in vec2 uv; out vec4 o; uniform sampler2D scena, noise; uniform vec4 frame, brim; uniform vec3 high, low; uniform vec2 R;
 uniform vec4 finestra;   // dove comincia e quanto è larga la pista (da 0 a 1), quanto è ingrandita, a che altezza si colpisce
 uniform float orlo[17];  // mezza larghezza del nastro dal basso in alto, in punti
-uniform vec4 strati, fuga, acqua, dito; uniform vec3 C[4], E[4]; uniform vec2 bordi;   // quanto ogni strato sta lontano dal nastro, e quanto in più quando scappa. acqua: cima della lingua di sabbia, onde, gobba, centro. dito: dove, quanto, battito
+uniform vec4 strati, fuga, acqua, dito; uniform vec3 C[4], E[4], moto; uniform vec2 bordi;   // moto: tutta di lato, quanto sono lunghe le onde, il loro tempo.   // quanto ogni strato sta lontano dal nastro, e quanto in più quando scappa. acqua: cima della lingua di sabbia, onde, gobba, centro. dito: dove, quanto, battito
 ${CIELO}
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 /** I granelli di plancton: cerchi piatti, come sulla copertina del gioco. Si accendono dove passa il dito. */
@@ -166,14 +166,14 @@ void main() {
   c = min(c * .8, 1.); c = mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c));
   vec2 p = vec2(uv.x, 1. - uv.y) * R; float t = frame.w, mare = 0.;
   if (acqua.y > 0.) {
-    float u = uv.y * 16.; int i = int(min(u, 15.)); float hw = mix(orlo[i], orlo[i + 1], u - float(i)), dx = abs(p.x - acqua.w), lato = p.x < acqua.w ? 0. : 3.7;
-    float gobba = acqua.z * exp(-pow((p.y - (1. - finestra.w) * R.y) / (R.y * .36), 2.)), largo = hw / orlo[int(finestra.w * 16. + .5)];
+    float u = uv.y * 16.; int i = int(min(u, 15.)); float hw = mix(orlo[i], orlo[i + 1], u - float(i)), largo = hw / orlo[int(finestra.w * 16. + .5)], dx = abs(p.x - acqua.w - moto.x * min(largo, 1.)), lato = p.x < acqua.w ? 0. : 3.7, tt = moto.z;
+    float gobba = acqua.z * exp(-pow((p.y - (1. - finestra.w) * R.y) / (R.y * .36), 2.));
     for (int j = 0; j < 4; j++) {
-      float n = float(j), k = 6.2832 / (210. + n * 52.), s = j % 2 == 0 ? 1. : -1.;
-      float onda = sin(p.y * k + t * (.8 + .15 * n) * s + lato + n * 1.7) * .62 + sin(p.y * k * 2.3 - t * 1.2 * s + n + lato) * .24 + sin(p.y * k * .47 + t * .5 + lato * 2. + n * 2.) * .5;
-      float chiude = sqrt(clamp((p.y - acqua.x + n * 15. + (onda * .6 + sin(p.x * k * .8 + t * .7 + n) * .5) * acqua.y * .7) / (R.y * .16), 0., 1.));
+      float n = float(j), k = 6.2832 / ((210. + n * 52.) * moto.y), s = j % 2 == 0 ? 1. : -1.;
+      float onda = sin(p.y * k + tt * (.8 + .15 * n) * s + lato + n * 1.7) * .62 + sin(p.y * k * 2.3 - tt * 1.2 * s + n + lato) * .24 + sin(p.y * k * .47 + tt * .5 + lato * 2. + n * 2.) * .5;
+      float chiude = sqrt(clamp((p.y - acqua.x + n * 15. + (onda * .6 + sin(p.x * k * .8 + tt * .7 + n) * .5) * acqua.y * .7) / (R.y * .16), 0., 1.));
       float d = dx - (hw + strati[j] * largo + fuga[j] + gobba * (1. + .22 * n) + onda * acqua.y * (1. + .22 * n) * mix(.55, 1., min(largo, 1.))) * chiude + 46. * (1. - chiude), a = clamp(d / max(fwidth(d), .001) + .5, 0., 1.);
-      c = mix(c, mix(C[j], E[j], clamp(d / 170. + (1. - chiude) * 1.3, 0., 1.)), a); if (j == 0) c = mix(c, vec3(1., .953, .886), clamp(1.7 - abs(d - 9. - sin(p.y * .021 + t) * 3.), 0., 1.) * .7 * a); if (j == 3) mare = a;
+      c = mix(c, mix(C[j], E[j], clamp(d / 170. + (1. - chiude) * 1.3, 0., 1.)), a); if (j == 0) c = mix(c, vec3(1., .953, .886), clamp(1.7 - abs(d - 9. - sin(p.y * .021 + tt) * 3.), 0., 1.) * .7 * a); if (j == 3) mare = a;
     }
     if (mare > .01) { vec4 g = plancton(p, 74., 0.); c = mix(c, g.rgb, g.a * mare); g = plancton(p * 1.0 + 31., 41., 5.); c = mix(c, g.rgb, g.a * mare * .62); }
   }

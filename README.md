@@ -68,9 +68,9 @@ Con quell’impostazione il browser scorre a scatti, cento punti per tacca di ro
 
 ### Nottiluca, il gioco dentro la pagina di Risacca
 
-Sta in `src/pagine/risacca/nottiluca/`: `gioco.js` tiene insieme tempo, messa in scena, menu e gesti; `suono.js` i brani e le dissolvenze; `pista.js` il disegno; `regole.js` la partita; `film.js` il lettore di YouTube, che si carica solo se qualcuno lo fa partire. Musiche, suoni e livelli sono originali e vengono dal progetto del gioco.
+Sta in `src/pagine/risacca/nottiluca/`: `gioco.js` tiene insieme tempo, menu e gesti; `suono.js` i brani e le dissolvenze; `acqua.js` come si muove e si apre l'acqua, canzone per canzone; `pista.js` il disegno; `regole.js` la partita; `film.js` il lettore di YouTube, che si carica solo se qualcuno lo fa partire. Musiche, suoni e livelli sono originali e vengono dal progetto del gioco: per cambiare un brano si copiano insieme il suo mp3 (`suoni/`) e i suoi livelli (`livelli/`), che dicono anche dove gira e dove esplode; i titoli stanno in `brani.js`.
 
-La musica parte da sola quando la sezione prende lo schermo, sempre tre battute prima dell'esplosione. L'orologio è quello del suono: chi cambia qualcosa controlli che immagine e suono restino entro venti millesimi, e che il mare e il gioco non si sentano mai insieme.
+La musica parte da sola quando la sezione prende lo schermo, tre battute prima dell'esplosione (due nei brani lenti). L'orologio è quello del suono: chi cambia qualcosa controlli che immagine e suono restino entro venti millesimi, e che il mare e il gioco non si sentano mai insieme.
 
 ### Le versioni per iPhone si fanno su richiesta
 

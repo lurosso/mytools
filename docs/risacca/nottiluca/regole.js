@@ -16,14 +16,18 @@ const volte = fila => FIORI.findLast(([da]) => fila >= da)?.[1] ?? 1, giudica = 
 export function segui(nota, ms) { let { lane } = nota; for (const [t, a] of nota.path ?? []) { const u = (ms - t) / SCIVOLA + 1; if (u <= 0) break; if (u < 1) return lane + (a - lane) * u * u * (3 - 2 * u); lane = a; } return lane; }
 
 export class Partita {
-  /** da: le note di prima si danno per fatte. sola: il livello si suona da solo, sempre in tempo. */
-  constructor(livello, { da = 0, sola = true, fila = 0 } = {}) {
-    this.sola = sola; this.note = livello.notes.filter(n => n.t >= da).map((n, i) => ({ ...n, i, u: (n.lane + .5) / n.of, stato: ATTESA, esito: null, dito: null })); this.prima = 0; this.fila = fila; this.lunga = this.grezzo = 0; this.dita = new Map(); this.novita = [];
+  /** da: le note di prima si danno per fatte. sola: il livello si suona da solo, sempre in tempo. conto: i colpi di fila, che passano da un giro all'altro. */
+  constructor(livello, { da = 0, sola = true, conto = { fila: 0 } } = {}) {
+    this.sola = sola; this.conto = conto; this.note = livello.notes.filter(n => n.t >= da).map((n, i) => ({ ...n, i, u: (n.lane + .5) / n.of, stato: ATTESA, esito: null, dito: null })); this.prima = 0; this.grezzo = 0; this.dita = new Map(); this.novita = [];
     let tutto = 0, parti = livello.notes.reduce((n, x) => n + (x.kind === 'hold' ? 2 : 1), 0); for (let k = 1; k <= parti; k++) tutto += volte(k); this.unita = TUTTO / Math.max(1, tutto); // un nastro conta due volte: quando lo si prende e quando lo si finisce
   }
   get punti() { return Math.min(TUTTO, Math.round(this.grezzo * this.unita)); }
   get stelle() { return STELLE.filter(s => this.punti >= s * TUTTO).length; }
+  get fila() { return this.conto.fila; }
   get volte() { return volte(this.fila); }
+  get finita() { return this.prima >= this.note.length; }
+  /** Quanti millesimi mancano alla nota che si prenderebbe toccando lì adesso: a cavallo tra due giri dice a quale dei due si voleva suonare. */
+  distanza(u, ms) { const n = this.#scegli(u, ms, x => x.stato === ATTESA); return n ? Math.abs(ms - n.t) : Infinity; }
   prendi() { const n = this.novita; this.novita = []; return n; }
 
   /** Un dito, un tasto o il mouse si appoggia, in un posto della pista da 0 a 1. Un tasto della tastiera non può scorrere né seguire un nastro. */
@@ -61,7 +65,7 @@ export class Partita {
   /** La nota che si voleva suonare: la più vicina nel tempo e nello spazio; tra due nella stessa corrente, quella che viene prima. */
   #scegli(u, ms, va) { let m = null, poco = Infinity; for (const n of this.#vicine(ms)) { const l = Math.abs(u - n.u) * n.of; if (!va(n) || Math.abs(ms - n.t) > TARDI || l > VICINO) continue; const c = Math.abs(ms - n.t) + 45 * l + (m && m.lane === n.lane ? 35 : 0); if (c < poco) [m, poco] = [n, c]; } return m; }
   #sopra(n, d, ms) { return d.tasto ? Math.abs(d.da - n.u) * n.of <= VICINO : Math.abs(d.u * n.of - .5 - segui(n, ms)) <= GUINZAGLIO; }
-  #conta(esito) { if (esito === BUIO) { const era = this.fila; this.fila = 0; return { era, su: false }; } const v = this.volte; this.lunga = Math.max(this.lunga, ++this.fila); this.grezzo += VALE[esito] * this.volte; return { era: this.fila, su: this.volte > v }; }
+  #conta(esito) { if (esito === BUIO) { const era = this.fila; this.conto.fila = 0; return { era, su: false }; } const v = this.volte; this.conto.fila++; this.grezzo += VALE[esito] * this.volte; return { era: this.fila, su: this.volte > v }; }
   #colpita(n, esito, ms) { n.esito = esito; n.stato = n.kind === 'hold' ? TENUTA : FATTA; n.quando = ms; this.novita.push({ che: 'colpo', nota: n, esito, ...this.#conta(esito) }); }
   #molla(n, ms) { if (ms >= n.end - CODA) return this.#finita(n, ms >= n.end - ENTRO[VIVA] ? PIENA : VIVA); n.stato = LASCIATA; n.da = ms; this.novita.push({ che: 'lasciata', nota: n }); }
   #finita(n, esito) { n.stato = FATTA; n.coda = esito; this.novita.push({ che: 'fine', nota: n, esito, ...this.#conta(esito) }); }

@@ -12,13 +12,12 @@ import * as F from './forme.js';
 export const FORMA = { tilt: 41, lens: 1.46, eye: 1.62, horizon: 1.2, reach: 6, from: 2.4, along: 5, rise: 100, flare: .08 };
 const SPESSA = .09, NODI = 128, FOSCHIA = .52, ORLO = [.085, .18, .12], TASTO = .43;
 const liscio = u => { u = limita(u); return u * u * u * (u * (u * 6 - 15) + 10); };
-/** Da un colore scritto come sullo schermo ai numeri che servono alla luce, e quelli dell'acqua, che non cambiano. */
-const tinta = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2 / .8), piatta = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+/** Da un colore scritto come sullo schermo ai numeri che servono alla luce. */
+const tinta = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2 / .8);
 /** Verde acqua per l'onda, blu per la corrente, albicocca per il guizzo. Sono sempre questi, così si imparano. */
 export const VETRI = ['#3fa598', '#5b7cc9', '#e2a062'].map(tinta);
 export const PISTE = { scura: { stone: tinta('#59636b'), thread: tinta('#a4adb2'), edge: tinta('#eef0f0') }, chiara: { stone: tinta('#d6d9d9'), thread: tinta('#a3aaad'), edge: tinta('#4c575f') } };
 const CIELO = { high: tinta('#e9ebeb'), low: tinta('#dcdfe0') };
-const ACQUA_C = new Float32Array(['#5fb3b3', '#2c7f86', '#145561', '#0a3844'].flatMap(piatta)), ACQUA_E = new Float32Array(['#2c7f86', '#1f6871', '#0e4450', '#06222b'].flatMap(piatta));
 
 export class Pista {
   constructor(tela) {
@@ -90,9 +89,9 @@ export class Pista {
   }
   cerchio(x, colore) { this.segni.push({ x, colore, vita: .3, eta: 0 }); }
   scrivi(parola, x) { const alta = .05, w = alta * this.scritte[parola].lungo / 2, b = Math.max(0, this.meta * .97 - w); this.segni = this.segni.filter(s => !s.parola || Math.abs(s.x - x) > .1); this.segni.push({ parola, x: limita(x, -b, b), alta, vita: .42, eta: 0 }); }
-  /** Le gocce partono dalle due sponde, in fuori. */
-  spruzza() {
-    this.gocce.vuota(); this.schizzo = 0; const { orlo, H, W } = this; for (let i = 0; i < 160; i++) { const s = i % 2 ? 1 : -1, r = Math.random() ** .8 * 13, k = Math.floor(r), y = H * (1 - r / 16), x = W / 2 + s * (mix(orlo[k], orlo[k + 1], r - k) + Math.random() * 30), v = (.5 + Math.random() ** 2 * 2.4) * Math.min(1300, W * .9 + 260); this.gocce.metti(x, y, s * v, -(Math.random() * .9 + .1) * v * .62, 1.6 + Math.random() ** 3 * 9, Math.floor(Math.random() * 6), .7 + Math.random() * .9, 0); }
+  /** Le gocce partono dalle due sponde, in fuori: quante, e con quanta forza. */
+  spruzza(quante = 160, forza = 1) {
+    this.gocce.vuota(); this.schizzo = 0; const { orlo, H, W } = this; for (let i = 0; i < quante; i++) { const s = i % 2 ? 1 : -1, r = Math.random() ** .8 * 13, k = Math.floor(r), y = H * (1 - r / 16), x = W / 2 + s * (mix(orlo[k], orlo[k + 1], r - k) + Math.random() * 30), v = (.5 + Math.random() ** 2 * 2.4) * Math.min(1300, W * .9 + 260) * forza; this.gocce.metti(x, y, s * v, -(Math.random() * .9 + .1) * v * .62, 1.6 + Math.random() ** 3 * 9, Math.floor(Math.random() * 6), .7 + Math.random() * .9, 0); }
   }
   #muovi(dt, edge) {
     this.schegge = this.schegge.filter(b => { b.eta += dt; if (b.eta >= b.vita) return false; b.vy -= 3.4 * dt; b.x += b.vx * dt; b.y = Math.max(.004, b.y + b.vy * dt); b.z += b.vz * dt; b.gira += b.vg * dt; this.cose.scheggia.metti(b.x, b.y, b.z, b.l * (1 - (b.eta / b.vita) ** 3), ...b.colore, 4, 0, 0, 1, b.seme, 1, 1, 1, b.gira); return true; });
@@ -103,7 +102,7 @@ export class Pista {
 
   /**
    * v: { dt, pulse, lanes: [vicino, lontano, z del cambio], rings: [cornici di prima, di adesso, a che punto è il passaggio], cornici: quanto si vedono, run, press, tints, notes, tubes, bloom, flash, mist,
-   *      Senza scheda grafica (resa.ogni) si disegna un fotogramma ogni tanti. fronte: [fin dove è buia, fin dove è tornata chiara], acqua: { strati, fuga, cima, onde, gobba }, dito: [x, y, quanto], bordi, zoom, colpo, dischi: [{ i, z, lato, alto, alfa }] }
+   *      Senza scheda grafica (resa.ogni) si disegna un fotogramma ogni tanti. fronte: [fin dove è buia, fin dove è tornata chiara], acqua: { strati, fuga, cima, onde, gobba, moto: [di lato, lunghezza, tempo delle onde], tinte }, dito: [x, y, quanto], bordi, zoom, colpo, dischi: [{ i, z, lato, alto, alfa }] }
    */
   disegna(v) {
     const { g, p, cose } = this, dt = Math.min(.05, v.dt); this.tempo += dt; if (resa.ogni > 1 && this.batte != null && this.salta++ % resa.ogni) return; this.fiore += ((v.bloom ?? 0) - this.fiore) * Math.min(1, dt * 3); this.#nastro(v.pulse ?? 0, v.colpo); this.#sponde(v.lanes);
@@ -115,7 +114,7 @@ export class Pista {
     p.lastra.usa().set({ ...mondo, shade: this.ombre[0], contact: this.tocchi[0], area: this.area, press: v.press, tint: tints, glow: VETRI[0], bloom: [this.fiore, v.flash ?? 0], fronte: v.fronte, stoneA: PISTE.chiara.stone, threadA: PISTE.chiara.thread, stoneB: PISTE.scura.stone, threadB: PISTE.scura.thread }); this.lastra();
     if (v.dischi?.length) this.#dischi(v.dischi, mondo); p.nastro.usa().set(mondo); this.nastri.disegna(); p.cosa.usa().set(mondo); for (const k in cose) cose[k].disegna(); g.disable(g.DEPTH_TEST); p.segno.usa().set({ ...mondo, glyphs: this.lettere }); this.note.disegna(); g.disable(g.BLEND); this.palco.fatto();
     const { W, H } = this, A = v.acqua; g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, this.c.width, this.c.height); p.ultimo.prova(); // qui il motore guarda anche se la scheda grafica sta al passo
-    p.ultimo.usa().set({ scena: this.palco.esce, noise: this.grana, frame, brim: [...ORLO, aspect], ...CIELO, R: [W, H], finestra: [this.x0 / W, this.fw / W, v.zoom ?? 1, this.riva * .5 + .5], orlo: this.orlo, strati: A.strati, fuga: A.fuga, acqua: [A.cima, A.onde, A.gobba, W / 2], dito: [...v.dito, v.pulse ?? 0], C: ACQUA_C, E: ACQUA_E, bordi: v.bordi }).pieno();
+    p.ultimo.usa().set({ scena: this.palco.esce, noise: this.grana, frame, brim: [...ORLO, aspect], ...CIELO, R: [W, H], finestra: [this.x0 / W, this.fw / W, v.zoom ?? 1, this.riva * .5 + .5], orlo: this.orlo, strati: A.strati, fuga: A.fuga, acqua: [A.cima, A.onde, A.gobba, W / 2], dito: [...v.dito, (v.pulse ?? 0) * (A.lampo ?? 1)], C: A.tinte.subarray(0, 12), E: A.tinte.subarray(12), moto: A.moto, bordi: v.bordi }).pieno();
     if (this.schizzo != null) { this.schizzo += dt; if (this.schizzo > 1.7) this.schizzo = null; else { g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); p.gocce.usa().set({ R: [W, H], t: this.schizzo }); this.gocce.disegna(); g.disable(g.BLEND); } }
   }
   /** Le ombre: prima la sagoma di ogni cosa sulla pietra, poi la si sfoca. */
