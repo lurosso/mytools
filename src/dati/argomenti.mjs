@@ -61,7 +61,7 @@ export const parole = {
   easytransfer: 'passare file, inviare file, mandare foto, trasferire, spostare, condividere, copiare cartelle, senza cavo, Wi-Fi, come AirDrop, ricevere file, mandare file a un amico, a distanza',
   easyconnect: 'telefono sul computer, notifiche, SMS, schermo del telefono, controllare il telefono, appunti, copia e incolla, collegare, rispondere ai messaggi, duplicare lo schermo, app del telefono in finestra, telefono come webcam',
   iride: 'webcam, fotocamera, videochiamate, riunioni, Teams, Zoom, Meet, OBS, telefono come webcam, cavo USB, inquadrare, SecCam, camera USB, sonda, endoscopio, microscopio, ispezione, tubi',
-  specchio: 'duplicare lo schermo, trasmettere lo schermo, proiettare, presentazione, mirroring, televisore, secondo schermo, streaming, monitor, senza cavo HDMI',
+  specchio: 'duplicare lo schermo, trasmettere lo schermo, vedere il PC sul telefono, proiettare, presentazione, mirroring, televisore, secondo schermo, streaming, monitor, senza cavo HDMI',
   mscleaner: 'pulire Windows, pulizia, liberare spazio, file inutili, PC lento, velocizzare, pubblicità di Windows, telemetria, app preinstallate, debloat, newsletter, posta, email, disiscriversi, consumi, risparmio energetico',
   screencare: 'telefono sulla TV, trasmettere alla TV, schermo intero, bande nere, 16:9, siti in TV, streaming, Android TV, Fire TV, cast, televisore',
   remoteio: 'mouse, tastiera, telecomando, telefono come mouse, touchpad, trackpad, Bluetooth, infrarossi, controllare il PC, telecomando della TV, presentazioni, comandare',

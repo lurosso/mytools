@@ -60,14 +60,17 @@
 .catalogo .cr-carta button { min-height: 44px; margin: 6px 0 -8px; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
 .catalogo li { border-top: 1px solid var(--riga); }
 .catalogo li:last-child { border-bottom: 1px solid var(--riga); }
-.riga { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 160px; align-items: center; gap: 24px; padding: 13px var(--lato) 13px 16px; text-decoration: none; position: relative; isolation: isolate; overflow: hidden; transition: color .25s; }
+.riga { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 184px; align-items: center; gap: 24px; padding: 13px var(--lato) 13px 16px; text-decoration: none; position: relative; isolation: isolate; overflow: hidden; transition: color .25s; }
 .riga::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); transform: scaleY(0); transform-origin: 50% var(--da, 0%); transition: transform .42s var(--esci); }
 .riga b { font: 100 clamp(31px, 3.5vw, 62px)/1.1 var(--cf); transition: font-weight .5s var(--gradini); white-space: nowrap; }
 .riga .fr { max-width: 38ch; }
 .riga .pi { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15px; font-weight: 650; }
-.riga .pi span:last-child { font-variant-numeric: tabular-nums; }
+.riga .pi span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .riga:hover { color: var(--ci); } .riga:hover::before { transform: none; } .riga:hover b { font-weight: 900; } }
 .riga:focus-visible { color: var(--ci); outline-offset: -4px; } .riga:focus-visible::before { transform: none; } .riga:focus-visible b { font-weight: 900; }
+/* ScreenCare è l'unico nome che, ispessendosi, raddoppia di larghezza: dove la colonna è stretta si ferma prima della frase */
+@media (min-width: 1041px) and (max-width: 1880px) { .riga[data-app=screencare]:focus-visible b { font-weight: 620; } }
+@media (hover: hover) and (pointer: fine) and (min-width: 1041px) and (max-width: 1880px) { .riga[data-app=screencare]:hover b { font-weight: 620; } }
 .riga:active b { opacity: .8; }
 .icone { display: flex; gap: 8px; } .icone svg { width: 21px; height: 21px; }
 .volante { position: fixed; left: 0; top: 0; z-index: 5; width: 210px; height: 262px; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }

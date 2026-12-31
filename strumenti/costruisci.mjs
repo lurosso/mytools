@@ -17,8 +17,9 @@ const leggi = f => readFile(join(src, f), 'utf8');
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const peso = b => b >= 1048576 ? (b / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' MB' : Math.round(b / 1024) + ' KB';
 
+const dopo = f => f.sis === 'ios' ? 2 : f.dalpc ? 1 : 0;
 for (const a of app) {
-  a.file = [...(a.file || []), ...(a.pacchetti || []).map(id => { const p = pacchetti[id]; return { ...p, url: p.tag ? `${RIL}${p.tag}/${p.nome}` : '' }; })].sort((x, y) => (x.sis === 'ios') - (y.sis === 'ios')); // iPhone per ultimo; chi arriva da un telefono trova per prima la sua versione (comune.js)
+  a.file = [...(a.file || []), ...(a.pacchetti || []).map(id => { const p = pacchetti[id]; return { ...p, url: p.tag ? `${RIL}${p.tag}/${p.nome}` : '' }; })].sort((x, y) => dopo(x) - dopo(y)); // prima quello che si scarica, poi quello che si apre dal PC, iPhone per ultimo; chi arriva da un telefono trova per prima la sua versione (comune.js)
   a.leggero = Math.min(...a.file.filter(f => f.peso).map(f => f.peso));
 }
 
@@ -62,9 +63,9 @@ const modulo = (h = 'h2') => `<div class="modulo">
 
 function scarica(a) {
   const f = a.file, conSis = Object.keys(a.primo || {}).filter(s => a.primo[s]);
-  // dalpc: su iPhone la pagina la serve il programma del PC. Non c'è un file né un indirizzo: il pulsante apre la guida
+  // dalpc: sul telefono la pagina la serve il programma del PC. Non c'è un file né un indirizzo: il pulsante apre la guida
   const aggiorna = `<a class="ip-chiedi" ${chiedi(a)}>Chiedi un aggiornamento per iPhone</a>`;
-  const voce = (x, i) => x.dalpc ? `<li data-di="${x.sis}"><button type="button" class="file-b pag" data-file="${e(x.nome)}" data-sis="${x.sis}">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>${e(x.nome)}</small></span>${segni.dx.replace('<svg', '<svg class="fr"')}</button><p>${e(x.req)}</p>${aggiorna}</li>` : x.url
+  const voce = (x, i) => x.dalpc ? `<li data-di="${x.sis}"><button type="button" class="file-b pag" data-file="${e(x.nome)}" data-sis="${x.sis}">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>${e(x.nome)}</small></span>${segni.dx.replace('<svg', '<svg class="fr"')}</button><p>${e(x.req)}</p>${x.sis === 'ios' ? aggiorna : ''}</li>` : x.url
     ? `<li data-di="${x.sis}"><a class="file-b${x.pagina ? ' pag' : ''}" href="${e(x.url)}"${x.pagina ? '' : ` data-file="${e(x.nome)}" data-sis="${x.guida || x.sis}"`}>${icona(a.slug, 's' + i)}<span><b>${x.pagina ? e(x.nome) : `${x.etichetta || sistemi[x.sis]}`}</b><small>${x.pagina ? sistemi[x.sis] + (x.peso ? ` · ${peso(x.peso)}` : '') : `${e(x.nome)} · ${peso(x.peso)}${x.v ? ` · versione ${x.v}` : ''}`}</small></span>${(x.gioca ? segni.gioca : x.pagina ? segni.dx : segni.giu).replace('<svg', '<svg class="fr"')}</a><p>${e(x.req)}</p>${x.sha256 ? `<details><summary>Impronta SHA-256 per verificare il file</summary><code>${x.sha256}</code></details>` : ''}${x.sis === 'ios' ? aggiorna : ''}</li>`
     : `<li data-di="${x.sis}"><div class="file-b attesa" aria-disabled="true">${icona(a.slug, 's' + i)}<span><b>${sistemi[x.sis]}</b><small>In arrivo</small></span></div><p>${e(x.req)}</p></li>`;
   const qr = f.some(x => x.sis === 'android' && x.url) ? `<li class="qr">${qrSvg(`${SITO}${a.slug}/#scarica`)}<p>Sei al computer? Inquadra il codice per aprire questa pagina sul telefono.</p></li>` : '';
